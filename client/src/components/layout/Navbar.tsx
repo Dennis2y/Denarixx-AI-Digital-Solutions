@@ -9,7 +9,6 @@ const NAV_KEYS = [
   { key: "nav.about", href: "#about" },
   { key: "nav.services", href: "#services" },
   { key: "nav.vision", href: "#vision" },
-  { key: "nav.projects", href: "#projects" },
   { key: "nav.contact", href: "#contact" },
 ];
 

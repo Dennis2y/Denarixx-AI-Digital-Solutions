@@ -1290,7 +1290,6 @@ function Footer() {
     { labelKey: "nav.about", href: "#about" },
     { labelKey: "nav.services", href: "#services" },
     { labelKey: "nav.vision", href: "#vision" },
-    { labelKey: "nav.projects", href: "#projects" },
     { labelKey: "footer.innovationlab", href: "#innovation-lab" },
     { labelKey: "nav.contact", href: "#contact" },
   ];
@@ -1385,8 +1384,6 @@ export default function Home() {
         <ProcessSection />
         <UseCasesSection />
         <VisionSection />
-        <ProjectsSection />
-        <SelectedWorkSection />
         <InnovationLabSection />
         <FounderSection />
         <WhoWeWorkWithSection />

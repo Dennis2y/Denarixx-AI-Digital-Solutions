@@ -217,6 +217,12 @@ export function ImpressumPage() {
         </p>
       </Section>
 
+      <Section title={t("impressum.tax.title")}>
+        <p className="pl-4 border-l-2 border-primary/30 whitespace-pre-line">
+          {t("impressum.tax.info")}
+        </p>
+      </Section>
+
       <Section title={t("impressum.s4.title")}>
         <p>{t("impressum.s4.p1")}</p>
         <p>{t("impressum.s4.p2")}</p>
