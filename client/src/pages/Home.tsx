@@ -76,7 +76,7 @@ function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section ref={ref} className="relative min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 px-4 sm:px-6">
+    <section ref={ref} className="relative min-h-[78svh] md:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-10 md:pb-0 px-4 sm:px-6">
       <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0 opacity-40">
         <source src="/media/hero_video.mp4" type="video/mp4" />
       </video>
@@ -90,13 +90,13 @@ function HeroSection() {
 
       <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-medium mb-8">
+          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <Sparkles size={14} />
             <span>{t("hero.eyebrow")}</span>
           </motion.div>
           
-          <h1 className="overflow-hidden mb-8 w-full" data-testid="hero-marquee">
+          <h1 className="overflow-hidden mb-5 sm:mb-8 w-full" data-testid="hero-marquee">
             <span className="sr-only">Denarixx Digital Solutions — AI, Software, Automation and Digital Solutions</span>
             <div className="hero-marquee-track text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-[1.1] whitespace-nowrap">
               <span className="inline-block px-6 md:px-10">
@@ -122,11 +122,11 @@ function HeroSection() {
             </div>
           </h1>
           
-          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2 text-center">
+          <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-7 sm:mb-10">
             <PremiumButton size="lg" onClick={() => scrollTo("#services")} className="w-full sm:w-auto" data-testid="button-explore-services">
               {t("hero.cta1")}
               <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -155,14 +155,14 @@ function HeroSection() {
 function AboutSection() {
   const { t } = useLanguage();
   return (
-    <section id="about" className="py-16 sm:py-20 md:py-36 relative overflow-hidden">
+    <section id="about" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="absolute inset-0 opacity-5 z-0">
         <img src="/media/tech-abstract-bg.png" alt="" className="w-full h-full object-cover" aria-hidden="true" />
       </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           <FadeIn>
-            <div className="space-y-8 min-w-0">
+            <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div className="min-w-0">
                 <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
                   {t("about.badge")}
@@ -175,7 +175,7 @@ function AboutSection() {
                 <p className="text-[15px] sm:text-lg md:text-xl text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.p1")}</p>
                 <p className="text-[15px] sm:text-lg md:text-xl text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.p2")}</p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-3 sm:pt-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
@@ -228,12 +228,12 @@ function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-16 sm:py-20 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
+    <section id="services" className="py-10 sm:py-16 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="absolute inset-0 opacity-5 z-0">
         <img src="/media/innovation-bg.png" alt="" className="w-full h-full object-cover" aria-hidden="true" />
       </div>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-400 text-xs font-semibold mb-4 uppercase tracking-widest">{t("services.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
@@ -242,10 +242,10 @@ function ServicesSection() {
             <p className="text-base sm:text-lg text-white/90">{t("services.subtitle")}</p>
           </FadeIn>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {services.map((service, i) => (
             <FadeIn key={i} delay={i * 0.08}>
-              <div data-testid={`card-service-${i}`} className={`group h-full p-8 rounded-2xl bg-card border border-border/50 ${service.accent ? "hover-glow-cyan" : "hover-glow"} flex flex-col transition-all duration-300 hover:-translate-y-2 relative overflow-hidden min-w-0`}>
+              <div data-testid={`card-service-${i}`} className={`group h-full p-5 sm:p-8 rounded-2xl bg-card border border-border/50 ${service.accent ? "hover-glow-cyan" : "hover-glow"} flex flex-col transition-all duration-300 hover:-translate-y-2 relative overflow-hidden min-w-[82vw] sm:min-w-[65vw] md:min-w-0 snap-center`}>
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0`} />
                 <div className="relative z-10 flex flex-col h-full min-w-0">
                   <div className={`p-3 rounded-xl mb-6 w-fit transition-colors ${service.accent ? "bg-cyan-500/10 group-hover:bg-cyan-500/20" : "bg-amber-500/10 group-hover:bg-amber-500/20"}`}>
@@ -279,21 +279,21 @@ function ProcessSection() {
   ];
 
   return (
-    <section id="process" className="py-16 sm:py-20 md:py-36 relative overflow-hidden">
+    <section id="process" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">{t("process.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white/90">{t("process.subtitle")}</p>
           </FadeIn>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 relative">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-8 relative overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0">
           <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-cyan-500/20 via-amber-500/20 to-cyan-500/20" />
           {steps.map((step, i) => (
             <FadeIn key={i} delay={i * 0.1}>
-              <div data-testid={`card-process-${i}`} className="relative flex flex-col items-start group">
+              <div data-testid={`card-process-${i}`} className="relative flex flex-col items-start group min-w-[72vw] sm:min-w-[55vw] md:min-w-0 snap-center p-5 md:p-0 rounded-2xl md:rounded-none border border-border/40 md:border-0 bg-card/40 md:bg-transparent">
                 <div className={`relative z-10 w-20 h-20 rounded-2xl ${step.bg} border ${step.border} flex flex-col items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <step.icon size={28} className={step.color} />
                   <span className={`text-xs font-bold ${step.color} mt-1 opacity-60`}>{step.number}</span>
@@ -320,19 +320,19 @@ function VisionSection() {
   ];
 
   return (
-    <section id="vision" className="py-16 sm:py-20 md:py-36 relative overflow-hidden">
+    <section id="vision" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <FadeIn>
-          <div className="relative rounded-3xl overflow-hidden bg-card border border-border/50 group mb-16">
+          <div className="relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-border/50 group mb-8 md:mb-16">
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10 group-hover:via-background/70 transition-all duration-500" />
             <img src="/media/ai-network-bg.png" alt="Technology network visualization" className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
-            <div className="relative z-20 p-12 md:p-20 lg:p-24 max-w-3xl">
+            <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
               <div className="inline-flex items-center gap-2 mb-8">
                 <div className="w-8 h-[2px] bg-primary" />
                 <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("nav.vision")}</span>
               </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
-              <p className="text-lg md:text-xl text-white/90 mb-8 font-light leading-relaxed">
+              <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
+              <p className="text-base md:text-xl text-white/90 mb-5 md:mb-8 font-light leading-relaxed">
                 {t("vision.paragraph")}
               </p>
               <div className="flex items-center gap-6">
@@ -347,10 +347,10 @@ function VisionSection() {
             </div>
           </div>
         </FadeIn>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0">
           {cards.map((card, i) => (
             <FadeIn key={i} delay={i * 0.08}>
-              <div data-testid={`card-vision-${i}`} className={`p-6 rounded-2xl bg-card border border-border/50 group hover:-translate-y-2 transition-all duration-300 h-full ${card.accent ? "hover-glow-cyan" : "hover-glow"}`}>
+              <div data-testid={`card-vision-${i}`} className={`p-5 md:p-6 rounded-2xl bg-card border border-border/50 group hover:-translate-y-2 transition-all duration-300 h-full min-w-[75vw] sm:min-w-[55vw] md:min-w-0 snap-center ${card.accent ? "hover-glow-cyan" : "hover-glow"}`}>
                 <div className={`p-3 rounded-xl mb-4 w-fit ${card.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                   <card.icon size={24} className={card.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
@@ -379,7 +379,7 @@ function ProjectsSection() {
   return (
     <section id="projects" className="py-16 sm:py-20 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("projects.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("projects.heading1")} <span className="text-gradient-gold">{t("projects.heading2")}</span></h2>
@@ -405,7 +405,7 @@ function ProjectsSection() {
             </div>
           </FadeIn>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {projects.map((project, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div data-testid={`card-project-${i}`} className={`group h-full p-5 sm:p-8 rounded-2xl bg-card border border-border/50 ${project.accent ? "hover-glow-cyan" : "hover-glow"} flex flex-col transition-all duration-300 hover:-translate-y-2 relative overflow-hidden`}>
@@ -437,7 +437,7 @@ function SelectedWorkSection() {
   return (
     <section id="selected-work" className="py-16 sm:py-20 md:py-36 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("selectedwork.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("selectedwork.heading1")} <span className="text-gradient-gold">{t("selectedwork.heading2")}</span></h2>
@@ -471,15 +471,15 @@ function SelectedWorkSection() {
 function FounderSection() {
   const { t } = useLanguage();
   return (
-    <section id="behind" className="py-16 sm:py-20 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
+    <section id="behind" className="py-10 sm:py-16 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("founder.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("founder.heading1")} <span className="text-gradient-gold">{t("founder.heading2")}</span></h2>
           </FadeIn>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           <FadeIn>
             <div className="relative group">
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-cyan-500/10 rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
@@ -487,7 +487,7 @@ function FounderSection() {
                 <img
                   src={founderPhotoUrl}
                   alt="Dennis Charles — Founder & CEO"
-                  className="w-full object-cover aspect-[3/4] filter group-hover:scale-[1.02] transition-transform duration-700"
+                  className="w-full object-cover aspect-[4/3] sm:aspect-[16/10] lg:aspect-[3/4] object-top filter group-hover:scale-[1.02] transition-transform duration-700"
                   data-testid="img-founder"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
@@ -499,7 +499,7 @@ function FounderSection() {
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <div className="space-y-8 min-w-0">
+            <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-flex items-center gap-2 mb-6">
                   <div className="w-8 h-[2px] bg-primary" />
@@ -509,12 +509,12 @@ function FounderSection() {
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Digital Solutions</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
-                <p className="text-lg text-white/90 leading-relaxed break-words">{t("founder.bio1")}</p>
-                <p className="text-lg text-white/90 leading-relaxed break-words">{t("founder.bio2")}</p>
-                <p className="text-lg text-white/90 leading-relaxed break-words">{t("founder.bio3")}</p>
+                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio1")}</p>
+                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio2")}</p>
+                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio3")}</p>
               </div>
               <FadeIn delay={0.3}>
-                <div className="relative mt-8 p-6 rounded-2xl bg-primary/5 border border-primary/15">
+                <div className="relative mt-4 sm:mt-6 md:mt-8 p-4 sm:p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15">
                   <div className="absolute -top-3 left-6 text-4xl text-primary/30 font-serif">"</div>
                   <p className="text-base text-white/90 italic leading-relaxed pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
                   <p className="text-xs text-primary/60 mt-3 pl-4 font-semibold uppercase tracking-wider">— Dennis Charles</p>
@@ -559,7 +559,7 @@ function InnovationLabSection() {
   };
 
   return (
-    <section id="innovation-lab" className="py-16 sm:py-20 md:py-36 relative overflow-hidden">
+    <section id="innovation-lab" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="absolute inset-0 z-0">
         <video
           autoPlay
@@ -574,7 +574,7 @@ function InnovationLabSection() {
       </div>
       <div className="absolute inset-0 bg-background/50 z-[1]" />
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
               <FlaskConical size={12} />
@@ -585,12 +585,12 @@ function InnovationLabSection() {
           </FadeIn>
         </div>
         <FadeIn delay={0.1}>
-          <p className="text-base text-white/90/80 leading-relaxed text-center max-w-4xl mx-auto mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
+          <p className="text-sm sm:text-base text-white/90/80 leading-relaxed text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
           {products.map((product, i) => (
             <FadeIn key={i} delay={i * 0.1}>
-              <div data-testid={`card-innovation-${i}`} className={`group p-8 sm:p-10 rounded-2xl bg-card border border-border/50 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden h-full min-w-0 ${product.accent ? "hover-glow-cyan" : "hover-glow"}`}>
+              <div data-testid={`card-innovation-${i}`} className={`group p-5 sm:p-8 md:p-10 rounded-2xl bg-card border border-border/50 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden h-full min-w-0 ${product.accent ? "hover-glow-cyan" : "hover-glow"}`}>
                 <div className={`absolute top-0 right-0 w-40 h-40 rounded-full blur-[80px] transition-opacity duration-500 opacity-0 group-hover:opacity-100 ${product.accent ? "bg-cyan-500/10" : "bg-primary/10"}`} />
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-6">
@@ -662,19 +662,19 @@ function WhoWeWorkWithSection() {
   ];
 
   return (
-    <section id="who-we-work-with" className="py-16 sm:py-20 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
+    <section id="who-we-work-with" className="py-10 sm:py-16 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("clients.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white/90">{t("clients.subtitle")}</p>
           </FadeIn>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {audiences.map((aud, i) => (
             <FadeIn key={i} delay={i * 0.08}>
-              <div data-testid={`card-audience-${i}`} className={`group h-full p-8 rounded-2xl bg-card border border-border/50 transition-all duration-300 hover:-translate-y-2 ${aud.accent ? "hover-glow-cyan" : "hover-glow"} min-w-0`}>
+              <div data-testid={`card-audience-${i}`} className={`group h-full p-5 sm:p-8 rounded-2xl bg-card border border-border/50 transition-all duration-300 hover:-translate-y-2 ${aud.accent ? "hover-glow-cyan" : "hover-glow"} min-w-[82vw] sm:min-w-[65vw] md:min-w-0 snap-center`}>
                 <div className={`p-3 rounded-xl mb-6 w-fit ${aud.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                   <aud.icon size={26} className={aud.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
@@ -703,14 +703,14 @@ function WhyUsSection() {
   return (
     <section id="why-us" className="py-16 sm:py-20 md:py-36 relative">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           <FadeIn>
-            <div className="space-y-8 min-w-0">
+            <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("whyus.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
               </div>
-              <p className="text-lg text-white/90 leading-relaxed break-words">{t("whyus.desc")}</p>
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whyus.desc")}</p>
               <div className="space-y-4">
                 {highlights.map((item, i) => (
                   <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.08 }} viewport={{ once: true }} className="flex items-start gap-4 min-w-0">
@@ -779,8 +779,8 @@ function WhatIsSection() {
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.15] break-words">
                 {t("whatis.heading1")} <span className="text-gradient-gold">{t("whatis.heading2")}</span>
               </h2>
-              <p className="text-lg text-white/90 leading-relaxed break-words">{t("whatis.p1")}</p>
-              <p className="text-lg text-white/90 leading-relaxed break-words">{t("whatis.p2")}</p>
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whatis.p1")}</p>
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whatis.p2")}</p>
             </div>
           </FadeIn>
 
@@ -825,7 +825,7 @@ function UseCasesSection() {
   return (
     <section id="use-cases" className="py-14 sm:py-18 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
               {t("usecases.badge")}
@@ -878,7 +878,7 @@ function BlogSection() {
   return (
     <section id="blog" className="py-14 sm:py-18 md:py-32 relative">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">
               {t("blog.badge")}
@@ -943,7 +943,7 @@ function ProductsSystemsSection() {
   return (
     <section id="products-systems" className="py-14 sm:py-18 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">
               Products & Systems
@@ -957,7 +957,7 @@ function ProductsSystemsSection() {
           </FadeIn>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {items.map((item, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
@@ -976,19 +976,19 @@ function ProductsSystemsSection() {
 function CTABannerSection() {
   const { t } = useLanguage();
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-cyan-500/10" />
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       <div className="absolute bottom-00 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
       <div className="container mx-auto px-4 max-w-4xl relative z-10 text-center">
         <FadeIn>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-medium mb-8">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
             <Sparkles size={14} />
             <span>{t("cta.badge")}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
-          <p className="text-lg text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
+          <p className="text-base sm:text-lg text-white/90 mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
           <PremiumButton size="lg" onClick={() => scrollTo("#contact")} data-testid="button-cta-banner">
             {t("cta.button")}
             <ArrowRight size={18} className="ml-2" />
@@ -1031,26 +1031,26 @@ function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-20 md:py-36 bg-secondary/30 border-t border-border/50 relative">
+    <section id="contact" className="py-10 sm:py-14 md:py-36 bg-secondary/30 border-t border-border/50 relative">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20">
           <FadeIn>
-            <div className="space-y-8 min-w-0">
+            <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("contact.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></h2>
               </div>
-              <p className="text-lg text-white/90 leading-relaxed break-words">{t("contact.subtitle")}</p>
-              <div data-testid="text-response-time" className="p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
+              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("contact.subtitle")}</p>
+              <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
                 <p className="text-sm font-semibold text-primary mb-1 uppercase tracking-wide">{t("contact.response")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-white break-words">{t("contact.24h")}</p>
                 <p className="text-sm text-white/90 mt-1">{t("contact.review")}</p>
               </div>
-              <div className="space-y-5 pt-2">
+              <div className="space-y-3 sm:space-y-4 md:space-y-5 pt-1 sm:pt-2">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-card border border-border rounded-xl flex-shrink-0">
+                  <div className="p-2.5 sm:p-3 bg-card border border-border rounded-xl flex-shrink-0">
                     <Mail className="text-primary" size={20} />
                   </div>
                   <div>
@@ -1065,22 +1065,33 @@ function ContactSection() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-card border border-border rounded-xl flex-shrink-0">
+                  <div className="p-2.5 sm:p-3 bg-card border border-border rounded-xl flex-shrink-0">
                     <Phone className="text-primary" size={20} />
                   </div>
                   <div>
                     <h4 className="text-white font-bold mb-1 text-sm">Phone</h4>
-                    <a
-                      href="tel:+4917660467839"
-                      className="text-white/90 text-sm hover:text-primary transition-colors"
-                    >
-                      +49 176 60467839
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <a
+                        href="tel:+4917660467839"
+                        className="text-white/90 text-sm hover:text-primary transition-colors"
+                      >
+                        +49 176 60467839
+                      </a>
+                      <a
+                        href="https://wa.me/4917660467839"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary text-xs font-semibold hover:underline"
+                        aria-label="Contact Denarixx Digital Solutions on WhatsApp"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-card border border-border rounded-xl flex-shrink-0">
+                  <div className="p-2.5 sm:p-3 bg-card border border-border rounded-xl flex-shrink-0">
                     <MapPin className="text-primary" size={20} />
                   </div>
                   <div>
@@ -1094,19 +1105,19 @@ function ContactSection() {
                   </div>
                 </div>
               </div>
-              <div className="p-6 rounded-2xl border border-border/50 bg-card">
-                <img src={logoUrl} alt="Denarixx Digital Solutions" className="h-8 mb-4 opacity-80" />
+              <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
+                <img src={logoUrl} alt="Denarixx Digital Solutions" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
                 <p className="text-sm text-white/90 leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="p-8 md:p-10 rounded-3xl bg-card border border-border/50 shadow-2xl space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
                 <h3 className="text-xl font-bold text-white mb-1">{t("contact.form.title")}</h3>
                 <p className="text-sm text-white/90 break-words">{t("contact.form.subtitle")}</p>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
                   <label htmlFor="contact-name" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.name")} *</label>
                   <Input id="contact-name" placeholder={t("contact.form.name")} data-testid="input-name" {...form.register("name")} className={`text-sm ${form.formState.errors.name ? "border-destructive/50" : ""}`} />
@@ -1122,7 +1133,7 @@ function ContactSection() {
                 <label htmlFor="contact-company" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.company")}</label>
                 <Input id="contact-company" placeholder={t("contact.form.company")} data-testid="input-company" {...form.register("company")} className="text-sm" />
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
                   <label htmlFor="contact-project-type" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.projecttype")}</label>
                   <select id="contact-project-type" data-testid="select-project-type" {...form.register("projectType")} className="w-full h-11 px-4 text-sm rounded-lg bg-background border border-border text-white focus:outline-none focus:border-primary/50 transition-colors">
@@ -1149,7 +1160,7 @@ function ContactSection() {
               </div>
               <div className="space-y-2 min-w-0">
                 <label htmlFor="contact-message" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.brief")} *</label>
-                <Textarea id="contact-message" placeholder={t("contact.form.brief")} data-testid="input-message" {...form.register("message")} className={`text-sm min-h-[120px] ${form.formState.errors.message ? "border-destructive/50" : ""}`} />
+                <Textarea id="contact-message" placeholder={t("contact.form.brief")} data-testid="input-message" {...form.register("message")} className={`text-sm min-h-[90px] sm:min-h-[105px] md:min-h-[120px] ${form.formState.errors.message ? "border-destructive/50" : ""}`} />
                 {form.formState.errors.message && <p className="text-xs text-destructive">{form.formState.errors.message.message}</p>}
               </div>
               <PremiumButton type="submit" className="w-full" disabled={isPending} data-testid="button-submit-contact">
@@ -1183,7 +1194,7 @@ function NewsletterSection() {
   };
 
   return (
-    <section className="py-20 relative overflow-hidden">
+    <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-cyan-500/5" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       <div className="container mx-auto px-4 max-w-2xl relative z-10 text-center">
@@ -1299,10 +1310,10 @@ function Footer() {
   ];
 
   return (
-    <footer className="bg-background pt-20 pb-10 border-t border-border/30 relative overflow-hidden">
+    <footer className="bg-background pt-12 sm:pt-16 md:pt-20 pb-8 md:pb-10 border-t border-border/30 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 pb-16 border-b border-border/30">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
           <div className="lg:col-span-1">
             <img src={logoUrl} alt="Denarixx Digital Solutions" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
             <p className="text-sm text-white/90 leading-relaxed mb-6">{t("footer.desc")}</p>
