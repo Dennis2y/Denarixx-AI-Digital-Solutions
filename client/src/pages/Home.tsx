@@ -96,30 +96,8 @@ function HeroSection() {
             <span>{t("hero.eyebrow")}</span>
           </motion.div>
           
-          <h1 className="overflow-hidden mb-5 sm:mb-8 w-full" data-testid="hero-marquee">
-            <span className="sr-only">Denarixx Digital Solutions — AI, Software, Automation and Digital Solutions</span>
-            <div className="hero-marquee-track text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-[1.1] whitespace-nowrap">
-              <span className="inline-block px-6 md:px-10">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10 opacity-30" aria-hidden="true">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10 opacity-30" aria-hidden="true">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-            </div>
+          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-tight">
+            Denarixx Technology
           </h1>
           
           <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2 text-center">
@@ -506,7 +484,7 @@ function FounderSection() {
                   <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("founder.badge")}</span>
                 </div>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
-                <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Digital Solutions</p>
+                <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
                 <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio1")}</p>
@@ -1082,7 +1060,7 @@ function ContactSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary text-xs font-semibold hover:underline"
-                        aria-label="Contact Denarixx Digital Solutions on WhatsApp"
+                        aria-label="Contact Denarixx Technology on WhatsApp"
                       >
                         WhatsApp
                       </a>
@@ -1106,7 +1084,7 @@ function ContactSection() {
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
-                <img src={logoUrl} alt="Denarixx Digital Solutions" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
+                <img src={logoUrl} alt="Denarixx Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
                 <p className="text-sm text-white/90 leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
@@ -1315,7 +1293,7 @@ function Footer() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
           <div className="lg:col-span-1">
-            <img src={logoUrl} alt="Denarixx Digital Solutions" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
+            <img src={logoUrl} alt="Denarixx Technology" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
             <p className="text-sm text-white/90 leading-relaxed mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
             <div className="flex gap-3">
