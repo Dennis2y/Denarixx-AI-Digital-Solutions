@@ -106,7 +106,7 @@ function HeroSection() {
             </div>
           </div>
 
-          <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
+          <p className="text-sm sm:text-lg md:text-xl text-white mb-7 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
           
@@ -120,7 +120,7 @@ function HeroSection() {
             </PremiumButton>
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white/90 uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
             <span>{t("hero.trust.ai")}</span>
             <span className="w-1 h-1 rounded-full bg-primary/40" />
             <span>{t("hero.trust.automation")}</span>
@@ -190,7 +190,7 @@ function AboutSection() {
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
               <img src="/media/tech-abstract-bg.png" alt="Abstract technology visualization" className="relative rounded-3xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
               <div className="absolute -bottom-6 -right-6 p-6 bg-card border border-border/60 rounded-2xl shadow-2xl hidden md:block backdrop-blur-sm">
-                <p className="text-sm text-white/90 uppercase tracking-wider font-semibold">{t("about.builtfor")}</p>
+                <p className="text-sm text-white uppercase tracking-wider font-semibold">{t("about.builtfor")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-gradient-gold mt-1">{t("about.thefuture")}</p>
               </div>
             </div>
@@ -223,7 +223,7 @@ function ServicesSection() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               {t("services.heading1")} <span className="text-gradient-gold">{t("services.heading2")}</span>
             </h2>
-            <p className="text-base sm:text-lg text-white/90">{t("services.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("services.subtitle")}</p>
           </FadeIn>
         </div>
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
@@ -236,7 +236,7 @@ function ServicesSection() {
                     <service.icon size={28} className={service.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-white break-words">{t(service.titleKey)}</h3>
-                  <p className="text-white/90 leading-relaxed flex-grow text-sm">{t(service.descKey)}</p>
+                  <p className="text-white leading-relaxed flex-grow text-sm">{t(service.descKey)}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {service.tagKeys.map((tagKey) => (
                       <span key={tagKey} className={`text-xs px-2.5 py-1 rounded-full border font-medium ${service.accent ? "border-cyan-500/20 bg-cyan-500/5 text-cyan-400/70" : "border-amber-500/20 bg-amber-500/5 text-amber-400/70"}`}>{t(tagKey)}</span>
@@ -270,7 +270,7 @@ function ProcessSection() {
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">{t("process.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white/90">{t("process.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("process.subtitle")}</p>
           </FadeIn>
         </div>
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-8 relative overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0">
@@ -283,7 +283,7 @@ function ProcessSection() {
                   <span className={`text-xs font-bold ${step.color} mt-1 opacity-60`}>{step.number}</span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-3 break-words">{t(step.titleKey)}</h3>
-                <p className="text-sm text-white/90 leading-relaxed break-words">{t(step.descKey)}</p>
+                <p className="text-sm text-white leading-relaxed break-words">{t(step.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -316,7 +316,7 @@ function VisionSection() {
                 <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("nav.vision")}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
-              <p className="text-base md:text-xl text-white/90 mb-5 md:mb-8 leading-relaxed">
+              <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
                 {t("vision.paragraph")}
               </p>
               <div className="flex items-center gap-6">
@@ -325,7 +325,7 @@ function VisionSection() {
                 </div>
                 <div>
                   <p className="text-sm font-bold text-white mb-1">{t("vision.innovation")}</p>
-                  <p className="text-xs text-white/90">{t("vision.innovation.desc")}</p>
+                  <p className="text-xs text-white">{t("vision.innovation.desc")}</p>
                 </div>
               </div>
             </div>
@@ -339,7 +339,7 @@ function VisionSection() {
                   <card.icon size={24} className={card.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
                 <h3 className="text-base font-bold text-white mb-2">{t(card.titleKey)}</h3>
-                <p className="text-sm text-white/90 leading-relaxed break-words">{t(card.descKey)}</p>
+                <p className="text-sm text-white leading-relaxed break-words">{t(card.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -367,7 +367,7 @@ function ProjectsSection() {
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("projects.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("projects.heading1")} <span className="text-gradient-gold">{t("projects.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white/90">{t("projects.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("projects.subtitle")}</p>
 
             <div className="mt-6 flex flex-wrap gap-4">
               <a
@@ -398,7 +398,7 @@ function ProjectsSection() {
                     <project.icon size={28} className={project.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold mb-3 text-white leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(project.titleKey)}</h3>
-                  <p className="text-sm sm:text-base text-white/90 leading-relaxed break-words [overflow-wrap:anywhere] flex-grow">{t(project.descKey)}</p>
+                  <p className="text-sm sm:text-base text-white leading-relaxed break-words [overflow-wrap:anywhere] flex-grow">{t(project.descKey)}</p>
                 </div>
               </div>
             </FadeIn>
@@ -425,7 +425,7 @@ function SelectedWorkSection() {
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("selectedwork.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("selectedwork.heading1")} <span className="text-gradient-gold">{t("selectedwork.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white/90">{t("selectedwork.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("selectedwork.subtitle")}</p>
           </FadeIn>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
@@ -441,7 +441,7 @@ function SelectedWorkSection() {
                     </div>
                   </div>
                   <h3 className="text-lg sm:text-2xl font-bold text-white mb-3 leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(item.titleKey)}</h3>
-                  <p className="text-white/90 leading-relaxed">{t(item.descKey)}</p>
+                  <p className="text-white leading-relaxed">{t(item.descKey)}</p>
                 </div>
               </div>
             </FadeIn>
@@ -493,14 +493,14 @@ function FounderSection() {
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
-                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio1")}</p>
-                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio2")}</p>
-                <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("founder.bio3")}</p>
+                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio1")}</p>
+                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio2")}</p>
+                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio3")}</p>
               </div>
               <FadeIn delay={0.3}>
                 <div className="relative mt-4 sm:mt-6 md:mt-8 p-4 sm:p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15">
                   <div className="absolute -top-3 left-6 text-4xl text-primary/30 font-serif">"</div>
-                  <p className="text-base text-white/90 italic leading-relaxed pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
+                  <p className="text-base text-white italic leading-relaxed pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
                   <p className="text-xs text-primary/60 mt-3 pl-4 font-semibold uppercase tracking-wider">— Dennis Charles</p>
                 </div>
               </FadeIn>
@@ -516,7 +516,7 @@ function FounderSection() {
                   "founder.pillar2",
                   "founder.pillar3",
                 ].map((item, i) => (
-                  <div key={i} className="rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-sm text-white/90">
+                  <div key={i} className="rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-sm text-white">
                     {t(item)}
                   </div>
                 ))}
@@ -565,11 +565,11 @@ function InnovationLabSection() {
               {t("innovation.badge")}
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("innovation.heading1")} <span className="text-gradient-cyan">{t("innovation.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white/90">{t("innovation.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("innovation.subtitle")}</p>
           </FadeIn>
         </div>
         <FadeIn delay={0.1}>
-          <p className="text-sm sm:text-base text-white/90/80 leading-relaxed text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
+          <p className="text-sm sm:text-base text-white leading-relaxed text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
           {products.map((product, i) => (
@@ -586,7 +586,7 @@ function InnovationLabSection() {
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{product.title}</h3>
-                  <p className="text-white/90 leading-relaxed">{t(product.descKey)}</p>
+                  <p className="text-white leading-relaxed">{t(product.descKey)}</p>
                   <div className={`mt-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
                     {t("innovation.status")}
                   </div>
@@ -607,7 +607,7 @@ function InnovationLabSection() {
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{t("innovation.more.title")}</h3>
-                <p className="text-white/90 leading-relaxed">{t("innovation.more.desc")}</p>
+                <p className="text-white leading-relaxed">{t("innovation.more.desc")}</p>
                 <div className="mt-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-primary/60">
                   {t("innovation.status")}
                 </div>
@@ -616,7 +616,7 @@ function InnovationLabSection() {
           </FadeIn>
         </div>
         <FadeIn delay={0.5}>
-          <p className="text-xs text-white/90/50 text-center mt-10 max-w-3xl mx-auto leading-relaxed italic" data-testid="text-innovation-disclaimer">{t("innovation.disclaimer")}</p>
+          <p className="text-xs text-white text-center mt-10 max-w-3xl mx-auto leading-relaxed italic" data-testid="text-innovation-disclaimer">{t("innovation.disclaimer")}</p>
         </FadeIn>
         <FadeIn delay={0.6}>
           <div className="flex justify-center mt-10">
@@ -652,7 +652,7 @@ function WhoWeWorkWithSection() {
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("clients.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white/90">{t("clients.subtitle")}</p>
+            <p className="text-base sm:text-lg text-white">{t("clients.subtitle")}</p>
           </FadeIn>
         </div>
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
@@ -663,7 +663,7 @@ function WhoWeWorkWithSection() {
                   <aud.icon size={26} className={aud.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
                 <h3 className="text-lg font-bold text-white mb-3 break-words">{t(aud.titleKey)}</h3>
-                <p className="text-sm text-white/90 leading-relaxed break-words">{t(aud.descKey)}</p>
+                <p className="text-sm text-white leading-relaxed break-words">{t(aud.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -694,7 +694,7 @@ function WhyUsSection() {
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("whyus.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
               </div>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whyus.desc")}</p>
+              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whyus.desc")}</p>
               <div className="space-y-4">
                 {highlights.map((item, i) => (
                   <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.08 }} viewport={{ once: true }} className="flex items-start gap-4 min-w-0">
@@ -713,7 +713,7 @@ function WhyUsSection() {
               <div className="relative p-8 sm:p-10 rounded-3xl bg-card border border-border/50 space-y-8 min-w-0">
                 <div className="space-y-2 min-w-0">
                   <h3 className="text-xl sm:text-2xl font-bold text-white break-words">{t("whyus.card.heading")}</h3>
-                  <p className="text-sm text-white/90 break-words">{t("whyus.card.subtitle")}</p>
+                  <p className="text-sm text-white break-words">{t("whyus.card.subtitle")}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-6">
                   {[
@@ -727,7 +727,7 @@ function WhyUsSection() {
                       </div>
                       <div>
                         <p className="font-semibold text-white text-sm">{t(item.labelKey)}</p>
-                        <p className="text-xs text-white/90 mt-0.5">{t(item.descKey)}</p>
+                        <p className="text-xs text-white mt-0.5">{t(item.descKey)}</p>
                       </div>
                     </div>
                   ))}
@@ -763,8 +763,8 @@ function WhatIsSection() {
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.15] break-words">
                 {t("whatis.heading1")} <span className="text-gradient-gold">{t("whatis.heading2")}</span>
               </h2>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whatis.p1")}</p>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("whatis.p2")}</p>
+              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whatis.p1")}</p>
+              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whatis.p2")}</p>
             </div>
           </FadeIn>
 
@@ -817,7 +817,7 @@ function UseCasesSection() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               {t("usecases.heading")}
             </h2>
-            <p className="text-base sm:text-lg text-white/90">
+            <p className="text-base sm:text-lg text-white">
               {t("usecases.subtitle")}
             </p>
           </FadeIn>
@@ -828,7 +828,7 @@ function UseCasesSection() {
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
                 <h3 className="text-xl font-bold mb-3 text-white break-words">{t(item.titleKey)}</h3>
-                <p className="text-white/90 leading-relaxed break-words">{t(item.descKey)}</p>
+                <p className="text-white leading-relaxed break-words">{t(item.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -870,7 +870,7 @@ function BlogSection() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               {t("blog.heading1")} <span className="text-gradient-gold">{t("blog.heading2")}</span>
             </h2>
-            <p className="text-base sm:text-lg text-white/90">
+            <p className="text-base sm:text-lg text-white">
               {t("blog.subtitle")}
             </p>
           </FadeIn>
@@ -884,7 +884,7 @@ function BlogSection() {
                   {t(post.tagKey)}
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-white break-words">{t(post.titleKey)}</h3>
-                <p className="text-white/90 leading-relaxed break-words">{t(post.descKey)}</p>
+                <p className="text-white leading-relaxed break-words">{t(post.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -935,7 +935,7 @@ function ProductsSystemsSection() {
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               What We’re <span className="text-gradient-gold">Building</span>
             </h2>
-            <p className="text-lg text-white/90 leading-relaxed">
+            <p className="text-lg text-white leading-relaxed">
               Denarixx is not only a digital solutions company. It is also building future-focused systems, products, and intelligent technology concepts.
             </p>
           </FadeIn>
@@ -946,7 +946,7 @@ function ProductsSystemsSection() {
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
                 <h3 className="text-xl font-bold mb-3 text-white break-words">{item.title}</h3>
-                <p className="text-white/90 leading-relaxed break-words">{item.desc}</p>
+                <p className="text-white leading-relaxed break-words">{item.desc}</p>
               </div>
             </FadeIn>
           ))}
@@ -972,7 +972,7 @@ function CTABannerSection() {
             <span>{t("cta.badge")}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
-          <p className="text-base sm:text-lg text-white/90 mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
+          <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
           <PremiumButton size="lg" onClick={() => scrollTo("#contact")} data-testid="button-cta-banner">
             {t("cta.button")}
             <ArrowRight size={18} className="ml-2" />
@@ -1025,12 +1025,12 @@ function ContactSection() {
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("contact.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></h2>
               </div>
-              <p className="text-base sm:text-lg text-white/90 leading-relaxed break-words">{t("contact.subtitle")}</p>
+              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("contact.subtitle")}</p>
               <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
                 <p className="text-sm font-semibold text-primary mb-1 uppercase tracking-wide">{t("contact.response")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-white break-words">{t("contact.24h")}</p>
-                <p className="text-sm text-white/90 mt-1">{t("contact.review")}</p>
+                <p className="text-sm text-white mt-1">{t("contact.review")}</p>
               </div>
               <div className="space-y-3 sm:space-y-4 md:space-y-5 pt-1 sm:pt-2">
                 <div className="flex items-start gap-4">
@@ -1041,7 +1041,7 @@ function ContactSection() {
                     <h4 className="text-white font-bold mb-1 text-sm">Email</h4>
                     <a
                       href="mailto:denarixx@gmx.de"
-                      className="text-white/90 text-sm hover:text-primary transition-colors"
+                      className="text-white text-sm hover:text-primary transition-colors"
                     >
                       denarixx@gmx.de
                     </a>
@@ -1057,7 +1057,7 @@ function ContactSection() {
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <a
                         href="tel:+4917660467839"
-                        className="text-white/90 text-sm hover:text-primary transition-colors"
+                        className="text-white text-sm hover:text-primary transition-colors"
                       >
                         +49 176 60467839
                       </a>
@@ -1080,18 +1080,18 @@ function ContactSection() {
                   </div>
                   <div>
                     <h4 className="text-white font-bold mb-1 text-sm">{t("contact.location")}</h4>
-                    <p className="text-white/90 text-sm leading-relaxed">
+                    <p className="text-white text-sm leading-relaxed">
                       Soltauer Straße 66A<br />
                       21244 Buchholz in der Nordheide<br />
                       Germany
                     </p>
-                    <p className="text-white/70 text-xs mt-1">{t("contact.location.value")}</p>
+                    <p className="text-white text-xs mt-1">{t("contact.location.value")}</p>
                   </div>
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
                 <img src={logoUrl} alt="Denarixx Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
-                <p className="text-sm text-white/90 leading-relaxed break-words">{t("contact.companydesc")}</p>
+                <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
           </FadeIn>
@@ -1099,7 +1099,7 @@ function ContactSection() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
                 <h3 className="text-xl font-bold text-white mb-1">{t("contact.form.title")}</h3>
-                <p className="text-sm text-white/90 break-words">{t("contact.form.subtitle")}</p>
+                <p className="text-sm text-white break-words">{t("contact.form.subtitle")}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
@@ -1154,7 +1154,7 @@ function ContactSection() {
                   <>{t("contact.form.submit")} <ArrowRight size={16} className="ml-2" /></>
                 )}
               </PremiumButton>
-              <p className="text-xs text-white/90 text-center">{t("contact.form.privacy")}</p>
+              <p className="text-xs text-white text-center">{t("contact.form.privacy")}</p>
             </form>
           </FadeIn>
         </div>
@@ -1185,7 +1185,7 @@ function NewsletterSection() {
         <FadeIn>
           <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-6 uppercase tracking-widest">{t("newsletter.badge")}</div>
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">{t("newsletter.heading")}</h3>
-          <p className="text-white/90 mb-8 text-sm leading-relaxed">{t("newsletter.text")}</p>
+          <p className="text-white mb-8 text-sm leading-relaxed">{t("newsletter.text")}</p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="form-newsletter">
             <Input type="email" placeholder="your@email.com" value={email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} required data-testid="input-newsletter-email" className="text-sm flex-1" />
             <PremiumButton type="submit" size="default" data-testid="button-newsletter-subscribe">
@@ -1260,7 +1260,7 @@ function FooterInstallButton() {
         </div>
         <div className="text-left">
           <p className="text-sm font-semibold text-white leading-tight">{t("pwa.install")}</p>
-          <p className="text-[11px] text-white/90 leading-tight mt-0.5">{t("pwa.install.desc")}</p>
+          <p className="text-[11px] text-white leading-tight mt-0.5">{t("pwa.install.desc")}</p>
         </div>
       </button>
       {showIosHint && (
@@ -1300,7 +1300,7 @@ function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
           <div className="lg:col-span-1">
             <img src={logoUrl} alt="Denarixx Technology" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
-            <p className="text-sm text-white/90 leading-relaxed mb-6">{t("footer.desc")}</p>
+            <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
             <div className="flex gap-3">
               {[
@@ -1309,7 +1309,7 @@ function Footer() {
                 { Icon: Instagram, href: "#", label: "Instagram" },
                 { Icon: Github, href: "#", label: "GitHub" },
               ].map(({ Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label} data-testid={`link-social-${label.toLowerCase().replace(/[^a-z]/g, "")}`} className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center text-white/90 hover:text-primary hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5">
+                <a key={label} href={href} aria-label={label} data-testid={`link-social-${label.toLowerCase().replace(/[^a-z]/g, "")}`} className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center text-white hover:text-primary hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5">
                   <Icon size={15} />
                 </a>
               ))}
@@ -1320,7 +1320,7 @@ function Footer() {
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.labelKey}>
-                  <button onClick={() => scrollTo(link.href)} className="text-sm text-white/90 hover:text-primary transition-colors flex items-center gap-1.5 group">
+                  <button onClick={() => scrollTo(link.href)} className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group">
                     <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200" />
                     {t(link.labelKey)}
                   </button>
@@ -1333,7 +1333,7 @@ function Footer() {
             <ul className="space-y-3">
               {services.map((key) => (
                 <li key={key}>
-                  <button onClick={() => scrollTo("#services")} className="text-sm text-white/90 hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
+                  <button onClick={() => scrollTo("#services")} className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
                     <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200 flex-shrink-0" />
                     {t(key)}
                   </button>
@@ -1344,18 +1344,18 @@ function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.legal")}</h4>
             <ul className="space-y-3 mb-8">
-              <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
-              <li><a href="/terms" data-testid="link-terms" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.terms")}</a></li>
-              <li><a href="/impressum" data-testid="link-impressum" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.impressum")}</a></li>
-              <li><a href="/cookies" data-testid="link-cookie-policy" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.cookies")}</a></li>
+              <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
+              <li><a href="/terms" data-testid="link-terms" className="text-sm text-white hover:text-primary transition-colors">{t("footer.terms")}</a></li>
+              <li><a href="/impressum" data-testid="link-impressum" className="text-sm text-white hover:text-primary transition-colors">{t("footer.impressum")}</a></li>
+              <li><a href="/cookies" data-testid="link-cookie-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.cookies")}</a></li>
             </ul>
             <FooterInstallButton />
           </div>
         </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/90">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
+          <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
           <div className="flex items-center gap-6">
-            <button onClick={scrollToTop} className="flex items-center gap-2 text-xs text-white/90 hover:text-primary transition-colors group" data-testid="button-back-to-top">
+            <button onClick={scrollToTop} className="flex items-center gap-2 text-xs text-white hover:text-primary transition-colors group" data-testid="button-back-to-top">
               {t("footer.backtotop")}
               <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />
             </button>

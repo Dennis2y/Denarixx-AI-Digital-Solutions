@@ -7,7 +7,7 @@
     --font-sans: 'Source Sans 3', system-ui, sans-serif;
 
     --background: 0 0% 7%;
-    --foreground: 0 0% 98%;
+    --foreground: 0 0% 100%;
 
     --card: 0 0% 10%;
     --card-foreground: 0 0% 98%;
@@ -22,7 +22,7 @@
     --secondary-foreground: 43 74% 49%;
 
     --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 75%;
+    --muted-foreground: 0 0% 92%;
 
     --accent: 43 74% 49%;
     --accent-foreground: 0 0% 9%;

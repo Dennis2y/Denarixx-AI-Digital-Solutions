@@ -73,7 +73,7 @@ export function Navbar() {
                 key={link.key}
                 onClick={() => scrollTo(link.href)}
                 data-testid={`link-nav-${link.key.split(".")[1]}`}
-                className="text-sm font-medium text-white/90 hover:text-primary transition-colors tracking-wide relative group"
+                className="text-sm font-medium text-white hover:text-primary transition-colors tracking-wide relative group"
               >
                 {t(link.key)}
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover:w-full transition-all duration-300" />

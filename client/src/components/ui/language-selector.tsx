@@ -24,8 +24,8 @@ export function LanguageSelector() {
         aria-label="Select language"
       >
         <span className="text-base leading-none">{currentOption.flag}</span>
-        <span className="hidden sm:inline text-xs text-white/90 font-medium">{currentOption.code.toUpperCase()}</span>
-        <ChevronDown size={12} className={`text-white/90 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span className="hidden sm:inline text-xs text-white font-medium">{currentOption.code.toUpperCase()}</span>
+        <ChevronDown size={12} className={`text-white transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open && (

@@ -268,7 +268,7 @@ export function Chatbot() {
                   <div className="relative">
                     <button
                       onClick={() => setShowModelSelect(!showModelSelect)}
-                      className="flex items-center gap-1 text-[11px] text-white/90 hover:text-primary transition-colors"
+                      className="flex items-center gap-1 text-[11px] text-white hover:text-primary transition-colors"
                       data-testid="button-model-select"
                     >
                       {MODELS.find(m => m.id === model)?.name || model}
@@ -280,7 +280,7 @@ export function Chatbot() {
                           <button
                             key={m.id}
                             onClick={() => { setModel(m.id); setShowModelSelect(false); }}
-                            className={`w-full text-left px-3 py-1.5 text-xs transition-colors ${model === m.id ? "text-primary bg-primary/5" : "text-white/90 hover:text-white hover:bg-secondary/50"}`}
+                            className={`w-full text-left px-3 py-1.5 text-xs transition-colors ${model === m.id ? "text-primary bg-primary/5" : "text-white hover:text-white hover:bg-secondary/50"}`}
                             data-testid={`button-model-${m.id}`}
                           >
                             {m.name}
@@ -293,7 +293,7 @@ export function Chatbot() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/90 hover:text-white hover:bg-secondary/50 transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-white hover:text-white hover:bg-secondary/50 transition-colors"
                 data-testid="button-close-chat"
               >
                 <X size={16} />
@@ -329,7 +329,7 @@ export function Chatbot() {
                   </div>
                   {msg.role === "user" && (
                     <div className="w-7 h-7 rounded-lg bg-secondary border border-border/30 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <User size={14} className="text-white/90" />
+                      <User size={14} className="text-white" />
                     </div>
                   )}
                 </div>
@@ -352,7 +352,7 @@ export function Chatbot() {
                   <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Bot size={14} className="text-primary" />
                   </div>
-                  <div className="bg-card border border-border/30 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white/90">
+                  <div className="bg-card border border-border/30 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white">
                     <span className="inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "0ms" }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "150ms" }} />
@@ -373,7 +373,7 @@ export function Chatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={label("placeholder")}
-                  className="flex-1 bg-secondary/50 border border-border/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/90 focus:outline-none focus:border-primary/50 transition-colors"
+                  className="flex-1 bg-secondary/50 border border-border/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white focus:outline-none focus:border-primary/50 transition-colors"
                   disabled={isBusy}
                   data-testid="input-chat-message"
                 />
@@ -395,7 +395,7 @@ export function Chatbot() {
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
           isOpen
-            ? "bg-card border border-border/50 text-white/90 hover:text-white"
+            ? "bg-card border border-border/50 text-white hover:text-white"
             : "bg-primary text-primary-foreground hover:bg-primary/90"
         }`}
         whileHover={{ scale: 1.05 }}
