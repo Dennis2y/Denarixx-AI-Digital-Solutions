@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { DENARIXX_SYSTEM_PROMPT } from "../shared/denarixx-chat";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
@@ -47,6 +48,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         "x-goog-api-key": process.env.GEMINI_API_KEY,
       },
       body: JSON.stringify({
+        systemInstruction: { parts: [{ text: DENARIXX_SYSTEM_PROMPT }] },
         contents: [
           {
             parts: [{ text: prompt }],

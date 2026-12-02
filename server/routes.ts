@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import { DENARIXX_SYSTEM_PROMPT } from "../shared/denarixx-chat";
 import { type Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
@@ -69,6 +70,7 @@ export async function registerRoutes(
           "x-goog-api-key": process.env.GEMINI_API_KEY,
         },
         body: JSON.stringify({
+          systemInstruction: { parts: [{ text: DENARIXX_SYSTEM_PROMPT }] },
           contents: [
             {
               parts: [{ text: prompt }],
