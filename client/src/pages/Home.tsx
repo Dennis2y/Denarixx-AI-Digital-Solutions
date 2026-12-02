@@ -90,12 +90,12 @@ function HeroSection() {
 
       <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
             Denarixx Technology
           </h1>
 
           <div className="overflow-hidden mb-5 sm:mb-8 motion-reduce:hidden" aria-hidden="true">
-            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-bold whitespace-nowrap">
+            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-semibold whitespace-nowrap">
               {[0, 1, 2, 3].map((repeat) => (
                 <span key={repeat} className="inline-flex items-center gap-6 pe-8">
                   <span className="text-gradient-cyan">{t("hero.research")}</span>
@@ -167,7 +167,7 @@ function AboutSection() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-base font-bold text-white mb-1">{t("about.aifirst")}</h4>
+                    <h4 className="text-base font-semibold text-white mb-1">{t("about.aifirst")}</h4>
                     <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.aifirst.desc")}</p>
                   </div>
                 </div>
@@ -178,7 +178,7 @@ function AboutSection() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-base font-bold text-white mb-1">{t("about.premium")}</h4>
+                    <h4 className="text-base font-semibold text-white mb-1">{t("about.premium")}</h4>
                     <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.premium.desc")}</p>
                   </div>
                 </div>
@@ -235,7 +235,7 @@ function ServicesSection() {
                   <div className={`p-3 rounded-xl mb-6 w-fit transition-colors ${service.accent ? "bg-cyan-500/10 group-hover:bg-cyan-500/20" : "bg-amber-500/10 group-hover:bg-amber-500/20"}`}>
                     <service.icon size={28} className={service.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-white break-words">{t(service.titleKey)}</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(service.titleKey)}</h3>
                   <p className="text-white leading-relaxed flex-grow text-sm">{t(service.descKey)}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {service.tagKeys.map((tagKey) => (
@@ -282,7 +282,7 @@ function ProcessSection() {
                   <step.icon size={28} className={step.color} />
                   <span className={`text-xs font-bold ${step.color} mt-1 opacity-60`}>{step.number}</span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-3 break-words">{t(step.titleKey)}</h3>
+                <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(step.titleKey)}</h3>
                 <p className="text-sm text-white leading-relaxed break-words">{t(step.descKey)}</p>
               </div>
             </FadeIn>
@@ -338,7 +338,7 @@ function VisionSection() {
                 <div className={`p-3 rounded-xl mb-4 w-fit ${card.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                   <card.icon size={24} className={card.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
-                <h3 className="text-base font-bold text-white mb-2">{t(card.titleKey)}</h3>
+                <h3 className="text-base font-semibold text-white mb-2">{t(card.titleKey)}</h3>
                 <p className="text-sm text-white leading-relaxed break-words">{t(card.descKey)}</p>
               </div>
             </FadeIn>
@@ -397,7 +397,7 @@ function ProjectsSection() {
                   <div className={`p-3 rounded-xl mb-6 w-fit ${project.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                     <project.icon size={28} className={project.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold mb-3 text-white leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(project.titleKey)}</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold mb-3 text-white leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(project.titleKey)}</h3>
                   <p className="text-sm sm:text-base text-white leading-relaxed break-words [overflow-wrap:anywhere] flex-grow">{t(project.descKey)}</p>
                 </div>
               </div>
@@ -440,7 +440,7 @@ function SelectedWorkSection() {
                       <item.icon size={22} className={item.accent ? "text-cyan-400" : "text-amber-400"} />
                     </div>
                   </div>
-                  <h3 className="text-lg sm:text-2xl font-bold text-white mb-3 leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(item.titleKey)}</h3>
+                  <h3 className="text-lg sm:text-2xl font-semibold text-white mb-3 leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(item.titleKey)}</h3>
                   <p className="text-white leading-relaxed">{t(item.descKey)}</p>
                 </div>
               </div>
@@ -476,7 +476,7 @@ function FounderSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                 <div className="absolute bottom-00 left-0 right-0 p-8">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white break-words" data-testid="text-founder-name">Dennis Charles</h3>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white break-words" data-testid="text-founder-name">Dennis Charles</h3>
                   <p className="text-primary font-semibold text-sm mt-1" data-testid="text-founder-title">{t("founder.role")}</p>
                 </div>
               </div>
@@ -489,7 +489,7 @@ function FounderSection() {
                   <div className="w-8 h-[2px] bg-primary" />
                   <span className="text-primary text-xs tracking-normal font-semibold">{t("founder.badge")}</span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
+                <h3 className="text-3xl md:text-4xl font-semibold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
@@ -585,7 +585,7 @@ function InnovationLabSection() {
                       {t(product.labelKey)}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{product.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3">{product.title}</h3>
                   <p className="text-white leading-relaxed">{t(product.descKey)}</p>
                   <div className={`mt-6 inline-flex items-center text-xs font-semibold tracking-normal ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
                     {t("innovation.status")}
@@ -606,7 +606,7 @@ function InnovationLabSection() {
                     {t("innovation.more.label")}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{t("innovation.more.title")}</h3>
+                <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3">{t("innovation.more.title")}</h3>
                 <p className="text-white leading-relaxed">{t("innovation.more.desc")}</p>
                 <div className="mt-6 inline-flex items-center text-xs font-semibold tracking-normal text-primary/60">
                   {t("innovation.status")}
@@ -662,7 +662,7 @@ function WhoWeWorkWithSection() {
                 <div className={`p-3 rounded-xl mb-6 w-fit ${aud.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                   <aud.icon size={26} className={aud.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-3 break-words">{t(aud.titleKey)}</h3>
+                <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(aud.titleKey)}</h3>
                 <p className="text-sm text-white leading-relaxed break-words">{t(aud.descKey)}</p>
               </div>
             </FadeIn>
@@ -712,7 +712,7 @@ function WhyUsSection() {
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary/15 to-cyan-500/10 rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
               <div className="relative p-8 sm:p-10 rounded-3xl bg-card border border-border/50 space-y-8 min-w-0">
                 <div className="space-y-2 min-w-0">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white break-words">{t("whyus.card.heading")}</h3>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white break-words">{t("whyus.card.heading")}</h3>
                   <p className="text-sm text-white break-words">{t("whyus.card.subtitle")}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-6">
@@ -827,7 +827,7 @@ function UseCasesSection() {
           {cases.map((item, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
-                <h3 className="text-xl font-bold mb-3 text-white break-words">{t(item.titleKey)}</h3>
+                <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(item.titleKey)}</h3>
                 <p className="text-white leading-relaxed break-words">{t(item.descKey)}</p>
               </div>
             </FadeIn>
@@ -883,7 +883,7 @@ function BlogSection() {
                 <div className="inline-block text-xs font-semibold tracking-normal px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
                   {t(post.tagKey)}
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-white break-words">{t(post.titleKey)}</h3>
+                <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(post.titleKey)}</h3>
                 <p className="text-white leading-relaxed break-words">{t(post.descKey)}</p>
               </div>
             </FadeIn>
@@ -945,7 +945,7 @@ function ProductsSystemsSection() {
           {items.map((item, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
-                <h3 className="text-xl font-bold mb-3 text-white break-words">{item.title}</h3>
+                <h3 className="text-xl font-semibold mb-3 text-white break-words">{item.title}</h3>
                 <p className="text-white leading-relaxed break-words">{item.desc}</p>
               </div>
             </FadeIn>
@@ -1038,7 +1038,7 @@ function ContactSection() {
                     <Mail className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold mb-1 text-sm">Email</h4>
+                    <h4 className="text-white font-semibold mb-1 text-sm">Email</h4>
                     <a
                       href="mailto:denarixx@gmx.de"
                       className="text-white text-sm hover:text-primary transition-colors"
@@ -1053,7 +1053,7 @@ function ContactSection() {
                     <Phone className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold mb-1 text-sm">Phone</h4>
+                    <h4 className="text-white font-semibold mb-1 text-sm">Phone</h4>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <a
                         href="tel:+4917660467839"
@@ -1079,7 +1079,7 @@ function ContactSection() {
                     <MapPin className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-bold mb-1 text-sm">{t("contact.location")}</h4>
+                    <h4 className="text-white font-semibold mb-1 text-sm">{t("contact.location")}</h4>
                     <p className="text-white text-sm leading-relaxed">
                       Soltauer Straße 66A<br />
                       21244 Buchholz in der Nordheide<br />
@@ -1098,7 +1098,7 @@ function ContactSection() {
           <FadeIn delay={0.2}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
-                <h3 className="text-xl font-bold text-white mb-1">{t("contact.form.title")}</h3>
+                <h3 className="text-xl font-semibold text-white mb-1">{t("contact.form.title")}</h3>
                 <p className="text-sm text-white break-words">{t("contact.form.subtitle")}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
@@ -1184,7 +1184,7 @@ function NewsletterSection() {
       <div className="container mx-auto px-4 max-w-2xl relative z-10 text-center">
         <FadeIn>
           <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-6 tracking-normal">{t("newsletter.badge")}</div>
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">{t("newsletter.heading")}</h3>
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-3">{t("newsletter.heading")}</h3>
           <p className="text-white mb-8 text-sm leading-relaxed">{t("newsletter.text")}</p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="form-newsletter">
             <Input type="email" placeholder="your@email.com" value={email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} required data-testid="input-newsletter-email" className="text-sm flex-1" />
