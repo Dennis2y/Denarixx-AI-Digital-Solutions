@@ -1034,10 +1034,10 @@ function ContactSection() {
                   <div>
                     <h4 className="text-white font-bold mb-1 text-sm">Email</h4>
                     <a
-                      href="mailto:info@denarixx.com"
+                      href="mailto:denarixx@gmx.de"
                       className="text-white/90 text-sm hover:text-primary transition-colors"
                     >
-                      info@denarixx.com
+                      denarixx@gmx.de
                     </a>
                   </div>
                 </div>

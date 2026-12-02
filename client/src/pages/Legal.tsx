@@ -120,7 +120,7 @@ export function PrivacyPolicy() {
         <p>{t("privacy.s11.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           Denarixx Technology<br />
-          Email: info@denarixx.com        </p>
+          Email: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );
@@ -191,7 +191,7 @@ export function TermsConditions() {
         <p>{t("terms.s11.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           Denarixx Technology<br />
-          Email: info@denarixx.com        </p>
+          Email: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );
@@ -316,7 +316,7 @@ export function CookiePolicy() {
         <p>{t("cookies.s7.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           Denarixx Technology<br />
-          Email: info@denarixx.com        </p>
+          Email: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );
