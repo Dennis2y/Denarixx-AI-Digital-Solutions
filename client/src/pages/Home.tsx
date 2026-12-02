@@ -90,16 +90,22 @@ function HeroSection() {
 
       <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <Sparkles size={14} />
-            <span>{t("hero.eyebrow")}</span>
-          </motion.div>
-          
           <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-tight">
             Denarixx Technology
           </h1>
-          
+
+          <div className="overflow-hidden mb-5 sm:mb-8 motion-reduce:hidden" aria-hidden="true">
+            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-bold tracking-tight whitespace-nowrap">
+              {[0, 1, 2, 3].map((repeat) => (
+                <span key={repeat} className="inline-flex items-center gap-6 pe-8">
+                  <span className="text-gradient-cyan">{t("hero.research")}</span>
+                  <span className="text-gradient-gold">{t("hero.trust.ai")}</span>
+                  <span className="text-gradient-purple">{t("hero.software")}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
           <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
