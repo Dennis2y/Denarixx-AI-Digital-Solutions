@@ -148,7 +148,7 @@ function AboutSection() {
           <FadeIn>
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div className="min-w-0">
-                <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
+                <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
                   {t("about.badge")}
                 </div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
@@ -190,7 +190,7 @@ function AboutSection() {
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
               <img src="/media/tech-abstract-bg.png" alt="Abstract technology visualization" className="relative rounded-3xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
               <div className="absolute -bottom-6 -right-6 p-6 bg-card border border-border/60 rounded-2xl shadow-2xl hidden md:block backdrop-blur-sm">
-                <p className="text-sm text-white uppercase tracking-wider font-semibold">{t("about.builtfor")}</p>
+                <p className="text-sm text-white tracking-normal font-semibold">{t("about.builtfor")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-gradient-gold mt-1">{t("about.thefuture")}</p>
               </div>
             </div>
@@ -219,7 +219,7 @@ function ServicesSection() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-400 text-xs font-semibold mb-4 uppercase tracking-widest">{t("services.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-400 text-xs font-semibold mb-4 tracking-normal">{t("services.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               {t("services.heading1")} <span className="text-gradient-gold">{t("services.heading2")}</span>
             </h2>
@@ -268,7 +268,7 @@ function ProcessSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">{t("process.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">{t("process.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("process.subtitle")}</p>
           </FadeIn>
@@ -313,7 +313,7 @@ function VisionSection() {
             <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
               <div className="inline-flex items-center gap-2 mb-8">
                 <div className="w-8 h-[2px] bg-primary" />
-                <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("nav.vision")}</span>
+                <span className="text-primary text-xs tracking-normal font-semibold">{t("nav.vision")}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
               <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
@@ -365,7 +365,7 @@ function ProjectsSection() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("projects.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("projects.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("projects.heading1")} <span className="text-gradient-gold">{t("projects.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("projects.subtitle")}</p>
 
@@ -423,7 +423,7 @@ function SelectedWorkSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("selectedwork.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("selectedwork.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("selectedwork.heading1")} <span className="text-gradient-gold">{t("selectedwork.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("selectedwork.subtitle")}</p>
           </FadeIn>
@@ -459,7 +459,7 @@ function FounderSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("founder.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("founder.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("founder.heading1")} <span className="text-gradient-gold">{t("founder.heading2")}</span></h2>
           </FadeIn>
         </div>
@@ -487,7 +487,7 @@ function FounderSection() {
               <div>
                 <div className="inline-flex items-center gap-2 mb-6">
                   <div className="w-8 h-[2px] bg-primary" />
-                  <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("founder.badge")}</span>
+                  <span className="text-primary text-xs tracking-normal font-semibold">{t("founder.badge")}</span>
                 </div>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Technology</p>
@@ -501,7 +501,7 @@ function FounderSection() {
                 <div className="relative mt-4 sm:mt-6 md:mt-8 p-4 sm:p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15">
                   <div className="absolute -top-3 left-6 text-4xl text-primary/30 font-serif">"</div>
                   <p className="text-base text-white italic leading-relaxed pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
-                  <p className="text-xs text-primary/60 mt-3 pl-4 font-semibold uppercase tracking-wider">— Dennis Charles</p>
+                  <p className="text-xs text-primary/60 mt-3 pl-4 font-semibold tracking-normal">— Dennis Charles</p>
                 </div>
               </FadeIn>
               <div className="flex flex-wrap gap-3 pt-4">
@@ -560,7 +560,7 @@ function InnovationLabSection() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
               <FlaskConical size={12} />
               {t("innovation.badge")}
             </div>
@@ -581,13 +581,13 @@ function InnovationLabSection() {
                     <div className={`p-3 rounded-xl w-fit ${product.accent ? "bg-cyan-500/10 border border-cyan-500/20" : "bg-amber-500/10 border border-amber-500/20"}`}>
                       <product.icon size={28} className={product.accent ? "text-cyan-400" : "text-amber-400"} />
                     </div>
-                    <span className={`text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider border ${product.accent ? "text-cyan-400/70 border-cyan-500/20 bg-cyan-500/5" : "text-amber-400/70 border-amber-500/20 bg-amber-500/5"}`}>
+                    <span className={`text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-normal border ${product.accent ? "text-cyan-400/70 border-cyan-500/20 bg-cyan-500/5" : "text-amber-400/70 border-amber-500/20 bg-amber-500/5"}`}>
                       {t(product.labelKey)}
                     </span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{product.title}</h3>
                   <p className="text-white leading-relaxed">{t(product.descKey)}</p>
-                  <div className={`mt-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
+                  <div className={`mt-6 inline-flex items-center text-xs font-semibold tracking-normal ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
                     {t("innovation.status")}
                   </div>
                 </div>
@@ -602,13 +602,13 @@ function InnovationLabSection() {
                   <div className="p-3 rounded-xl w-fit bg-primary/10 border border-primary/20">
                     <Lightbulb size={28} className="text-primary" />
                   </div>
-                  <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider border text-primary/70 border-primary/20 bg-primary/5">
+                  <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-normal border text-primary/70 border-primary/20 bg-primary/5">
                     {t("innovation.more.label")}
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">{t("innovation.more.title")}</h3>
                 <p className="text-white leading-relaxed">{t("innovation.more.desc")}</p>
-                <div className="mt-6 inline-flex items-center text-xs font-semibold uppercase tracking-wider text-primary/60">
+                <div className="mt-6 inline-flex items-center text-xs font-semibold tracking-normal text-primary/60">
                   {t("innovation.status")}
                 </div>
               </div>
@@ -650,7 +650,7 @@ function WhoWeWorkWithSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("clients.badge")}</div>
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("clients.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("clients.subtitle")}</p>
           </FadeIn>
@@ -691,7 +691,7 @@ function WhyUsSection() {
           <FadeIn>
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
-                <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("whyus.badge")}</div>
+                <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("whyus.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
               </div>
               <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whyus.desc")}</p>
@@ -757,7 +757,7 @@ function WhatIsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <FadeIn>
             <div className="space-y-6 min-w-0">
-              <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold uppercase tracking-widest">
+              <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold tracking-normal">
                 {t("whatis.badge")}
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.15] break-words">
@@ -811,7 +811,7 @@ function UseCasesSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 uppercase tracking-widest">
+            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
               {t("usecases.badge")}
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
@@ -864,7 +864,7 @@ function BlogSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">
               {t("blog.badge")}
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
@@ -880,7 +880,7 @@ function BlogSection() {
           {posts.map((post, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div className="h-full p-8 rounded-2xl bg-card border border-border/50 min-w-0">
-                <div className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
+                <div className="inline-block text-xs font-semibold tracking-normal px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
                   {t(post.tagKey)}
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-white break-words">{t(post.titleKey)}</h3>
@@ -929,7 +929,7 @@ function ProductsSystemsSection() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">
+            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">
               Products & Systems
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
@@ -1022,13 +1022,13 @@ function ContactSection() {
           <FadeIn>
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
-                <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 uppercase tracking-widest">{t("contact.badge")}</div>
+                <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("contact.badge")}</div>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></h2>
               </div>
               <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("contact.subtitle")}</p>
               <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
-                <p className="text-sm font-semibold text-primary mb-1 uppercase tracking-wide">{t("contact.response")}</p>
+                <p className="text-sm font-semibold text-primary mb-1 tracking-normal">{t("contact.response")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-white break-words">{t("contact.24h")}</p>
                 <p className="text-sm text-white mt-1">{t("contact.review")}</p>
               </div>
@@ -1103,23 +1103,23 @@ function ContactSection() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
-                  <label htmlFor="contact-name" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.name")} *</label>
+                  <label htmlFor="contact-name" className="text-sm font-semibold text-white">{t("contact.form.name")} *</label>
                   <Input id="contact-name" placeholder={t("contact.form.name")} data-testid="input-name" {...form.register("name")} className={`text-sm ${form.formState.errors.name ? "border-destructive/50" : ""}`} />
                   {form.formState.errors.name && <p className="text-xs text-destructive">{form.formState.errors.name.message}</p>}
                 </div>
                 <div className="space-y-2 min-w-0">
-                  <label htmlFor="contact-email" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.email")} *</label>
+                  <label htmlFor="contact-email" className="text-sm font-semibold text-white">{t("contact.form.email")} *</label>
                   <Input id="contact-email" type="email" placeholder="you@company.com" data-testid="input-email" {...form.register("email")} className={`text-sm ${form.formState.errors.email ? "border-destructive/50" : ""}`} />
                   {form.formState.errors.email && <p className="text-xs text-destructive">{form.formState.errors.email.message}</p>}
                 </div>
               </div>
               <div className="space-y-2 min-w-0">
-                <label htmlFor="contact-company" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.company")}</label>
+                <label htmlFor="contact-company" className="text-sm font-semibold text-white">{t("contact.form.company")}</label>
                 <Input id="contact-company" placeholder={t("contact.form.company")} data-testid="input-company" {...form.register("company")} className="text-sm" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
-                  <label htmlFor="contact-project-type" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.projecttype")}</label>
+                  <label htmlFor="contact-project-type" className="text-sm font-semibold text-white">{t("contact.form.projecttype")}</label>
                   <select id="contact-project-type" data-testid="select-project-type" {...form.register("projectType")} className="w-full h-11 px-4 text-sm rounded-lg bg-background border border-border text-white focus:outline-none focus:border-primary/50 transition-colors">
                     <option value="">{t("contact.form.selecttype")}</option>
                     <option value="AI System">{t("contact.form.aisystem")}</option>
@@ -1131,7 +1131,7 @@ function ContactSection() {
                   </select>
                 </div>
                 <div className="space-y-2 min-w-0">
-                  <label htmlFor="contact-budget" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.budget")}</label>
+                  <label htmlFor="contact-budget" className="text-sm font-semibold text-white">{t("contact.form.budget")}</label>
                   <select id="contact-budget" data-testid="select-budget" {...form.register("budget")} className="w-full h-11 px-4 text-sm rounded-lg bg-background border border-border text-white focus:outline-none focus:border-primary/50 transition-colors">
                     <option value="">{t("contact.form.selectrange")}</option>
                     <option value="Under €5,000">{t("contact.form.under5k")}</option>
@@ -1143,7 +1143,7 @@ function ContactSection() {
                 </div>
               </div>
               <div className="space-y-2 min-w-0">
-                <label htmlFor="contact-message" className="text-xs font-semibold text-white uppercase tracking-wide">{t("contact.form.brief")} *</label>
+                <label htmlFor="contact-message" className="text-sm font-semibold text-white">{t("contact.form.brief")} *</label>
                 <Textarea id="contact-message" placeholder={t("contact.form.brief")} data-testid="input-message" {...form.register("message")} className={`text-sm min-h-[90px] sm:min-h-[105px] md:min-h-[120px] ${form.formState.errors.message ? "border-destructive/50" : ""}`} />
                 {form.formState.errors.message && <p className="text-xs text-destructive">{form.formState.errors.message.message}</p>}
               </div>
@@ -1183,7 +1183,7 @@ function NewsletterSection() {
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       <div className="container mx-auto px-4 max-w-2xl relative z-10 text-center">
         <FadeIn>
-          <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-6 uppercase tracking-widest">{t("newsletter.badge")}</div>
+          <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-6 tracking-normal">{t("newsletter.badge")}</div>
           <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">{t("newsletter.heading")}</h3>
           <p className="text-white mb-8 text-sm leading-relaxed">{t("newsletter.text")}</p>
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="form-newsletter">
@@ -1316,7 +1316,7 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.nav")}</h4>
+            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.labelKey}>
@@ -1329,7 +1329,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.services")}</h4>
+            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.services")}</h4>
             <ul className="space-y-3">
               {services.map((key) => (
                 <li key={key}>
@@ -1342,7 +1342,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.legal")}</h4>
+            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.legal")}</h4>
             <ul className="space-y-3 mb-8">
               <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
               <li><a href="/terms" data-testid="link-terms" className="text-sm text-white hover:text-primary transition-colors">{t("footer.terms")}</a></li>
