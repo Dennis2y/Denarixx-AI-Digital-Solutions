@@ -90,12 +90,12 @@ function HeroSection() {
 
       <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tighter leading-tight">
+          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
             Denarixx Technology
           </h1>
 
           <div className="overflow-hidden mb-5 sm:mb-8 motion-reduce:hidden" aria-hidden="true">
-            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-bold tracking-tight whitespace-nowrap">
+            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-bold whitespace-nowrap">
               {[0, 1, 2, 3].map((repeat) => (
                 <span key={repeat} className="inline-flex items-center gap-6 pe-8">
                   <span className="text-gradient-cyan">{t("hero.research")}</span>
@@ -106,7 +106,7 @@ function HeroSection() {
             </div>
           </div>
 
-          <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto font-light leading-relaxed px-2 text-center">
+          <p className="text-sm sm:text-lg md:text-xl text-white/90 mb-7 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
           
@@ -316,7 +316,7 @@ function VisionSection() {
                 <span className="text-primary text-xs uppercase tracking-widest font-semibold">{t("nav.vision")}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
-              <p className="text-base md:text-xl text-white/90 mb-5 md:mb-8 font-light leading-relaxed">
+              <p className="text-base md:text-xl text-white/90 mb-5 md:mb-8 leading-relaxed">
                 {t("vision.paragraph")}
               </p>
               <div className="flex items-center gap-6">
