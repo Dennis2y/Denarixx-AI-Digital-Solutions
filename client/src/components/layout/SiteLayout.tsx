@@ -4,6 +4,7 @@ import { ArrowUp, ChevronRight, Download, Github, Instagram, Linkedin, MessageCi
 import { Navbar } from "@/components/layout/Navbar";
 import { Chatbot } from "@/components/ui/chatbot";
 import { useLanguage } from "@/hooks/use-language";
+import { SITE_NAVIGATION } from "./site-navigation";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
 function ScrollToTop() {
@@ -106,16 +107,6 @@ function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const { t } = useLanguage();
 
-  const navLinks = [
-    { labelKey: "nav.about", href: "/#about" },
-    { labelKey: "nav.solutions", href: "/#services" },
-    { labelKey: "nav.roadmap", href: "/#vision" },
-    { labelKey: "footer.innovationlab", href: "/#innovation-lab" },
-    { labelKey: "nav.future", href: "/future" },
-    { labelKey: "nav.insights", href: "/insights" },
-    { labelKey: "nav.contact", href: "/#contact" },
-  ];
-
   const services = [
     "services.ai", "services.web", "services.automation", "services.branding", "services.strategy",
   ];
@@ -124,7 +115,7 @@ function Footer() {
     <footer className="bg-background pt-12 sm:pt-16 md:pt-20 pb-8 md:pb-10 border-t border-border/30 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
           <div className="lg:col-span-1">
             <a href="/" className="inline-block mb-6 opacity-90 hover:opacity-100 transition-opacity">
               <BrandLogo />
@@ -147,11 +138,11 @@ function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
             <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.labelKey}>
+              {SITE_NAVIGATION.map((link) => (
+                <li key={link.key}>
                   <a href={link.href} className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group">
                     <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200" />
-                    {t(link.labelKey)}
+                    {t(link.key)}
                   </a>
                 </li>
               ))}
@@ -162,7 +153,7 @@ function Footer() {
             <ul className="space-y-3">
               {services.map((key) => (
                 <li key={key}>
-                  <a href="/#services" className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
+                  <a href="/solutions" className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
                     <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200 flex-shrink-0" />
                     {t(key)}
                   </a>

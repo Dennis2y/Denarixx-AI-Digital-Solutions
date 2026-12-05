@@ -31,4 +31,19 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://www.denarixxai.com/about</loc>
+  </url>
+  <url>
+    <loc>https://www.denarixxai.com/solutions</loc>
+  </url>
+  <url>
+    <loc>https://www.denarixxai.com/innovation-lab</loc>
+  </url>
+  <url>
+    <loc>https://www.denarixxai.com/roadmap</loc>
+  </url>
+  <url>
+    <loc>https://www.denarixxai.com/contact</loc>
+  </url>
 </urlset>

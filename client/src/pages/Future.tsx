@@ -216,7 +216,7 @@ function UseCasesSection() {
 function CTABannerSection() {
   const { t } = useLanguage();
   return (
-    <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
+    <section id="start-project" className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-cyan-500/10" />
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
@@ -229,7 +229,7 @@ function CTABannerSection() {
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
           <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
-          <PremiumLink size="lg" href="/#contact" data-testid="button-cta-banner">
+          <PremiumLink size="lg" href="/contact" data-testid="button-cta-banner">
             {t("cta.button")}
             <ArrowRight size={18} className="ml-2" />
           </PremiumLink>
@@ -250,6 +250,19 @@ export default function Future() {
           <p className="text-base sm:text-lg text-white leading-relaxed">{t("future.intro")}</p>
         </FadeIn>
       </div>
+      <nav aria-label={t("nav.future")} className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2 px-4 md:hidden">
+        {[
+          { href: "#who-we-work-with", label: "clients.badge" },
+          { href: "#why-us", label: "whyus.badge" },
+          { href: "#process", label: "process.badge" },
+          { href: "#use-cases", label: "usecases.badge" },
+          { href: "#start-project", label: "nav.cta" },
+        ].map(({ href, label }) => (
+          <a key={href} href={href} className="rounded-full border border-border px-3 py-2 text-sm text-white hover:text-primary">
+            {t(label)}
+          </a>
+        ))}
+      </nav>
       <WhoWeWorkWithSection />
       <WhyUsSection />
       <ProcessSection />
