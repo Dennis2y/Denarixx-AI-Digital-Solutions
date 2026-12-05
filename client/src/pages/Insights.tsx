@@ -11,7 +11,7 @@ export default function Insights() {
       descKey: "blog.card1.desc",
       tagKey: "blog.card1.tag",
       bodyKey: "blog.card1.body",
-      href: "/#about",
+      href: "/about",
       linkKey: "nav.about",
     },
     {

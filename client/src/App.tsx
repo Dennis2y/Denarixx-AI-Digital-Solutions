@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/hooks/use-theme";
 import { LanguageProvider } from "@/hooks/use-language";
 import { translations } from "@/lib/translations";
 import { Route, Switch } from "wouter";
-import Home from "./pages/Home";
+import Home, { SectionPage, sectionPagePaths } from "./pages/Home";
 import Future from "./pages/Future";
 import Insights from "./pages/Insights";
 import { PrivacyPolicy, TermsConditions, ImpressumPage, CookiePolicy } from "./pages/Legal";
@@ -25,6 +25,9 @@ function App() {
             <Toaster />
             <Switch>
               <Route path="/" component={Home} />
+              {sectionPagePaths.map(path => (
+                <Route key={path} path={path}><SectionPage path={path} /></Route>
+              ))}
               <Route path="/future" component={Future} />
               <Route path="/insights" component={Insights} />
               <Route path="/privacy">{() => (<><ScrollToTopOnMount /><PrivacyPolicy /></>)}</Route>

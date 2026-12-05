@@ -16,7 +16,8 @@ import { Linkedin, Instagram, Github } from "lucide-react";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { FadeIn } from "@/components/layout/FadeIn";
-import { PremiumButton } from "@/components/ui/premium-button";
+import { SITE_NAVIGATION } from "@/components/layout/site-navigation";
+import { PremiumButton, PremiumLink } from "@/components/ui/premium-button";
 import { Input } from "@/components/ui/premium-input";
 import { Textarea } from "@/components/ui/premium-textarea";
 import { useSubmitContact } from "@/hooks/use-contact";
@@ -24,14 +25,6 @@ import { useLanguage } from "@/hooks/use-language";
 import { insertContactSchema } from "@shared/schema";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import founderPhotoUrl from "@assets/dennis2_1772985309786.png";
-
-function scrollTo(href: string) {
-  const element = document.querySelector(href);
-  if (element) {
-    const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top: offsetTop, behavior: "smooth" });
-  }
-}
 
 function HeroSection() {
   const ref = useRef(null);
@@ -41,7 +34,7 @@ function HeroSection() {
   const { t } = useLanguage();
 
   return (
-    <section ref={ref} className="relative min-h-[78svh] md:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-10 md:pb-0 px-4 sm:px-6">
+    <section ref={ref} className="relative md:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-10 md:pb-0 px-4 sm:px-6">
       <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0 opacity-40">
         <source src="/media/hero_video.mp4" type="video/mp4" />
       </video>
@@ -76,13 +69,13 @@ function HeroSection() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-7 sm:mb-10">
-            <PremiumButton size="lg" onClick={() => scrollTo("#services")} className="w-full sm:w-auto" data-testid="button-explore-services">
+            <PremiumLink size="lg" href="/solutions" className="w-full sm:w-auto" data-testid="button-explore-services">
               {t("hero.cta1")}
               <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </PremiumButton>
-            <PremiumButton size="lg" variant="outline" onClick={() => scrollTo("#contact")} className="w-full sm:w-auto" data-testid="button-contact-hero">
+            </PremiumLink>
+            <PremiumLink size="lg" variant="outline" href="/contact" className="w-full sm:w-auto" data-testid="button-contact-hero">
               {t("hero.cta2")}
-            </PremiumButton>
+            </PremiumLink>
           </div>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
@@ -458,10 +451,6 @@ function InnovationLabSection() {
     { icon: MonitorSmartphone, title: "Future Smart Devices", labelKey: "innovation.smartdevices.label", descKey: "innovation.smartdevices.desc", accent: false },
   ];
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section id="innovation-lab" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -540,14 +529,14 @@ function InnovationLabSection() {
         </FadeIn>
         <FadeIn delay={0.6}>
           <div className="flex justify-center mt-10">
-            <button
-              onClick={scrollToContact}
+            <a
+              href="/contact"
               data-testid="button-discuss-concept"
               className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary/10 border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/20 hover:border-primary/50 transition-all duration-300"
             >
               {t("innovation.cta")}
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+            </a>
           </div>
         </FadeIn>
       </div>
@@ -840,16 +829,43 @@ function ContactSection() {
   );
 }
 
+const SECTION_PAGES = {
+  "/about": { title: "nav.about", content: <><AboutSection /><FounderSection /></> },
+  "/solutions": { title: "nav.solutions", content: <ServicesSection /> },
+  "/innovation-lab": { title: "innovation.badge", content: <InnovationLabSection /> },
+  "/roadmap": { title: "nav.roadmap", content: <RoadmapSection /> },
+  "/contact": { title: "nav.contact", content: <ContactSection /> },
+};
+
+export const sectionPagePaths = Object.keys(SECTION_PAGES) as (keyof typeof SECTION_PAGES)[];
+
+export function SectionPage({ path }: { path: keyof typeof SECTION_PAGES }) {
+  const page = SECTION_PAGES[path];
+
+  return (
+    <SiteLayout title={page.title}>
+      <div className="pt-20 md:pt-12">{page.content}</div>
+    </SiteLayout>
+  );
+}
+
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
     <SiteLayout>
       <HeroSection />
-      <AboutSection />
-      <FounderSection />
-      <ServicesSection />
-      <InnovationLabSection />
-      <RoadmapSection />
-      <ContactSection />
+      <nav aria-label={t("nav.menu")} className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 px-4 pb-10 md:hidden">
+        {SITE_NAVIGATION.map(({ key, href }) => (
+          <a key={href} href={href} className="flex items-center justify-between gap-2 rounded-xl border border-border/50 bg-card px-4 py-3 text-sm text-white hover:border-primary/40 hover:text-primary">
+            {t(key)}
+            <ChevronRight className="shrink-0 text-primary rtl:rotate-180" size={16} aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+      <div className="hidden md:block [&:has(:target)]:block">
+        {sectionPagePaths.map(path => <div key={path}>{SECTION_PAGES[path].content}</div>)}
+      </div>
     </SiteLayout>
   );
 }

@@ -5,14 +5,7 @@ import { LanguageSelector } from "@/components/ui/language-selector";
 import { useLanguage } from "@/hooks/use-language";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
-const NAV_LINKS = [
-  { key: "nav.about", href: "/#about" },
-  { key: "nav.solutions", href: "/#services" },
-  { key: "innovation.badge", href: "/#innovation-lab" },
-  { key: "nav.roadmap", href: "/#vision" },
-  { key: "nav.future", href: "/future" },
-  { key: "nav.insights", href: "/insights" },
-];
+import { SITE_NAVIGATION } from "./site-navigation";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,7 +42,7 @@ export function Navbar() {
       />
 
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           
           <a
             className="flex items-center shrink-0 group"
@@ -60,7 +53,7 @@ export function Navbar() {
           </a>
 
           <nav className="hidden xl:flex items-center gap-5" aria-label={t("nav.menu")}>
-            {NAV_LINKS.map((link) => (
+            {SITE_NAVIGATION.slice(0, -1).map((link) => (
               <a
                 key={link.key}
                 href={link.href}
@@ -76,7 +69,7 @@ export function Navbar() {
 
           <div className="hidden xl:flex items-center gap-3">
             <LanguageSelector />
-            <PremiumLink href="/#contact" size="sm" data-testid="button-nav-cta">
+            <PremiumLink href="/contact" size="sm" data-testid="button-nav-cta">
               {t("nav.cta")}
             </PremiumLink>
           </div>
@@ -103,7 +96,7 @@ export function Navbar() {
         ${mobileMenuOpen ? "visible max-h-[75dvh] !overflow-y-auto opacity-100" : "invisible max-h-0 opacity-0"}
       `}>
         <div className="flex flex-col px-4 py-6 gap-6">
-          {NAV_LINKS.map((link) => (
+          {SITE_NAVIGATION.slice(0, -1).map((link) => (
             <a
               key={link.key}
               href={link.href}
@@ -114,7 +107,7 @@ export function Navbar() {
               {t(link.key)}
             </a>
           ))}
-          <PremiumLink href="/#contact" onClick={() => setMobileMenuOpen(false)} className="w-full mt-2">
+          <PremiumLink href="/contact" onClick={() => setMobileMenuOpen(false)} className="w-full mt-2">
             {t("nav.cta")}
           </PremiumLink>
         </div>
