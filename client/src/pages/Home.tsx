@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import { Linkedin, Instagram, Github } from "lucide-react";
 
-import { Navbar } from "@/components/layout/Navbar";
-import { Chatbot } from "@/components/ui/chatbot";
+import { SiteLayout } from "@/components/layout/SiteLayout";
+import { FadeIn } from "@/components/layout/FadeIn";
 import { PremiumButton } from "@/components/ui/premium-button";
 import { Input } from "@/components/ui/premium-input";
 import { Textarea } from "@/components/ui/premium-textarea";
@@ -24,41 +24,6 @@ import { useLanguage } from "@/hooks/use-language";
 import { insertContactSchema } from "@shared/schema";
 import logoUrl from "@assets/Denarixx_1772975867904.png";
 import founderPhotoUrl from "@assets/dennis2_1772985309786.png";
-
-const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: "easeOut" }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
-
-function ScrollToTop() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <motion.button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      initial={false}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 20, pointerEvents: visible ? "auto" : "none" }}
-      transition={{ duration: 0.3 }}
-      data-testid="button-scroll-to-top"
-      aria-label="Scroll to top"
-      className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center shadow-[0_0_20px_rgba(191,149,63,0.4)] hover:bg-primary hover:shadow-[0_0_30px_rgba(191,149,63,0.6)] transition-all duration-300 hover:-translate-y-1"
-    >
-      <ArrowUp size={20} />
-    </motion.button>
-  );
-}
 
 function scrollTo(href: string) {
   const element = document.querySelector(href);
@@ -91,7 +56,7 @@ function HeroSection() {
       <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
           <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-            Denarixx Technology
+            DENARIXX Technology
           </h1>
 
           <div className="overflow-hidden mb-5 sm:mb-8 motion-reduce:hidden" aria-hidden="true">
@@ -207,6 +172,7 @@ function ServicesSection() {
     { icon: Bot, titleKey: "services.ai", descKey: "services.ai.desc", color: "from-cyan-500/10 to-blue-500/5", accent: true, tagKeys: ["services.tag.ml", "services.tag.nlp", "services.tag.predictive"] },
     { icon: Layers, titleKey: "services.web", descKey: "services.web.desc", color: "from-amber-500/10 to-orange-500/5", accent: false, tagKeys: ["services.tag.uiux", "services.tag.fullstack", "services.tag.responsive"] },
     { icon: Cpu, titleKey: "services.automation", descKey: "services.automation.desc", color: "from-cyan-500/10 to-teal-500/5", accent: true, tagKeys: ["services.tag.workflow", "services.tag.apis", "services.tag.integration"] },
+    { icon: Smartphone, titleKey: "projects.product", descKey: "projects.product.desc", color: "from-amber-500/10 to-orange-500/5", accent: false, tagKeys: [] },
     { icon: PenTool, titleKey: "services.branding", descKey: "services.branding.desc", color: "from-amber-500/10 to-yellow-500/5", accent: false, tagKeys: ["services.tag.brandid", "services.tag.visualdesign", "services.tag.strategy"] },
     { icon: TrendingUp, titleKey: "services.strategy", descKey: "services.strategy.desc", color: "from-cyan-500/10 to-blue-500/5", accent: true, tagKeys: ["services.tag.growth", "services.tag.analytics", "services.tag.roadmapping"] },
   ];
@@ -219,9 +185,8 @@ function ServicesSection() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-400 text-xs font-semibold mb-4 tracking-normal">{t("services.badge")}</div>
             <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
-              {t("services.heading1")} <span className="text-gradient-gold">{t("services.heading2")}</span>
+              <span className="text-gradient-gold">{t("nav.solutions")}</span>
             </h2>
             <p className="text-base sm:text-lg text-white">{t("services.subtitle")}</p>
           </FadeIn>
@@ -252,48 +217,7 @@ function ServicesSection() {
   );
 }
 
-function ProcessSection() {
-  const { t } = useLanguage();
-  const steps = [
-    { number: "01", icon: Search, titleKey: "process.discover", descKey: "process.discover.desc", color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
-    { number: "02", icon: Lightbulb, titleKey: "process.design", descKey: "process.design.desc", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
-    { number: "03", icon: Code2, titleKey: "process.build", descKey: "process.build.desc", color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
-    { number: "04", icon: Rocket, titleKey: "process.launch", descKey: "process.launch.desc", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
-    { number: "05", icon: BarChart3, titleKey: "process.scale", descKey: "process.scale.desc", color: "text-cyan-400", bg: "bg-cyan-500/10", border: "border-cyan-500/20" },
-  ];
-
-  return (
-    <section id="process" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
-          <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">{t("process.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white">{t("process.subtitle")}</p>
-          </FadeIn>
-        </div>
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-8 relative overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0">
-          <div className="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-cyan-500/20 via-amber-500/20 to-cyan-500/20" />
-          {steps.map((step, i) => (
-            <FadeIn key={i} delay={i * 0.1}>
-              <div data-testid={`card-process-${i}`} className="relative flex flex-col items-start group min-w-[72vw] sm:min-w-[55vw] md:min-w-0 snap-center p-5 md:p-0 rounded-2xl md:rounded-none border border-border/40 md:border-0 bg-card/40 md:bg-transparent">
-                <div className={`relative z-10 w-20 h-20 rounded-2xl ${step.bg} border ${step.border} flex flex-col items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <step.icon size={28} className={step.color} />
-                  <span className={`text-xs font-bold ${step.color} mt-1 opacity-60`}>{step.number}</span>
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(step.titleKey)}</h3>
-                <p className="text-sm text-white leading-relaxed break-words">{t(step.descKey)}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function VisionSection() {
+function RoadmapSection() {
   const { t } = useLanguage();
   const cards = [
     { icon: BrainCircuit, titleKey: "vision.card.ai", descKey: "vision.card.ai.desc", accent: true },
@@ -311,13 +235,9 @@ function VisionSection() {
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10 group-hover:via-background/70 transition-all duration-500" />
             <img src="/media/ai-network-bg.png" alt="Technology network visualization" className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
             <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
-              <div className="inline-flex items-center gap-2 mb-8">
-                <div className="w-8 h-[2px] bg-primary" />
-                <span className="text-primary text-xs tracking-normal font-semibold">{t("nav.vision")}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight">{t("vision.heading1")} <span className="text-gradient-gold">{t("vision.heading2")}</span></h2>
+              <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight"><span className="text-gradient-gold">{t("nav.roadmap")}</span></h2>
               <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
-                {t("vision.paragraph")}
+                {t("roadmap.intro")}
               </p>
               <div className="flex items-center gap-6">
                 <div className="w-14 h-14 rounded-full border-2 border-primary/30 flex items-center justify-center text-primary flex-shrink-0 group-hover:border-primary/60 transition-colors">
@@ -490,7 +410,7 @@ function FounderSection() {
                   <span className="text-primary text-xs tracking-normal font-semibold">{t("founder.badge")}</span>
                 </div>
                 <h3 className="text-3xl md:text-4xl font-semibold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
-                <p className="text-primary font-semibold mb-6">{t("founder.role")} — Denarixx Technology</p>
+                <p className="text-primary font-semibold mb-6">{t("founder.role")} — DENARIXX Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
                 <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio1")}</p>
@@ -635,112 +555,6 @@ function InnovationLabSection() {
   );
 }
 
-function WhoWeWorkWithSection() {
-  const { t } = useLanguage();
-  const audiences = [
-    { icon: Rocket, titleKey: "clients.startups", descKey: "clients.startups.desc", accent: true },
-    { icon: Building2, titleKey: "clients.smb", descKey: "clients.smb.desc", accent: false },
-    { icon: Crown, titleKey: "clients.premium", descKey: "clients.premium.desc", accent: true },
-    { icon: User, titleKey: "clients.founders", descKey: "clients.founders.desc", accent: false },
-    { icon: MonitorSmartphone, titleKey: "clients.digital", descKey: "clients.digital.desc", accent: true },
-  ];
-
-  return (
-    <section id="who-we-work-with" className="py-10 sm:py-16 md:py-36 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
-          <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("clients.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
-            <p className="text-base sm:text-lg text-white">{t("clients.subtitle")}</p>
-          </FadeIn>
-        </div>
-        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none pb-3 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
-          {audiences.map((aud, i) => (
-            <FadeIn key={i} delay={i * 0.08}>
-              <div data-testid={`card-audience-${i}`} className={`group h-full p-5 sm:p-8 rounded-2xl bg-card border border-border/50 transition-all duration-300 hover:-translate-y-2 ${aud.accent ? "hover-glow-cyan" : "hover-glow"} min-w-[82vw] sm:min-w-[65vw] md:min-w-0 snap-center`}>
-                <div className={`p-3 rounded-xl mb-6 w-fit ${aud.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
-                  <aud.icon size={26} className={aud.accent ? "text-cyan-400" : "text-amber-400"} />
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(aud.titleKey)}</h3>
-                <p className="text-sm text-white leading-relaxed break-words">{t(aud.descKey)}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhyUsSection() {
-  const { t } = useLanguage();
-  const highlights = [
-    { icon: BrainCircuit, textKey: "whyus.h1", color: "text-cyan-400" },
-    { icon: Palette, textKey: "whyus.h2", color: "text-amber-400" },
-    { icon: Server, textKey: "whyus.h3", color: "text-cyan-400" },
-    { icon: Target, textKey: "whyus.h4", color: "text-amber-400" },
-    { icon: Code2, textKey: "whyus.h5", color: "text-cyan-400" },
-    { icon: Shield, textKey: "whyus.h6", color: "text-amber-400" },
-  ];
-
-  return (
-    <section id="why-us" className="py-16 sm:py-20 md:py-36 relative">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
-          <FadeIn>
-            <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
-              <div>
-                <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("whyus.badge")}</div>
-                <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
-              </div>
-              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whyus.desc")}</p>
-              <div className="space-y-4">
-                {highlights.map((item, i) => (
-                  <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.08 }} viewport={{ once: true }} className="flex items-start gap-4 min-w-0">
-                    <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${item.color === "text-cyan-400" ? "bg-cyan-500/10 border border-cyan-500/20" : "bg-amber-500/10 border border-amber-500/20"}`}>
-                      <item.icon size={20} className={`${item.color} flex-shrink-0`} />
-                    </div>
-                    <p className="text-white font-medium break-words">{t(item.textKey)}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/15 to-cyan-500/10 rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
-              <div className="relative p-8 sm:p-10 rounded-3xl bg-card border border-border/50 space-y-8 min-w-0">
-                <div className="space-y-2 min-w-0">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white break-words">{t("whyus.card.heading")}</h3>
-                  <p className="text-sm text-white break-words">{t("whyus.card.subtitle")}</p>
-                </div>
-                <div className="grid grid-cols-1 gap-6">
-                  {[
-                    { labelKey: "whyus.card.t1", descKey: "whyus.card.t1.desc", icon: Target },
-                    { labelKey: "whyus.card.t2", descKey: "whyus.card.t2.desc", icon: Code2 },
-                    { labelKey: "whyus.card.t3", descKey: "whyus.card.t3.desc", icon: Shield },
-                  ].map((item, i) => (
-                    <div key={i} className="flex gap-4 items-start min-w-0">
-                      <div className="p-2.5 rounded-lg bg-primary/10 border border-primary/20 flex-shrink-0">
-                        <item.icon size={18} className="text-primary" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-white text-sm">{t(item.labelKey)}</p>
-                        <p className="text-xs text-white mt-0.5">{t(item.descKey)}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function WhatIsSection() {
   const { t } = useLanguage();
 
@@ -784,117 +598,6 @@ function WhatIsSection() {
     </section>
   );
 }
-
-function UseCasesSection() {
-  const { t } = useLanguage();
-  const cases = [
-    {
-      titleKey: "usecases.card1.title",
-      descKey: "usecases.card1.desc",
-    },
-    {
-      titleKey: "usecases.card2.title",
-      descKey: "usecases.card2.desc",
-    },
-    {
-      titleKey: "usecases.card3.title",
-      descKey: "usecases.card3.desc",
-    },
-    {
-      titleKey: "usecases.card4.title",
-      descKey: "usecases.card4.desc",
-    },
-  ];
-
-  return (
-    <section id="use-cases" className="py-14 sm:py-18 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
-          <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
-              {t("usecases.badge")}
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
-              {t("usecases.heading")}
-            </h2>
-            <p className="text-base sm:text-lg text-white">
-              {t("usecases.subtitle")}
-            </p>
-          </FadeIn>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-          {cases.map((item, i) => (
-            <FadeIn key={i} delay={i * 0.08}>
-              <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
-                <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(item.titleKey)}</h3>
-                <p className="text-white leading-relaxed break-words">{t(item.descKey)}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function BlogSection() {
-  const { t } = useLanguage();
-
-  const posts = [
-    {
-      titleKey: "blog.card1.title",
-      descKey: "blog.card1.desc",
-      tagKey: "blog.card1.tag",
-    },
-    {
-      titleKey: "blog.card2.title",
-      descKey: "blog.card2.desc",
-      tagKey: "blog.card2.tag",
-    },
-    {
-      titleKey: "blog.card3.title",
-      descKey: "blog.card3.desc",
-      tagKey: "blog.card3.tag",
-    },
-  ];
-
-  return (
-    <section id="blog" className="py-14 sm:py-18 md:py-32 relative">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
-          <FadeIn>
-            <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">
-              {t("blog.badge")}
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
-              {t("blog.heading1")} <span className="text-gradient-gold">{t("blog.heading2")}</span>
-            </h2>
-            <p className="text-base sm:text-lg text-white">
-              {t("blog.subtitle")}
-            </p>
-          </FadeIn>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {posts.map((post, i) => (
-            <FadeIn key={i} delay={i * 0.08}>
-              <div className="h-full p-8 rounded-2xl bg-card border border-border/50 min-w-0">
-                <div className="inline-block text-xs font-semibold tracking-normal px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
-                  {t(post.tagKey)}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(post.titleKey)}</h3>
-                <p className="text-white leading-relaxed break-words">{t(post.descKey)}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 
 function ProductsSystemsSection() {
   const items = [
@@ -956,32 +659,6 @@ function ProductsSystemsSection() {
   );
 }
 
-
-function CTABannerSection() {
-  const { t } = useLanguage();
-  return (
-    <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-cyan-500/10" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50" />
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute bottom-00 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
-      <div className="container mx-auto px-4 max-w-4xl relative z-10 text-center">
-        <FadeIn>
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
-            <Sparkles size={14} />
-            <span>{t("cta.badge")}</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
-          <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
-          <PremiumButton size="lg" onClick={() => scrollTo("#contact")} data-testid="button-cta-banner">
-            {t("cta.button")}
-            <ArrowRight size={18} className="ml-2" />
-          </PremiumButton>
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
 
 function ContactSection() {
   const { mutate: submitContact, isPending } = useSubmitContact();
@@ -1066,7 +743,7 @@ function ContactSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary text-xs font-semibold hover:underline"
-                        aria-label="Contact Denarixx Technology on WhatsApp"
+                        aria-label="Contact DENARIXX Technology on WhatsApp"
                       >
                         WhatsApp
                       </a>
@@ -1090,7 +767,7 @@ function ContactSection() {
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
-                <img src={logoUrl} alt="Denarixx Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
+                <img src={logoUrl} alt="DENARIXX Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
                 <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
@@ -1163,233 +840,16 @@ function ContactSection() {
   );
 }
 
-function NewsletterSection() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const { t } = useLanguage();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
-      setEmail("");
-      setTimeout(() => setSubmitted(false), 4000);
-    }
-  };
-
-  return (
-    <section className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-cyan-500/5" />
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="container mx-auto px-4 max-w-2xl relative z-10 text-center">
-        <FadeIn>
-          <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-6 tracking-normal">{t("newsletter.badge")}</div>
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-white mb-3">{t("newsletter.heading")}</h3>
-          <p className="text-white mb-8 text-sm leading-relaxed">{t("newsletter.text")}</p>
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" data-testid="form-newsletter">
-            <Input type="email" placeholder="your@email.com" value={email} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} required data-testid="input-newsletter-email" className="text-sm flex-1" />
-            <PremiumButton type="submit" size="default" data-testid="button-newsletter-subscribe">
-              <Send size={14} className="mr-2" />
-              {t("newsletter.subscribe")}
-            </PremiumButton>
-          </form>
-          {submitted && (
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-sm text-primary mt-4 font-medium" data-testid="text-newsletter-success">
-              {t("newsletter.thanks")}
-            </motion.p>
-          )}
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
-
-function FooterInstallButton() {
-  const { t } = useLanguage();
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-  const [isIos, setIsIos] = useState(false);
-  const [showIosHint, setShowIosHint] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(display-mode: standalone)").matches || (window.navigator as any).standalone) {
-      setIsInstalled(true);
-      return;
-    }
-
-    const ua = window.navigator.userAgent;
-    const iosDevice = /iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream;
-    setIsIos(iosDevice);
-
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
-
-  const handleInstall = async () => {
-    if (isIos) {
-      setShowIosHint(!showIosHint);
-      return;
-    }
-    if (!deferredPrompt) {
-      setShowIosHint(!showIosHint);
-      return;
-    }
-    deferredPrompt.prompt();
-    const result = await deferredPrompt.userChoice;
-    if (result.outcome === "accepted") {
-      setIsInstalled(true);
-    }
-    setDeferredPrompt(null);
-  };
-
-  if (isInstalled) return null;
-
-  return (
-    <div className="space-y-2 min-w-0">
-      <button
-        onClick={handleInstall}
-        className="group flex items-center gap-2.5 px-4 py-2.5 w-full rounded-xl bg-gradient-to-r from-primary/15 to-primary/5 border border-primary/30 hover:border-primary/60 hover:from-primary/25 hover:to-primary/10 transition-all duration-300"
-        data-testid="button-footer-install"
-      >
-        <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/30 transition-colors">
-          <Download size={15} className="text-primary" />
-        </div>
-        <div className="text-left">
-          <p className="text-sm font-semibold text-white leading-tight">{t("pwa.install")}</p>
-          <p className="text-[11px] text-white leading-tight mt-0.5">{t("pwa.install.desc")}</p>
-        </div>
-      </button>
-      {showIosHint && (
-        <motion.p
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="text-xs text-primary/80 bg-primary/5 border border-primary/20 rounded-lg px-3 py-2 leading-relaxed"
-          data-testid="text-ios-hint"
-        >
-          {t("pwa.ios.hint")}
-        </motion.p>
-      )}
-    </div>
-  );
-}
-
-function Footer() {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const { t } = useLanguage();
-
-  const navLinks = [
-    { labelKey: "nav.about", href: "#about" },
-    { labelKey: "nav.services", href: "#services" },
-    { labelKey: "nav.vision", href: "#vision" },
-    { labelKey: "footer.innovationlab", href: "#innovation-lab" },
-    { labelKey: "nav.contact", href: "#contact" },
-  ];
-
-  const services = [
-    "services.ai", "services.web", "services.automation", "services.branding", "services.strategy",
-  ];
-
-  return (
-    <footer className="bg-background pt-12 sm:pt-16 md:pt-20 pb-8 md:pb-10 border-t border-border/30 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-border/60 to-transparent" />
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
-          <div className="lg:col-span-1">
-            <img src={logoUrl} alt="Denarixx Technology" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
-            <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
-            <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
-            <div className="flex gap-3">
-              {[
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: MessageCircle, href: "#", label: "X (Twitter)" },
-                { Icon: Instagram, href: "#", label: "Instagram" },
-                { Icon: Github, href: "#", label: "GitHub" },
-              ].map(({ Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label} data-testid={`link-social-${label.toLowerCase().replace(/[^a-z]/g, "")}`} className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center text-white hover:text-primary hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5">
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.labelKey}>
-                  <button onClick={() => scrollTo(link.href)} className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group">
-                    <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200" />
-                    {t(link.labelKey)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.services")}</h4>
-            <ul className="space-y-3">
-              {services.map((key) => (
-                <li key={key}>
-                  <button onClick={() => scrollTo("#services")} className="text-sm text-white hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
-                    <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200 flex-shrink-0" />
-                    {t(key)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.legal")}</h4>
-            <ul className="space-y-3 mb-8">
-              <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
-              <li><a href="/terms" data-testid="link-terms" className="text-sm text-white hover:text-primary transition-colors">{t("footer.terms")}</a></li>
-              <li><a href="/impressum" data-testid="link-impressum" className="text-sm text-white hover:text-primary transition-colors">{t("footer.impressum")}</a></li>
-              <li><a href="/cookies" data-testid="link-cookie-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.cookies")}</a></li>
-            </ul>
-            <FooterInstallButton />
-          </div>
-        </div>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
-          <div className="flex items-center gap-6">
-            <button onClick={scrollToTop} className="flex items-center gap-2 text-xs text-white hover:text-primary transition-colors group" data-testid="button-back-to-top">
-              {t("footer.backtotop")}
-              <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      <ScrollToTop />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <InnovationLabSection />
-        <WhatIsSection />
-        <ServicesSection />
-        <ProcessSection />
-        <UseCasesSection />
-        <VisionSection />
-        <FounderSection />
-        <WhoWeWorkWithSection />
-        <WhyUsSection />
-        <BlogSection />
-        <CTABannerSection />
-        <ContactSection />
-      </main>
-      <NewsletterSection />
-      <Footer />
-      <Chatbot />
-    </div>
+    <SiteLayout>
+      <HeroSection />
+      <AboutSection />
+      <FounderSection />
+      <ServicesSection />
+      <InnovationLabSection />
+      <RoadmapSection />
+      <ContactSection />
+    </SiteLayout>
   );
 }

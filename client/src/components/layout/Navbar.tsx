@@ -1,15 +1,17 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { PremiumButton } from "@/components/ui/premium-button";
+import { PremiumLink } from "@/components/ui/premium-button";
 import { LanguageSelector } from "@/components/ui/language-selector";
 import { useLanguage } from "@/hooks/use-language";
 import logoUrl from "@assets/Denarixx_1772975867904.png";
 
-const NAV_KEYS = [
-  { key: "nav.about", href: "#about" },
-  { key: "nav.services", href: "#services" },
-  { key: "nav.vision", href: "#vision" },
-  { key: "nav.contact", href: "#contact" },
+const NAV_LINKS = [
+  { key: "nav.about", href: "/#about" },
+  { key: "nav.solutions", href: "/#services" },
+  { key: "innovation.badge", href: "/#innovation-lab" },
+  { key: "nav.roadmap", href: "/#vision" },
+  { key: "nav.future", href: "/future" },
+  { key: "nav.insights", href: "/insights" },
 ];
 
 export function Navbar() {
@@ -25,18 +27,12 @@ export function Navbar() {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(total > 0 ? (scrolled / total) * 100 : 0);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (href: string) => {
-    setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: offsetTop, behavior: "smooth" });
-    }
-  };
+  const currentPath = window.location.pathname;
 
   return (
     <header
@@ -55,46 +51,49 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
         <div className="flex items-center justify-between">
           
-          <div 
-            className="flex items-center cursor-pointer group" 
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          <a
+            className="flex items-center shrink-0 group"
+            href="/"
             data-testid="link-logo"
           >
             <img 
               src={logoUrl} 
-              alt="Denarixx Technology"
+              alt="DENARIXX Technology"
               className="h-8 md:h-10 object-contain transition-transform duration-500 group-hover:scale-105" 
             />
-          </div>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-            {NAV_KEYS.map((link) => (
-              <button
+          <nav className="hidden xl:flex items-center gap-5" aria-label={t("nav.menu")}>
+            {NAV_LINKS.map((link) => (
+              <a
                 key={link.key}
-                onClick={() => scrollTo(link.href)}
+                href={link.href}
+                aria-current={currentPath === link.href ? "page" : undefined}
                 data-testid={`link-nav-${link.key.split(".")[1]}`}
                 className="text-sm font-medium text-white hover:text-primary transition-colors tracking-wide relative group"
               >
                 {t(link.key)}
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover:w-full transition-all duration-300" />
-              </button>
+              </a>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-3">
             <LanguageSelector />
-            <PremiumButton onClick={() => scrollTo("#contact")} size="sm" data-testid="button-nav-cta">
+            <PremiumLink href="/#contact" size="sm" data-testid="button-nav-cta">
               {t("nav.cta")}
-            </PremiumButton>
+            </PremiumLink>
           </div>
 
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <LanguageSelector />
             <button 
               className="text-white p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               data-testid="button-mobile-menu"
-              aria-label="Toggle menu"
+              aria-label={t("nav.menu")}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -102,26 +101,28 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className={`
-        md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50
+      <nav id="mobile-navigation" aria-label={t("nav.menu")} className={`
+        xl:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50
         transition-all duration-300 ease-in-out overflow-hidden
-        ${mobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}
+        ${mobileMenuOpen ? "visible max-h-[75dvh] !overflow-y-auto opacity-100" : "invisible max-h-0 opacity-0"}
       `}>
         <div className="flex flex-col px-4 py-6 gap-6">
-          {NAV_KEYS.map((link) => (
-            <button
+          {NAV_LINKS.map((link) => (
+            <a
               key={link.key}
-              onClick={() => scrollTo(link.href)}
+              href={link.href}
+              aria-current={currentPath === link.href ? "page" : undefined}
+              onClick={() => setMobileMenuOpen(false)}
               className="text-left text-lg font-medium text-white hover:text-primary transition-colors"
             >
               {t(link.key)}
-            </button>
+            </a>
           ))}
-          <PremiumButton onClick={() => scrollTo("#contact")} className="w-full mt-2">
+          <PremiumLink href="/#contact" onClick={() => setMobileMenuOpen(false)} className="w-full mt-2">
             {t("nav.cta")}
-          </PremiumButton>
+          </PremiumLink>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
