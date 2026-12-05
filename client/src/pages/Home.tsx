@@ -22,7 +22,7 @@ import { Textarea } from "@/components/ui/premium-textarea";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { useLanguage } from "@/hooks/use-language";
 import { insertContactSchema } from "@shared/schema";
-import logoUrl from "@assets/Denarixx_1772975867904.png";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import founderPhotoUrl from "@assets/dennis2_1772985309786.png";
 
 function scrollTo(href: string) {
@@ -767,7 +767,7 @@ function ContactSection() {
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
-                <img src={logoUrl} alt="DENARIXX Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
+                <BrandLogo className="mb-3 sm:mb-4" />
                 <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>

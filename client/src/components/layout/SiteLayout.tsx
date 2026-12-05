@@ -4,7 +4,7 @@ import { ArrowUp, ChevronRight, Download, Github, Instagram, Linkedin, MessageCi
 import { Navbar } from "@/components/layout/Navbar";
 import { Chatbot } from "@/components/ui/chatbot";
 import { useLanguage } from "@/hooks/use-language";
-import logoUrl from "@assets/Denarixx_1772975867904.png";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 function ScrollToTop() {
   const [visible, setVisible] = useState(false);
@@ -126,7 +126,9 @@ function Footer() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
           <div className="lg:col-span-1">
-            <img src={logoUrl} alt="DENARIXX Technology" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
+            <a href="/" className="inline-block mb-6 opacity-90 hover:opacity-100 transition-opacity">
+              <BrandLogo />
+            </a>
             <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
             <div className="flex gap-3">

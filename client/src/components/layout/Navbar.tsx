@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { PremiumLink } from "@/components/ui/premium-button";
 import { LanguageSelector } from "@/components/ui/language-selector";
 import { useLanguage } from "@/hooks/use-language";
-import logoUrl from "@assets/Denarixx_1772975867904.png";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 const NAV_LINKS = [
   { key: "nav.about", href: "/#about" },
@@ -56,11 +56,7 @@ export function Navbar() {
             href="/"
             data-testid="link-logo"
           >
-            <img 
-              src={logoUrl} 
-              alt="DENARIXX Technology"
-              className="h-8 md:h-10 object-contain transition-transform duration-500 group-hover:scale-105" 
-            />
+            <BrandLogo className="transition-transform duration-500 group-hover:scale-105" />
           </a>
 
           <nav className="hidden xl:flex items-center gap-5" aria-label={t("nav.menu")}>
