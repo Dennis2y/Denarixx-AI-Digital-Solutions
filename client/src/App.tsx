@@ -7,6 +7,8 @@ import { LanguageProvider } from "@/hooks/use-language";
 import { translations } from "@/lib/translations";
 import { Route, Switch } from "wouter";
 import Home from "./pages/Home";
+import Future from "./pages/Future";
+import Insights from "./pages/Insights";
 import { PrivacyPolicy, TermsConditions, ImpressumPage, CookiePolicy } from "./pages/Legal";
 
 function ScrollToTopOnMount() {
@@ -23,6 +25,8 @@ function App() {
             <Toaster />
             <Switch>
               <Route path="/" component={Home} />
+              <Route path="/future" component={Future} />
+              <Route path="/insights" component={Insights} />
               <Route path="/privacy">{() => (<><ScrollToTopOnMount /><PrivacyPolicy /></>)}</Route>
               <Route path="/terms">{() => (<><ScrollToTopOnMount /><TermsConditions /></>)}</Route>
               <Route path="/impressum">{() => (<><ScrollToTopOnMount /><ImpressumPage /></>)}</Route>
