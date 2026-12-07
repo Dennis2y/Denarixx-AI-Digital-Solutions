@@ -255,7 +255,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-8rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
+            className="chat-panel fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-8rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
             data-testid="chatbot-window"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-border/30 bg-card">
@@ -393,13 +393,14 @@ export function Chatbot() {
 
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
+        className={`chat-launcher fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
           isOpen
             ? "bg-card border border-border/50 text-white hover:text-white"
             : "bg-primary text-primary-foreground hover:bg-primary/90"
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
+        aria-expanded={isOpen}
         data-testid="button-toggle-chat"
       >
         {isOpen ? <X size={22} /> : <MessageCircle size={22} />}
