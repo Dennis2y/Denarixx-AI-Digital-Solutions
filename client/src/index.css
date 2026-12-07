@@ -148,7 +148,6 @@
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .home-navigation,
   .site-footer > .container {
     padding-right: calc(3.75rem + env(safe-area-inset-right, 0px));
   }
