@@ -23,7 +23,7 @@ function ScrollToTop() {
       transition={{ duration: 0.3 }}
       data-testid="button-scroll-to-top"
       aria-label="Scroll to top"
-      className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center shadow-[0_0_20px_rgba(191,149,63,0.4)] hover:bg-primary hover:shadow-[0_0_30px_rgba(191,149,63,0.6)] transition-all duration-300 hover:-translate-y-1"
+      className="max-lg:hidden fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center shadow-[0_0_20px_rgba(191,149,63,0.4)] hover:bg-primary hover:shadow-[0_0_30px_rgba(191,149,63,0.6)] transition-all duration-300 hover:-translate-y-1"
     >
       <ArrowUp size={20} />
     </motion.button>
@@ -112,11 +112,11 @@ function Footer() {
   ];
 
   return (
-    <footer className="bg-background pt-12 sm:pt-16 md:pt-20 pb-8 md:pb-10 border-t border-border/30 relative overflow-hidden">
+    <footer className="site-footer bg-background pt-8 lg:pt-20 pb-8 md:pb-10 border-t border-border/30 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-border/60 to-transparent" />
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-12 mb-6 lg:mb-16 pb-6 lg:pb-16 border-b border-border/30">
+          <div className="sm:col-span-2 lg:col-span-1">
             <a href="/" className="inline-block mb-6 opacity-90 hover:opacity-100 transition-opacity">
               <BrandLogo />
             </a>
@@ -136,7 +136,7 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
+            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
             <ul className="space-y-3">
               {SITE_NAVIGATION.map((link) => (
                 <li key={link.key}>
@@ -149,7 +149,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.services")}</h4>
+            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.services")}</h4>
             <ul className="space-y-3">
               {services.map((key) => (
                 <li key={key}>
@@ -162,7 +162,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-6 text-sm tracking-normal">{t("footer.legal")}</h4>
+            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.legal")}</h4>
             <ul className="space-y-3 mb-8">
               <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
               <li><a href="/terms" data-testid="link-terms" className="text-sm text-white hover:text-primary transition-colors">{t("footer.terms")}</a></li>
@@ -172,7 +172,7 @@ function Footer() {
             <FooterInstallButton />
           </div>
         </div>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
           <div className="flex items-center gap-6">
             <button onClick={scrollToTop} className="flex items-center gap-2 text-xs text-white hover:text-primary transition-colors group" data-testid="button-back-to-top">

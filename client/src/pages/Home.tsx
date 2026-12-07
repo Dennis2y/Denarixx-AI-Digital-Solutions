@@ -33,8 +33,14 @@ function HeroSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
   const { t } = useLanguage();
 
+  const phrases = [
+    { key: "hero.research", color: "text-gradient-cyan" },
+    { key: "hero.trust.ai", color: "text-gradient-gold" },
+    { key: "hero.software", color: "text-gradient-purple" },
+  ];
+
   return (
-    <section ref={ref} className="relative md:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-10 md:pb-0 px-4 sm:px-6">
+    <section ref={ref} className="relative lg:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-6 lg:pb-0 px-4 sm:px-6">
       <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0 opacity-40">
         <source src="/media/hero_video.mp4" type="video/mp4" />
       </video>
@@ -46,34 +52,29 @@ function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/30 to-background" />
       </motion.div>
 
-      <div className="container relative z-10 mx-auto px-4 text-center max-w-5xl">
+      <div className="container relative z-10 mx-auto sm:px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-5 sm:mb-8 text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+          <h1 className="text-gradient-cyan mb-3 lg:mb-8 text-[clamp(1.75rem,6.5vw,3rem)] sm:text-5xl lg:text-6xl font-bold leading-tight">
             DENARIXX Technology
           </h1>
 
-          <div className="overflow-hidden mb-5 sm:mb-8 motion-reduce:hidden" aria-hidden="true">
-            <div className="hero-marquee-track text-xl sm:text-3xl md:text-5xl font-semibold whitespace-nowrap">
-              {[0, 1, 2, 3].map((repeat) => (
-                <span key={repeat} className="inline-flex items-center gap-6 pe-8">
-                  <span className="text-gradient-cyan">{t("hero.research")}</span>
-                  <span className="text-gradient-gold">{t("hero.trust.ai")}</span>
-                  <span className="text-gradient-purple">{t("hero.software")}</span>
-                </span>
-              ))}
-            </div>
+          <div className="hero-phrases grid mb-3 lg:mb-8 text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
+            {phrases.map(({ key, color }) => (
+              <span key={key} className={color} aria-hidden="true">{t(key)}</span>
+            ))}
+            <span className="sr-only">{phrases.map(({ key }) => t(key)).join(" · ")}</span>
           </div>
 
-          <p className="text-sm sm:text-lg md:text-xl text-white mb-7 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
+          <p className="text-sm sm:text-lg md:text-xl text-white mb-5 lg:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-7 sm:mb-10">
-            <PremiumLink size="lg" href="/solutions" className="w-full sm:w-auto" data-testid="button-explore-services">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 mb-4 lg:mb-10">
+            <PremiumLink size="lg" href="/solutions" className="max-lg:h-auto max-lg:min-h-11 max-lg:px-5 max-lg:py-2 max-lg:text-sm" data-testid="button-explore-services">
               {t("hero.cta1")}
               <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
             </PremiumLink>
-            <PremiumLink size="lg" variant="outline" href="/contact" className="w-full sm:w-auto" data-testid="button-contact-hero">
+            <PremiumLink size="lg" variant="outline" href="/contact" className="max-lg:h-auto max-lg:min-h-11 max-lg:px-5 max-lg:py-2 max-lg:text-sm" data-testid="button-contact-hero">
               {t("hero.cta2")}
             </PremiumLink>
           </div>
@@ -855,9 +856,9 @@ export default function Home() {
   return (
     <SiteLayout>
       <HeroSection />
-      <nav aria-label={t("nav.menu")} className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 px-4 pb-10 md:hidden">
+      <nav aria-label={t("nav.menu")} className="home-navigation grid grid-cols-1 min-[400px]:grid-cols-2 auto-rows-fr gap-3 px-4 pb-10 md:hidden">
         {SITE_NAVIGATION.map(({ key, href }) => (
-          <a key={href} href={href} className="flex items-center justify-between gap-2 rounded-xl border border-border/50 bg-card px-4 py-3 text-sm text-white hover:border-primary/40 hover:text-primary">
+          <a key={href} href={href} className="flex items-center justify-between min-h-12 gap-2 rounded-xl border border-border/50 bg-card px-4 py-2.5 text-sm text-white hover:border-primary/40 hover:text-primary">
             {t(key)}
             <ChevronRight className="shrink-0 text-primary rtl:rotate-180" size={16} aria-hidden="true" />
           </a>
