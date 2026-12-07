@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { 
   Bot, Cpu, Sparkles, TrendingUp, Layers, Zap, ArrowRight, Mail,
-  ChevronRight, ChevronDown, ArrowUp, Search, Lightbulb, Code2,
+  ChevronDown, ArrowUp, Search, Lightbulb, Code2,
   BarChart3, Globe, Palette, Rocket, Shield, Target, Building2,
   Smartphone, BrainCircuit, Workflow, Server, PenTool, Eye, Mic,
   Boxes, FlaskConical, Crown, User, MonitorSmartphone, MapPin, Send,
@@ -16,7 +16,6 @@ import { Linkedin, Instagram, Github } from "lucide-react";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { FadeIn } from "@/components/layout/FadeIn";
-import { SITE_NAVIGATION } from "@/components/layout/site-navigation";
 import { PremiumButton, PremiumLink } from "@/components/ui/premium-button";
 import { Input } from "@/components/ui/premium-input";
 import { Textarea } from "@/components/ui/premium-textarea";
@@ -58,10 +57,21 @@ function HeroSection() {
             DENARIXX Technology
           </h1>
 
-          <div className="hero-phrases grid mb-3 lg:mb-8 text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
-            {phrases.map(({ key, color }) => (
-              <span key={key} className={color} aria-hidden="true">{t(key)}</span>
-            ))}
+          <div className="mb-3 lg:mb-8 text-[clamp(0.9375rem,4.35vw,1.25rem)] sm:text-3xl lg:text-5xl font-semibold leading-tight">
+            <div className="overflow-hidden motion-reduce:hidden" aria-hidden="true">
+              <div className="hero-marquee-track flex w-max max-w-none whitespace-nowrap text-left" dir="ltr">
+                {[0, 1].map((repeat) => (
+                  <span key={repeat} className="inline-flex shrink-0 items-center gap-6 pe-8">
+                    {phrases.map(({ key, color }) => (
+                      <span key={key} className={color} dir="auto">{t(key)}</span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <span className="hidden motion-reduce:block text-gradient-cyan" aria-hidden="true">
+              {t(phrases[0].key)}
+            </span>
             <span className="sr-only">{phrases.map(({ key }) => t(key)).join(" · ")}</span>
           </div>
 
@@ -851,22 +861,10 @@ export function SectionPage({ path }: { path: keyof typeof SECTION_PAGES }) {
 }
 
 export default function Home() {
-  const { t } = useLanguage();
-
   return (
     <SiteLayout>
       <HeroSection />
-      <nav aria-label={t("nav.menu")} className="home-navigation grid grid-cols-1 min-[400px]:grid-cols-2 auto-rows-fr gap-3 px-4 pb-10 md:hidden">
-        {SITE_NAVIGATION.map(({ key, href }) => (
-          <a key={href} href={href} className="flex items-center justify-between min-h-12 gap-2 rounded-xl border border-border/50 bg-card px-4 py-2.5 text-sm text-white hover:border-primary/40 hover:text-primary">
-            {t(key)}
-            <ChevronRight className="shrink-0 text-primary rtl:rotate-180" size={16} aria-hidden="true" />
-          </a>
-        ))}
-      </nav>
-      <div className="hidden md:block [&:has(:target)]:block">
-        {sectionPagePaths.map(path => <div key={path}>{SECTION_PAGES[path].content}</div>)}
-      </div>
+      {sectionPagePaths.map(path => <div key={path}>{SECTION_PAGES[path].content}</div>)}
     </SiteLayout>
   );
 }
