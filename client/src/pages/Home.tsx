@@ -57,10 +57,21 @@ function HeroSection() {
             DENARIXX Technology
           </h1>
 
-          <div className="hero-phrases grid mb-3 lg:mb-8 text-xl sm:text-3xl lg:text-5xl font-semibold leading-tight">
-            {phrases.map(({ key, color }) => (
-              <span key={key} className={color} aria-hidden="true">{t(key)}</span>
-            ))}
+          <div className="mb-3 lg:mb-8 text-[clamp(0.9375rem,4.35vw,1.25rem)] sm:text-3xl lg:text-5xl font-semibold leading-tight">
+            <div className="overflow-hidden motion-reduce:hidden" aria-hidden="true">
+              <div className="hero-marquee-track flex w-max max-w-none whitespace-nowrap text-left" dir="ltr">
+                {[0, 1].map((repeat) => (
+                  <span key={repeat} className="inline-flex shrink-0 items-center gap-6 pe-8">
+                    {phrases.map(({ key, color }) => (
+                      <span key={key} className={color} dir="auto">{t(key)}</span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <span className="hidden motion-reduce:block text-gradient-cyan" aria-hidden="true">
+              {t(phrases[0].key)}
+            </span>
             <span className="sr-only">{phrases.map(({ key }) => t(key)).join(" · ")}</span>
           </div>
 

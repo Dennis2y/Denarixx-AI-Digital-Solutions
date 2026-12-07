@@ -113,34 +113,16 @@
 
 }
 
-.hero-phrases > span[aria-hidden] {
-  grid-area: 1 / 1;
-  opacity: 0;
-  animation: hero-phrase 12s linear infinite;
+.hero-marquee-track {
+  animation: hero-marquee 12s linear infinite;
 }
 
-.hero-phrases > span:nth-child(2) {
-  animation-delay: 4s;
+.hero-marquee-track:hover {
+  animation-play-state: paused;
 }
 
-.hero-phrases > span:nth-child(3) {
-  animation-delay: 8s;
-}
-
-@keyframes hero-phrase {
-  0%, 27% { opacity: 1; }
-  33.333%, 100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-phrases > span[aria-hidden] {
-    animation: none;
-    opacity: 1;
-  }
-
-  .hero-phrases > span[aria-hidden]:not(:first-child) {
-    display: none;
-  }
+@keyframes hero-marquee {
+  to { transform: translateX(-50%); }
 }
 
 @media (max-width: 1023px) {
