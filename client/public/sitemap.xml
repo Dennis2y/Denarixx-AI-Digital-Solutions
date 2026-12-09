@@ -2,48 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.denarixxai.com/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.denarixxai.com/future</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/insights</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/privacy</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.denarixxai.com/terms</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.denarixxai.com/impressum</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.denarixxai.com/cookies</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.denarixxai.com/about</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/solutions</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/innovation-lab</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/roadmap</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://www.denarixxai.com/contact</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

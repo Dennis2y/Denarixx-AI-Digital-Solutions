@@ -1,9 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { api, type ContactInput, type ContactResponse } from "@shared/routes";
+import { useLanguage } from "@/hooks/use-language";
 import { useToast } from "@/hooks/use-toast";
 
 export function useSubmitContact() {
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   return useMutation({
     mutationFn: async (data: ContactInput): Promise<ContactResponse> => {
@@ -21,23 +23,23 @@ export function useSubmitContact() {
           const error = api.contacts.create.responses[400].parse(await res.json());
           throw new Error(error.message);
         }
-        throw new Error("Failed to submit contact form");
+        throw new Error(t("contact.form.errorFallback"));
       }
 
       return api.contacts.create.responses[201].parse(await res.json());
     },
     onSuccess: () => {
       toast({
-        title: "Message Sent Successfully",
-        description: "Our team will get back to you shortly.",
+        title: t("contact.form.success"),
+        description: t("contact.form.successDesc"),
         variant: "default",
         className: "bg-background border-primary/20 text-white",
       });
     },
     onError: (error) => {
       toast({
-        title: "Submission Failed",
-        description: error.message || "Please try again later.",
+        title: t("contact.form.error"),
+        description: error.message || t("contact.form.errorFallback"),
         variant: "destructive",
       });
     }

@@ -639,7 +639,7 @@ function ProductsSystemsSection() {
               What We’re <span className="text-gradient-gold">Building</span>
             </h2>
             <p className="text-lg text-white leading-relaxed">
-              Denarixx is not only a digital solutions company. It is also building future-focused systems, products, and intelligent technology concepts.
+              DENARIXX Technology develops future-focused systems, software products and intelligent technology concepts.
             </p>
           </FadeIn>
         </div>
@@ -664,10 +664,27 @@ function ContactSection() {
   const { mutate: submitContact, isPending } = useSubmitContact();
   const { t } = useLanguage();
 
+  function composeMessage(data: { message: string; company?: string; projectType?: string; budget?: string }) {
+    const details = [
+      data.company && `Company: ${data.company}`,
+      data.projectType && `Project Type: ${data.projectType}`,
+      data.budget && `Budget Range: ${data.budget}`,
+    ].filter(Boolean);
+    return details.length ? `${details.join(" | ")}\n\n${data.message}` : data.message;
+  }
+
   const contactFormSchema = insertContactSchema.extend({
-    company: z.string().optional(),
+    company: z.string().max(150).optional(),
     projectType: z.string().optional(),
     budget: z.string().optional(),
+  }).superRefine((data, context) => {
+    if (composeMessage(data).length > 5000) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["message"],
+        message: "Message and project details must be at most 5000 characters.",
+      });
+    }
   });
 
   type FormValues = z.infer<typeof contactFormSchema>;
@@ -678,15 +695,8 @@ function ContactSection() {
   });
 
   const onSubmit = (data: FormValues) => {
-    let fullMessage = data.message;
-    const extras: string[] = [];
-    if (data.company) extras.push(`Company: ${data.company}`);
-    if (data.projectType) extras.push(`Project Type: ${data.projectType}`);
-    if (data.budget) extras.push(`Budget Range: ${data.budget}`);
-    if (extras.length > 0) fullMessage = `${extras.join(" | ")}\n\n${fullMessage}`;
-
     submitContact(
-      { name: data.name, email: data.email, message: fullMessage },
+      { name: data.name, email: data.email, message: composeMessage(data) },
       { onSuccess: () => form.reset() }
     );
   };
@@ -792,7 +802,7 @@ function ContactSection() {
               </div>
               <div className="space-y-2 min-w-0">
                 <label htmlFor="contact-company" className="text-sm font-semibold text-white">{t("contact.form.company")}</label>
-                <Input id="contact-company" placeholder={t("contact.form.company")} data-testid="input-company" {...form.register("company")} className="text-sm" />
+                <Input id="contact-company" maxLength={150} placeholder={t("contact.form.company")} data-testid="input-company" {...form.register("company")} className="text-sm" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                 <div className="space-y-2 min-w-0">
@@ -821,7 +831,7 @@ function ContactSection() {
               </div>
               <div className="space-y-2 min-w-0">
                 <label htmlFor="contact-message" className="text-sm font-semibold text-white">{t("contact.form.brief")} *</label>
-                <Textarea id="contact-message" placeholder={t("contact.form.brief")} data-testid="input-message" {...form.register("message")} className={`text-sm min-h-[90px] sm:min-h-[105px] md:min-h-[120px] ${form.formState.errors.message ? "border-destructive/50" : ""}`} />
+                <Textarea id="contact-message" maxLength={5000} placeholder={t("contact.form.brief")} data-testid="input-message" {...form.register("message")} className={`text-sm min-h-[90px] sm:min-h-[105px] md:min-h-[120px] ${form.formState.errors.message ? "border-destructive/50" : ""}`} />
                 {form.formState.errors.message && <p className="text-xs text-destructive">{form.formState.errors.message.message}</p>}
               </div>
               <PremiumButton type="submit" className="w-full" disabled={isPending} data-testid="button-submit-contact">
@@ -831,7 +841,7 @@ function ContactSection() {
                   <>{t("contact.form.submit")} <ArrowRight size={16} className="ml-2" /></>
                 )}
               </PremiumButton>
-              <p className="text-xs text-white text-center">{t("contact.form.privacy")}</p>
+              <p className="text-xs text-white text-center">{t("contact.form.privacy")}{" "}<a href="/privacy" className="text-primary underline underline-offset-2">{t("footer.privacy")}</a></p>
             </form>
           </FadeIn>
         </div>
@@ -841,11 +851,11 @@ function ContactSection() {
 }
 
 const SECTION_PAGES = {
-  "/about": { title: "nav.about", content: <><AboutSection /><FounderSection /></> },
-  "/solutions": { title: "nav.solutions", content: <ServicesSection /> },
-  "/innovation-lab": { title: "innovation.badge", content: <InnovationLabSection /> },
-  "/roadmap": { title: "nav.roadmap", content: <RoadmapSection /> },
-  "/contact": { title: "nav.contact", content: <ContactSection /> },
+  "/about": { content: <><AboutSection /><FounderSection /></> },
+  "/solutions": { content: <ServicesSection /> },
+  "/innovation-lab": { content: <InnovationLabSection /> },
+  "/roadmap": { content: <RoadmapSection /> },
+  "/contact": { content: <ContactSection /> },
 };
 
 export const sectionPagePaths = Object.keys(SECTION_PAGES) as (keyof typeof SECTION_PAGES)[];
@@ -854,7 +864,7 @@ export function SectionPage({ path }: { path: keyof typeof SECTION_PAGES }) {
   const page = SECTION_PAGES[path];
 
   return (
-    <SiteLayout title={page.title}>
+    <SiteLayout>
       <div className="pt-20 md:pt-12">{page.content}</div>
     </SiteLayout>
   );

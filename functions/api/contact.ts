@@ -1,5 +1,6 @@
 interface Env {
   RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -68,18 +69,35 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       );
     }
 
-    /*
-     * Delivery is deliberately disabled until the Denarixx sending
-     * domain is verified with the email provider.
-     *
-     * We will activate the Resend request only after domain verification
-     * so the frontend can never report success for an undelivered message.
-     */
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${context.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: context.env.RESEND_FROM_EMAIL || "DENARIXX Technology <contact@denarixxai.com>",
+        to: ["denarixx@gmx.de"],
+        reply_to: email,
+        subject: "New DENARIXX Technology website inquiry",
+        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      }),
+    });
 
-    return jsonResponse(
-      { message: "Contact service awaiting email configuration" },
-      503,
-    );
+    if (!response.ok) {
+      console.error("Contact email rejected by provider:", response.status);
+      return jsonResponse(
+        { message: "Contact service temporarily unavailable" },
+        503,
+      );
+    }
+
+    const delivery = await response.json() as { id?: unknown };
+    if (typeof delivery.id !== "string" || !delivery.id) {
+      return jsonResponse({ message: "Contact service temporarily unavailable" }, 503);
+    }
+
+    return jsonResponse({ id: delivery.id }, 201);
   } catch (error) {
     console.error("Denarixx contact function error:", error);
 

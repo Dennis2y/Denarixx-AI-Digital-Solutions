@@ -243,7 +243,7 @@ export default function Future() {
   const { t } = useLanguage();
 
   return (
-    <SiteLayout title="nav.future">
+    <SiteLayout>
       <div className="container mx-auto max-w-4xl px-4 pt-32 sm:pt-40 pb-6 sm:pb-10 text-center">
         <FadeIn>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient-cyan mb-5 break-words">{t("nav.future")}</h1>

@@ -12,7 +12,11 @@ export const contacts = pgTable("contacts", {
 
 export const insertContactSchema = createInsertSchema(contacts).omit({ 
   id: true, 
-  createdAt: true 
+  createdAt: true
+}).extend({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+  message: z.string().trim().min(10).max(5000),
 });
 
 export type Contact = typeof contacts.$inferSelect;

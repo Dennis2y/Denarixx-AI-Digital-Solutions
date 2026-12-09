@@ -1,4 +1,4 @@
-const CACHE_NAME = "denarixx-v3";
+const CACHE_NAME = "denarixx-v4";
 const STATIC_ASSETS = [
   "/",
   "/icon-192.png",

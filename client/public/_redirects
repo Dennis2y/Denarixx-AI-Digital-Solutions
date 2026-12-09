@@ -1,1 +1,1 @@
-/* /index.html 200
+# Cloudflare Pages serves matching .html files and falls back to index.html for SPA routes.
