@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useLanguage, LANGUAGES, type Language } from "@/hooks/use-language";
 
 export function LanguageSelector() {
-  const { language, setLanguage, currentOption } = useLanguage();
+  const { language, setLanguage, currentOption, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -21,7 +21,8 @@ export function LanguageSelector() {
         onClick={() => setOpen(!open)}
         data-testid="button-language-toggle"
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border/50 bg-card/50 hover:bg-card hover:border-primary/30 transition-all duration-200 text-sm"
-        aria-label="Select language"
+        aria-label={t("nav.selectLanguage")}
+        aria-expanded={open}
       >
         <span className="text-base leading-none">{currentOption.flag}</span>
         <span className="hidden sm:inline text-xs text-white font-medium">{currentOption.code.toUpperCase()}</span>

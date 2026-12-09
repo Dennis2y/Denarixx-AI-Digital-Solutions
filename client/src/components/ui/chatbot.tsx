@@ -132,7 +132,7 @@ export function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const cancelTypingRef = useRef<(() => void) | null>(null);
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   const label = (key: string) => chatLabels[key]?.[language] || chatLabels[key]?.en || key;
   const isBusy = isWaiting || isTyping;
@@ -294,6 +294,7 @@ export function Chatbot() {
               <button
                 onClick={() => setIsOpen(false)}
                 className="w-8 h-8 rounded-lg flex items-center justify-center text-white hover:text-white hover:bg-secondary/50 transition-colors"
+                aria-label={t("chat.close")}
                 data-testid="button-close-chat"
               >
                 <X size={16} />
@@ -373,6 +374,7 @@ export function Chatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={label("placeholder")}
+                  aria-label={label("placeholder")}
                   className="flex-1 bg-secondary/50 border border-border/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white focus:outline-none focus:border-primary/50 transition-colors"
                   disabled={isBusy}
                   data-testid="input-chat-message"
@@ -381,6 +383,7 @@ export function Chatbot() {
                   onClick={sendMessage}
                   disabled={!input.trim() || isBusy}
                   className="w-10 h-10 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-all"
+                  aria-label={t("chat.send")}
                   data-testid="button-send-message"
                 >
                   <Send size={16} className="text-primary-foreground" />
@@ -400,6 +403,7 @@ export function Chatbot() {
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
+        aria-label={t(isOpen ? "chat.close" : "chat.open")}
         aria-expanded={isOpen}
         data-testid="button-toggle-chat"
       >

@@ -1,1 +1,1 @@
-# Cloudflare Pages serves matching .html files and falls back to index.html for SPA routes.
+# Cloudflare Pages serves matching HTML files and returns the custom 404 page for unmatched routes.

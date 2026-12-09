@@ -3,6 +3,7 @@ import type { Language } from "../hooks/use-language";
 
 const origin = "https://www.denarixxai.com";
 const brand = "DENARIXX Technology";
+const indexableRobots = "index, follow, max-image-preview:large";
 
 const pages: Record<string, { titleKey?: string; descriptionKey?: string; description: string }> = {
   "/": { descriptionKey: "hero.subtitle", description: "DENARIXX Technology researches and develops artificial intelligence and builds its own software and AI systems." },
@@ -23,7 +24,12 @@ export const sitePaths = Object.keys(pages);
 
 export function getSiteMetadata(pathname: string, language: Language = "en") {
   const path = pathname.replace(/\/$/, "") || "/";
-  const page = pages[path] ?? pages["/"];
+  const page = pages[path];
+  if (!page) {
+    const label = translations["error.notFound.title"][language] || translations["error.notFound.title"].en;
+    const description = translations["error.notFound.description"][language] || translations["error.notFound.description"].en;
+    return { title: `${label} | ${brand}`, description: `${brand} — ${description}`, canonical: null, robots: "noindex, follow" };
+  }
   const label = page.titleKey && (translations[page.titleKey]?.[language] || translations[page.titleKey]?.en);
   const title = label
     ? `${label} | ${brand}`
@@ -39,19 +45,38 @@ export function getSiteMetadata(pathname: string, language: Language = "en") {
   return {
     title,
     description: description.includes(brand) ? description : `${brand} — ${description}`,
-    canonical: origin + (pages[path] ? path : "/"),
+    canonical: origin + path,
+    robots: indexableRobots,
   };
 }
 
 export function applySiteMetadata(path: string, language: Language) {
-  const { title, description, canonical } = getSiteMetadata(path, language);
+  const { title, description, canonical, robots } = getSiteMetadata(path, language);
   document.title = title;
-  document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
+  const canonicalLink = document.querySelector('link[rel="canonical"]');
+  if (canonical) {
+    const link = canonicalLink || document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    link.setAttribute("href", canonical);
+    if (!canonicalLink) document.head.appendChild(link);
+  } else {
+    canonicalLink?.remove();
+  }
+
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (canonical) {
+    const meta = ogUrl || document.createElement("meta");
+    meta.setAttribute("property", "og:url");
+    meta.setAttribute("content", canonical);
+    if (!ogUrl) document.head.appendChild(meta);
+  } else {
+    ogUrl?.remove();
+  }
   const metadata = {
     description,
     "og:title": title,
     "og:description": description,
-    "og:url": canonical,
+    robots,
     "twitter:title": title,
     "twitter:description": description,
   };
