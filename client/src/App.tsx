@@ -11,6 +11,7 @@ import { Route, Switch, useLocation } from "wouter";
 import Home, { SectionPage, sectionPagePaths } from "./pages/Home";
 import Future from "./pages/Future";
 import Insights from "./pages/Insights";
+import NotFound from "./pages/not-found";
 import { PrivacyPolicy, TermsConditions, ImpressumPage, CookiePolicy } from "./pages/Legal";
 
 function PageMetadata() {
@@ -48,7 +49,7 @@ function App() {
               <Route path="/terms">{() => (<><ScrollToTopOnMount /><TermsConditions /></>)}</Route>
               <Route path="/impressum">{() => (<><ScrollToTopOnMount /><ImpressumPage /></>)}</Route>
               <Route path="/cookies">{() => (<><ScrollToTopOnMount /><CookiePolicy /></>)}</Route>
-              <Route component={Home} />
+              <Route component={NotFound} />
             </Switch>
           </TooltipProvider>
         </LanguageProvider>

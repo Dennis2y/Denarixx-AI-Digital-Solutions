@@ -105,7 +105,9 @@ function HeroSection() {
   );
 }
 
-function AboutSection() {
+function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Subheading = pageHeading ? "h2" : "h3";
   const { t } = useLanguage();
   return (
     <section id="about" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
@@ -120,9 +122,9 @@ function AboutSection() {
                 <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
                   {t("about.badge")}
                 </div>
-                <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+                <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
                   {t("about.heading1")} <span className="text-gradient-cyan">{t("about.heading2")}</span> {t("about.heading3")}
-                </h2>
+                </Heading>
               </div>
               <div className="space-y-4 sm:space-y-5">
                 <p className="text-[15px] sm:text-lg md:text-xl text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.p1")}</p>
@@ -136,7 +138,7 @@ function AboutSection() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-base font-semibold text-white mb-1">{t("about.aifirst")}</h4>
+                    <Subheading className="text-base font-semibold text-white mb-1">{t("about.aifirst")}</Subheading>
                     <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.aifirst.desc")}</p>
                   </div>
                 </div>
@@ -147,7 +149,7 @@ function AboutSection() {
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-base font-semibold text-white mb-1">{t("about.premium")}</h4>
+                    <Subheading className="text-base font-semibold text-white mb-1">{t("about.premium")}</Subheading>
                     <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.premium.desc")}</p>
                   </div>
                 </div>
@@ -157,7 +159,7 @@ function AboutSection() {
           <FadeIn delay={0.2}>
             <div className="relative group">
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
-              <img src="/media/tech-abstract-bg.png" alt="Abstract technology visualization" className="relative rounded-3xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
+              <img src="/media/tech-abstract-bg.png" alt={t("about.imageAlt")} className="relative rounded-3xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
               <div className="absolute -bottom-6 -right-6 p-6 bg-card border border-border/60 rounded-2xl shadow-2xl hidden md:block backdrop-blur-sm">
                 <p className="text-sm text-white tracking-normal font-semibold">{t("about.builtfor")}</p>
                 <p className="text-xl sm:text-2xl font-bold text-gradient-gold mt-1">{t("about.thefuture")}</p>
@@ -170,7 +172,9 @@ function AboutSection() {
   );
 }
 
-function ServicesSection() {
+function ServicesSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Subheading = pageHeading ? "h2" : "h3";
   const { t } = useLanguage();
   const services = [
     { icon: Bot, titleKey: "services.ai", descKey: "services.ai.desc", color: "from-cyan-500/10 to-blue-500/5", accent: true, tagKeys: ["services.tag.ml", "services.tag.nlp", "services.tag.predictive"] },
@@ -189,9 +193,9 @@ function ServicesSection() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+            <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
               <span className="text-gradient-gold">{t("nav.solutions")}</span>
-            </h2>
+            </Heading>
             <p className="text-base sm:text-lg text-white">{t("services.subtitle")}</p>
           </FadeIn>
         </div>
@@ -204,7 +208,7 @@ function ServicesSection() {
                   <div className={`p-3 rounded-xl mb-6 w-fit transition-colors ${service.accent ? "bg-cyan-500/10 group-hover:bg-cyan-500/20" : "bg-amber-500/10 group-hover:bg-amber-500/20"}`}>
                     <service.icon size={28} className={service.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(service.titleKey)}</h3>
+                  <Subheading className="text-xl font-semibold mb-3 text-white break-words">{t(service.titleKey)}</Subheading>
                   <p className="text-white leading-relaxed flex-grow text-sm">{t(service.descKey)}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {service.tagKeys.map((tagKey) => (
@@ -221,7 +225,9 @@ function ServicesSection() {
   );
 }
 
-function RoadmapSection() {
+function RoadmapSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Subheading = pageHeading ? "h2" : "h3";
   const { t } = useLanguage();
   const cards = [
     { icon: BrainCircuit, titleKey: "vision.card.ai", descKey: "vision.card.ai.desc", accent: true },
@@ -237,9 +243,9 @@ function RoadmapSection() {
         <FadeIn>
           <div className="relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-border/50 group mb-8 md:mb-16">
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10 group-hover:via-background/70 transition-all duration-500" />
-            <img src="/media/ai-network-bg.png" alt="Technology network visualization" className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
+            <img src="/media/ai-network-bg.png" alt={t("roadmap.imageAlt")} className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
             <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
-              <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight"><span className="text-gradient-gold">{t("nav.roadmap")}</span></h2>
+              <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight"><span className="text-gradient-gold">{t("nav.roadmap")}</span></Heading>
               <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
                 {t("roadmap.intro")}
               </p>
@@ -262,7 +268,7 @@ function RoadmapSection() {
                 <div className={`p-3 rounded-xl mb-4 w-fit ${card.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                   <card.icon size={24} className={card.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
-                <h3 className="text-base font-semibold text-white mb-2">{t(card.titleKey)}</h3>
+                <Subheading className="text-base font-semibold text-white mb-2">{t(card.titleKey)}</Subheading>
                 <p className="text-sm text-white leading-relaxed break-words">{t(card.descKey)}</p>
               </div>
             </FadeIn>
@@ -394,7 +400,7 @@ function FounderSection() {
               <div className="relative rounded-3xl overflow-hidden border border-border/50 shadow-2xl">
                 <img
                   src={founderPhotoUrl}
-                  alt="Dennis Charles — Founder & CEO"
+                  alt={`Dennis Charles — ${t("founder.role")}`}
                   className="w-full object-cover aspect-[4/3] sm:aspect-[16/10] lg:aspect-[3/4] object-top filter group-hover:scale-[1.02] transition-transform duration-700"
                   data-testid="img-founder"
                 />
@@ -453,13 +459,15 @@ function FounderSection() {
   );
 }
 
-function InnovationLabSection() {
+function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Subheading = pageHeading ? "h2" : "h3";
   const { t } = useLanguage();
   const products = [
-    { icon: Mic, title: "Denarixx REMEMO", labelKey: "innovation.rememo.label", descKey: "innovation.rememo.desc", accent: false },
-    { icon: Eye, title: "Denarixx Vision", labelKey: "innovation.vision.label", descKey: "innovation.vision.desc", accent: true },
-    { icon: Workflow, title: "AI Automation Platforms", labelKey: "innovation.autoplatform.label", descKey: "innovation.autoplatform.desc", accent: true },
-    { icon: MonitorSmartphone, title: "Future Smart Devices", labelKey: "innovation.smartdevices.label", descKey: "innovation.smartdevices.desc", accent: false },
+    { icon: Mic, titleKey: "innovation.rememo.title", labelKey: "innovation.rememo.label", descKey: "innovation.rememo.desc", accent: false },
+    { icon: Eye, titleKey: "innovation.vision.title", labelKey: "innovation.vision.label", descKey: "innovation.vision.desc", accent: true },
+    { icon: Workflow, titleKey: "innovation.autoplatform.title", labelKey: "innovation.autoplatform.label", descKey: "innovation.autoplatform.desc", accent: true },
+    { icon: MonitorSmartphone, titleKey: "innovation.smartdevices.title", labelKey: "innovation.smartdevices.label", descKey: "innovation.smartdevices.desc", accent: false },
   ];
 
   return (
@@ -484,7 +492,7 @@ function InnovationLabSection() {
               <FlaskConical size={12} />
               {t("innovation.badge")}
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("innovation.heading1")} <span className="text-gradient-cyan">{t("innovation.heading2")}</span></h2>
+            <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("innovation.heading1")} <span className="text-gradient-cyan">{t("innovation.heading2")}</span></Heading>
             <p className="text-base sm:text-lg text-white">{t("innovation.subtitle")}</p>
           </FadeIn>
         </div>
@@ -505,7 +513,7 @@ function InnovationLabSection() {
                       {t(product.labelKey)}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3">{product.title}</h3>
+                  <Subheading className="text-xl sm:text-2xl font-semibold text-white mb-3">{t(product.titleKey)}</Subheading>
                   <p className="text-white leading-relaxed">{t(product.descKey)}</p>
                   <div className={`mt-6 inline-flex items-center text-xs font-semibold tracking-normal ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
                     {t("innovation.status")}
@@ -526,7 +534,7 @@ function InnovationLabSection() {
                     {t("innovation.more.label")}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3">{t("innovation.more.title")}</h3>
+                <Subheading className="text-xl sm:text-2xl font-semibold text-white mb-3">{t("innovation.more.title")}</Subheading>
                 <p className="text-white leading-relaxed">{t("innovation.more.desc")}</p>
                 <div className="mt-6 inline-flex items-center text-xs font-semibold tracking-normal text-primary/60">
                   {t("innovation.status")}
@@ -660,7 +668,9 @@ function ProductsSystemsSection() {
 }
 
 
-function ContactSection() {
+function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? "h1" : "h2";
+  const Subheading = pageHeading ? "h2" : "h3";
   const { mutate: submitContact, isPending } = useSubmitContact();
   const { t } = useLanguage();
 
@@ -710,7 +720,7 @@ function ContactSection() {
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("contact.badge")}</div>
-                <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></h2>
+                <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></Heading>
               </div>
               <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("contact.subtitle")}</p>
               <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
@@ -725,7 +735,7 @@ function ContactSection() {
                     <Mail className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1 text-sm">Email</h4>
+                    <Subheading className="text-white font-semibold mb-1 text-sm">{t("contact.email")}</Subheading>
                     <a
                       href="mailto:denarixx@gmx.de"
                       className="text-white text-sm hover:text-primary transition-colors"
@@ -740,7 +750,7 @@ function ContactSection() {
                     <Phone className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1 text-sm">Phone</h4>
+                    <Subheading className="text-white font-semibold mb-1 text-sm">{t("contact.phone")}</Subheading>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <a
                         href="tel:+4917660467839"
@@ -753,7 +763,7 @@ function ContactSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary text-xs font-semibold hover:underline"
-                        aria-label="Contact DENARIXX Technology on WhatsApp"
+                        aria-label={t("contact.whatsappLabel")}
                       >
                         WhatsApp
                       </a>
@@ -766,11 +776,11 @@ function ContactSection() {
                     <MapPin className="text-primary" size={20} />
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1 text-sm">{t("contact.location")}</h4>
+                    <Subheading className="text-white font-semibold mb-1 text-sm">{t("contact.location")}</Subheading>
                     <p className="text-white text-sm leading-relaxed">
                       Soltauer Straße 66A<br />
                       21244 Buchholz in der Nordheide<br />
-                      Germany
+                      {t("contact.country")}
                     </p>
                     <p className="text-white text-xs mt-1">{t("contact.location.value")}</p>
                   </div>
@@ -785,7 +795,7 @@ function ContactSection() {
           <FadeIn delay={0.2}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
-                <h3 className="text-xl font-semibold text-white mb-1">{t("contact.form.title")}</h3>
+                <Subheading className="text-xl font-semibold text-white mb-1">{t("contact.form.title")}</Subheading>
                 <p className="text-sm text-white break-words">{t("contact.form.subtitle")}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
@@ -851,21 +861,21 @@ function ContactSection() {
 }
 
 const SECTION_PAGES = {
-  "/about": { content: <><AboutSection /><FounderSection /></> },
-  "/solutions": { content: <ServicesSection /> },
-  "/innovation-lab": { content: <InnovationLabSection /> },
-  "/roadmap": { content: <RoadmapSection /> },
-  "/contact": { content: <ContactSection /> },
+  "/about": ({ pageHeading }: { pageHeading: boolean }) => <><AboutSection pageHeading={pageHeading} /><FounderSection /></>,
+  "/solutions": ServicesSection,
+  "/innovation-lab": InnovationLabSection,
+  "/roadmap": RoadmapSection,
+  "/contact": ContactSection,
 };
 
 export const sectionPagePaths = Object.keys(SECTION_PAGES) as (keyof typeof SECTION_PAGES)[];
 
 export function SectionPage({ path }: { path: keyof typeof SECTION_PAGES }) {
-  const page = SECTION_PAGES[path];
+  const Content = SECTION_PAGES[path];
 
   return (
     <SiteLayout>
-      <div className="pt-20 md:pt-12">{page.content}</div>
+      <div className="pt-20 md:pt-12"><Content pageHeading={true} /></div>
     </SiteLayout>
   );
 }
@@ -874,7 +884,10 @@ export default function Home() {
   return (
     <SiteLayout>
       <HeroSection />
-      {sectionPagePaths.map(path => <div key={path}>{SECTION_PAGES[path].content}</div>)}
+      {sectionPagePaths.map(path => {
+        const Content = SECTION_PAGES[path];
+        return <div key={path}><Content pageHeading={false} /></div>;
+      })}
     </SiteLayout>
   );
 }

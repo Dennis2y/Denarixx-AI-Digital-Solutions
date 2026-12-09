@@ -16,15 +16,16 @@ export function pageMetadata(): Plugin {
     async writeBundle({ dir }) {
       if (!dir) return;
       const template = await readFile(join(dir, "index.html"), "utf8");
-      await Promise.all(sitePaths.map(async (path) => {
-        const { title, description, canonical } = getSiteMetadata(path);
+      await Promise.all([...sitePaths, "/404"].map(async (path) => {
+        const { title, description, canonical, robots } = getSiteMetadata(path);
         const html = template
           .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
           .replace(/(<meta name="description" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(description) + '"')
           .replace(/(<meta property="og:title" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(title) + '"')
           .replace(/(<meta property="og:description" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(description) + '"')
-          .replace(/(<meta property="og:url" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(canonical) + '"')
-          .replace(/(<link rel="canonical" href=")[^"]*"/, (_, prefix) => prefix + escapeHtml(canonical) + '"')
+          .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, () => canonical ? `<meta property="og:url" content="${escapeHtml(canonical)}" />` : "")
+          .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, () => canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" />` : "")
+          .replace(/(<meta name="robots" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(robots) + '"')
           .replace(/(<meta name="twitter:title" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(title) + '"')
           .replace(/(<meta name="twitter:description" content=")[^"]*"/, (_, prefix) => prefix + escapeHtml(description) + '"');
         await writeFile(join(dir, path === "/" ? "index.html" : path.slice(1) + ".html"), html);

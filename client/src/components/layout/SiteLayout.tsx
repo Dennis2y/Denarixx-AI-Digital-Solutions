@@ -8,6 +8,7 @@ import { SITE_NAVIGATION } from "./site-navigation";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
 function ScrollToTop() {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 600);
@@ -22,7 +23,7 @@ function ScrollToTop() {
       animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 20, pointerEvents: visible ? "auto" : "none" }}
       transition={{ duration: 0.3 }}
       data-testid="button-scroll-to-top"
-      aria-label="Scroll to top"
+      aria-label={t("footer.backtotop")}
       className="max-lg:hidden fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center shadow-[0_0_20px_rgba(191,149,63,0.4)] hover:bg-primary hover:shadow-[0_0_30px_rgba(191,149,63,0.6)] transition-all duration-300 hover:-translate-y-1"
     >
       <ArrowUp size={20} />
