@@ -33,7 +33,7 @@ export default function Insights() {
   ];
 
   return (
-    <SiteLayout title="nav.insights">
+    <SiteLayout>
       <section id="blog" className="pt-32 sm:pt-40 pb-14 md:pb-32 relative">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">

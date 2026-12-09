@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect, type ReactNode } from "react";
-import { ArrowUp, ChevronRight, Download, Github, Instagram, Linkedin, MessageCircle } from "lucide-react";
+import { ArrowUp, ChevronRight, Download } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Chatbot } from "@/components/ui/chatbot";
 import { useLanguage } from "@/hooks/use-language";
@@ -122,18 +122,6 @@ function Footer() {
             </a>
             <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
-            <div className="flex gap-3">
-              {[
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: MessageCircle, href: "#", label: "X (Twitter)" },
-                { Icon: Instagram, href: "#", label: "Instagram" },
-                { Icon: Github, href: "#", label: "GitHub" },
-              ].map(({ Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label} data-testid={`link-social-${label.toLowerCase().replace(/[^a-z]/g, "")}`} className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center text-white hover:text-primary hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5">
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
           </div>
           <div>
             <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
@@ -186,15 +174,7 @@ function Footer() {
   );
 }
 
-export function SiteLayout({ children, title }: { children: ReactNode; title?: string }) {
-  const { t } = useLanguage();
-
-  useEffect(() => {
-    if (!title) return;
-    const previousTitle = document.title;
-    document.title = `${t(title)} | DENARIXX Technology`;
-    return () => { document.title = previousTitle; };
-  }, [title, t]);
+export function SiteLayout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // Direct links to homepage sections arrive before React renders the targets.
