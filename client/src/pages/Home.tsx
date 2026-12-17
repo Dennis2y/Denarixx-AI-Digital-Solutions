@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { 
+import {
   Bot, Cpu, Sparkles, TrendingUp, Layers, Zap, ArrowRight, Mail,
   ChevronDown, ArrowUp, Search, Lightbulb, Code2,
   BarChart3, Globe, Palette, Rocket, Shield, Target, Building2,
@@ -23,7 +23,6 @@ import { Textarea } from "@/components/ui/premium-textarea";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { useLanguage } from "@/hooks/use-language";
 import { insertContactSchema } from "@shared/schema";
-import { BrandLogo } from "@/components/layout/BrandLogo";
 import founderPhotoUrl from "@assets/dennis2_1772985309786.png";
 
 function HeroSection() {
@@ -79,7 +78,7 @@ function HeroSection() {
           <p className="text-sm sm:text-lg md:text-xl text-white mb-5 lg:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
-          
+
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 mb-4 lg:mb-10">
             <PremiumLink size="lg" href="/solutions" className="max-lg:h-auto max-lg:min-h-11 max-lg:px-5 max-lg:py-2 max-lg:text-sm" data-testid="button-explore-services">
               {t("hero.cta1")}
@@ -699,7 +698,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
   });
 
   type FormValues = z.infer<typeof contactFormSchema>;
-  
+
   const form = useForm<FormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: { name: "", email: "", message: "", company: "", projectType: "", budget: "" }
@@ -788,7 +787,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
-                <BrandLogo className="mb-3 sm:mb-4" />
+
                 <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
