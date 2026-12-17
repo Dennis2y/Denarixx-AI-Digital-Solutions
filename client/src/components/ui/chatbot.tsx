@@ -255,7 +255,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-8rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
+            className="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-24 sm:right-6 z-50 w-auto sm:w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100dvh-7rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
             data-testid="chatbot-window"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-border/30 bg-card">
@@ -393,7 +393,7 @@ export function Chatbot() {
 
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
+        className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
           isOpen
             ? "bg-card border border-border/50 text-white/90 hover:text-white"
             : "bg-primary text-primary-foreground hover:bg-primary/90"

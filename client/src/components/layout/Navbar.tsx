@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { PremiumButton } from "@/components/ui/premium-button";
 import { LanguageSelector } from "@/components/ui/language-selector";
 import { useLanguage } from "@/hooks/use-language";
-import logoUrl from "@assets/Denarixx_1772975867904.png";
+const logoUrl = "/media/denarixx-official-emblem.webp";
 
 const NAV_KEYS = [
   { key: "nav.about", href: "#about" },
@@ -41,8 +41,8 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        isScrolled 
-          ? "bg-background/80 backdrop-blur-xl border-border/50 shadow-lg py-3" 
+        isScrolled
+          ? "bg-background/80 backdrop-blur-xl border-border/50 shadow-lg py-3"
           : "bg-transparent border-transparent py-5"
       }`}
     >
@@ -54,16 +54,16 @@ export function Navbar() {
 
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
         <div className="flex items-center justify-between">
-          
-          <div 
-            className="flex items-center cursor-pointer group" 
+
+          <div
+            className="flex items-center cursor-pointer group"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             data-testid="link-logo"
           >
-            <img 
-              src={logoUrl} 
-              alt="Denarixx Digital Solutions" 
-              className="h-8 md:h-10 object-contain transition-transform duration-500 group-hover:scale-105" 
+            <img
+              src={logoUrl}
+              alt="DENARIXX Technology"
+              className="h-8 md:h-10 object-contain transition-transform duration-500 group-hover:scale-105"
             />
           </div>
 
@@ -90,7 +90,7 @@ export function Navbar() {
 
           <div className="flex md:hidden items-center gap-2">
             <LanguageSelector />
-            <button 
+            <button
               className="text-white p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               data-testid="button-mobile-menu"
