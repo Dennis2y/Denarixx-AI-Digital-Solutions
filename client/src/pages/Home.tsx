@@ -1,3 +1,4 @@
+import { TechnologyShowcase, AssistantConceptShowcase } from "@/components/TechnologyShowcase";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -884,6 +885,8 @@ export default function Home() {
   return (
     <SiteLayout>
       <HeroSection />
+      <TechnologyShowcase />
+      <AssistantConceptShowcase />
       {sectionPagePaths.map(path => {
         const Content = SECTION_PAGES[path];
         return <div key={path}><Content pageHeading={false} /></div>;
