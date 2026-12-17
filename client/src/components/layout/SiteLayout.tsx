@@ -118,9 +118,9 @@ function Footer() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-12 mb-6 lg:mb-16 pb-6 lg:pb-16 border-b border-border/30">
           <div className="sm:col-span-2 lg:col-span-1">
-            <a href="/" className="inline-block mb-6 opacity-90 hover:opacity-100 transition-opacity">
-              <BrandLogo />
-            </a>
+            <p className="mb-6 text-lg font-bold tracking-wide text-primary">
+              DENARIXX Technology
+            </p>
             <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
           </div>
