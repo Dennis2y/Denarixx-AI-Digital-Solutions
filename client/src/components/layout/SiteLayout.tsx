@@ -6,6 +6,7 @@ import { Chatbot } from "@/components/ui/chatbot";
 import { useLanguage } from "@/hooks/use-language";
 import { SITE_NAVIGATION } from "./site-navigation";
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { InceptionFooterMembership } from "@/components/NvidiaInceptionMembership";
 
 function ScrollToTop() {
   const { t } = useLanguage();
@@ -161,6 +162,7 @@ function Footer() {
             <FooterInstallButton />
           </div>
         </div>
+        <InceptionFooterMembership />
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
           <div className="flex items-center gap-6">
