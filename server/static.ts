@@ -10,10 +10,10 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, { extensions: ["html"] }));
 
-  // fall through to index.html if the file doesn't exist
+  // Unknown routes return the built 404 page with the correct HTTP status.
   app.use("/{*path}", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+    res.status(404).sendFile(path.resolve(distPath, "404.html"));
   });
 }

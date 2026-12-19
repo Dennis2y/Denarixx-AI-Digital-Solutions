@@ -15,8 +15,8 @@ function LegalLayout({ title, children }: { title: string; children: React.React
           </a>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
           <div className="w-16 h-1 bg-primary rounded-full mb-8" />
-          <p className="text-sm text-white/90/60 mb-12">{t("legal.updated")}</p>
-          <div className="prose prose-invert max-w-none space-y-8 text-white/90 leading-relaxed">
+          <p className="text-sm text-white mb-12">{t("legal.updated")}</p>
+          <div className="prose prose-invert max-w-none space-y-8 text-white leading-relaxed">
             {children}
           </div>
         </div>
@@ -24,6 +24,7 @@ function LegalLayout({ title, children }: { title: string; children: React.React
       <footer className="border-t border-border/30 py-8">
         <div className="container mx-auto px-4 text-center">
           <p className="text-xs text-white/90/40">&copy; {new Date().getFullYear()} DENARIXX Technology. All rights reserved.</p>
+          <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
         </div>
       </footer>
     </div>
@@ -121,6 +122,7 @@ export function PrivacyPolicy() {
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
           Email: info@denarixx.com        </p>
+          {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );
@@ -192,6 +194,7 @@ export function TermsConditions() {
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
           Email: info@denarixx.com        </p>
+          {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );
@@ -276,13 +279,13 @@ export function CookiePolicy() {
             </thead>
             <tbody>
               <tr className="border-b border-border/20">
-                <td className="p-3 text-white/80">language</td>
+                <td className="p-3 text-white">language</td>
                 <td className="p-3">{t("cookies.s3.r1.type")}</td>
                 <td className="p-3">{t("cookies.s3.r1.purpose")}</td>
                 <td className="p-3">{t("cookies.s3.r1.duration")}</td>
               </tr>
               <tr className="border-b border-border/20">
-                <td className="p-3 text-white/80">theme</td>
+                <td className="p-3 text-white">theme</td>
                 <td className="p-3">{t("cookies.s3.r2.type")}</td>
                 <td className="p-3">{t("cookies.s3.r2.purpose")}</td>
                 <td className="p-3">{t("cookies.s3.r2.duration")}</td>
@@ -317,6 +320,7 @@ export function CookiePolicy() {
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
           Email: info@denarixx.com        </p>
+          {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
   );

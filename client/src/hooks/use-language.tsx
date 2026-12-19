@@ -38,7 +38,7 @@ export function useLanguage() {
   return ctx;
 }
 
-export function LanguageProvider({ children, translations }: { children: ReactNode; translations: Record<string, Record<Language, string>> }) {
+export function LanguageProvider({ children, translations }: { children: ReactNode; translations: Record<string, Partial<Record<Language, string>>> }) {
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem("denarixx-lang");
     return (saved as Language) || "en";

@@ -1,21 +1,24 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { SiteLayout } from "@/components/layout/SiteLayout";
+import { PremiumLink } from "@/components/ui/premium-button";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
+  const { t } = useLanguage();
 
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+  return (
+    <SiteLayout>
+      <section className="min-h-[65vh] flex items-center justify-center px-4 pt-28 pb-16">
+        <div className="max-w-xl text-center">
+          <p className="text-gradient-gold text-5xl sm:text-7xl font-bold mb-4">404</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">{t("error.notFound.title")}</h1>
+          <p className="text-base sm:text-lg text-white mb-8">{t("error.notFound.description")}</p>
+          <PremiumLink href="/" size="lg">
+            <ArrowLeft className="rtl:rotate-180 mr-2" size={18} />
+            {t("legal.back")}
+          </PremiumLink>
+        </div>
+      </section>
+    </SiteLayout>
   );
 }

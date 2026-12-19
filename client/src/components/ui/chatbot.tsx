@@ -76,7 +76,7 @@ const chatLabels: Record<string, Record<string, string>> = {
   title: { en: "Denarixx AI", de: "Denarixx KI", fr: "Denarixx IA", es: "Denarixx IA", it: "Denarixx IA", pt: "Denarixx IA", nl: "Denarixx AI", tr: "Denarixx AI", ar: "Denarixx AI", zh: "Denarixx AI" },
   subtitle: { en: "AI Assistant v973f2cd", de: "KI-Assistent v973f2cd", fr: "Assistant IA v973f2cd", es: "Asistente IA v973f2cd", it: "Assistente IA v973f2cd", pt: "Assistente IA v973f2cd", nl: "AI-assistent v973f2cd", tr: "Yapay Zeka Asistanı v973f2cd", ar: "مساعد الذكاء الاصطناعي v973f2cd", zh: "AI助手 v973f2cd" },
   placeholder: { en: "Type your message...", de: "Nachricht eingeben...", fr: "Tapez votre message...", es: "Escribe tu mensaje...", it: "Scrivi il tuo messaggio...", pt: "Digite sua mensagem...", nl: "Typ je bericht...", tr: "Mesajınızı yazın...", ar: "اكتب رسالتك...", zh: "输入您的消息..." },
-  greeting: { en: "Hello! I'm the Denarixx AI assistant. How can I help you today?", de: "Hallo! Ich bin der Denarixx KI-Assistent. Wie kann ich Ihnen heute helfen?", fr: "Bonjour ! Je suis l'assistant IA de Denarixx. Comment puis-je vous aider aujourd'hui ?", es: "¡Hola! Soy el asistente IA de Denarixx. ¿Cómo puedo ayudarte hoy?", it: "Ciao! Sono l'assistente IA di Denarixx. Come posso aiutarti oggi?", pt: "Olá! Sou o assistente IA da Denarixx. Como posso ajudá-lo hoje?", nl: "Hallo! Ik ben de Denarixx AI-assistent. Hoe kan ik u vandaag helpen?", tr: "Merhaba! Ben Denarixx yapay zeka asistanıyım. Bugün size nasıl yardımcı olabilirim?", ar: "مرحباً! أنا مساعد Denarixx للذكاء الاصطناعي. كيف يمكنني مساعدتك اليوم؟", zh: "您好！我是Denarixx AI助手。今天我能为您做些什么？" },
+  greeting: { en: "Hello! I'm the DENARIXX Technology AI assistant. How can I help you today?", de: "Hallo! Ich bin der DENARIXX Technology KI-Assistent. Wie kann ich Ihnen heute helfen?", fr: "Bonjour ! Je suis l'assistant IA de DENARIXX Technology. Comment puis-je vous aider aujourd'hui ?", es: "¡Hola! Soy el asistente IA de DENARIXX Technology. ¿Cómo puedo ayudarte hoy?", it: "Ciao! Sono l'assistente IA di DENARIXX Technology. Come posso aiutarti oggi?", pt: "Olá! Sou o assistente IA da DENARIXX Technology. Como posso ajudá-lo hoje?", nl: "Hallo! Ik ben de DENARIXX Technology AI-assistent. Hoe kan ik u vandaag helpen?", tr: "Merhaba! Ben DENARIXX Technology yapay zeka asistanıyım. Bugün size nasıl yardımcı olabilirim?", ar: "مرحباً! أنا مساعد DENARIXX Technology للذكاء الاصطناعي. كيف يمكنني مساعدتك اليوم؟", zh: "您好！我是DENARIXX Technology AI助手。今天我能为您做些什么？" },
   thinking: { en: "Thinking...", de: "Denke nach...", fr: "Réflexion...", es: "Pensando...", it: "Pensando...", pt: "Pensando...", nl: "Nadenken...", tr: "Düşünüyor...", ar: "جارٍ التفكير...", zh: "思考中..." },
   error: { en: "Sorry, something went wrong. Please try again.", de: "Entschuldigung, etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.", fr: "Désolé, une erreur s'est produite. Veuillez réessayer.", es: "Lo siento, algo salió mal. Por favor, inténtalo de nuevo.", it: "Mi dispiace, qualcosa è andato storto. Per favore riprova.", pt: "Desculpe, algo deu errado. Por favor, tente novamente.", nl: "Sorry, er ging iets mis. Probeer het opnieuw.", tr: "Üzgünüm, bir hata oluştu. Lütfen tekrar deneyin.", ar: "عذراً، حدث خطأ ما. يرجى المحاولة مرة أخرى.", zh: "抱歉，出现了问题。请重试。" },
 };
@@ -132,7 +132,7 @@ export function Chatbot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const cancelTypingRef = useRef<(() => void) | null>(null);
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   const label = (key: string) => chatLabels[key]?.[language] || chatLabels[key]?.en || key;
   const isBusy = isWaiting || isTyping;
@@ -255,7 +255,11 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
+       fix/mobile-responsive-layout-20261207
             className="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-24 sm:right-6 z-50 w-auto sm:w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100dvh-7rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
+=======
+            className="chat-panel fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-2rem)] h-[540px] max-h-[calc(100vh-8rem)] flex flex-col rounded-2xl border border-border/50 bg-background shadow-2xl shadow-black/40 overflow-hidden"
+         main
             data-testid="chatbot-window"
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-border/30 bg-card">
@@ -268,7 +272,7 @@ export function Chatbot() {
                   <div className="relative">
                     <button
                       onClick={() => setShowModelSelect(!showModelSelect)}
-                      className="flex items-center gap-1 text-[11px] text-white/90 hover:text-primary transition-colors"
+                      className="flex items-center gap-1 text-[11px] text-white hover:text-primary transition-colors"
                       data-testid="button-model-select"
                     >
                       {MODELS.find(m => m.id === model)?.name || model}
@@ -280,7 +284,7 @@ export function Chatbot() {
                           <button
                             key={m.id}
                             onClick={() => { setModel(m.id); setShowModelSelect(false); }}
-                            className={`w-full text-left px-3 py-1.5 text-xs transition-colors ${model === m.id ? "text-primary bg-primary/5" : "text-white/90 hover:text-white hover:bg-secondary/50"}`}
+                            className={`w-full text-left px-3 py-1.5 text-xs transition-colors ${model === m.id ? "text-primary bg-primary/5" : "text-white hover:text-white hover:bg-secondary/50"}`}
                             data-testid={`button-model-${m.id}`}
                           >
                             {m.name}
@@ -293,7 +297,8 @@ export function Chatbot() {
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white/90 hover:text-white hover:bg-secondary/50 transition-colors"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-white hover:text-white hover:bg-secondary/50 transition-colors"
+                aria-label={t("chat.close")}
                 data-testid="button-close-chat"
               >
                 <X size={16} />
@@ -329,7 +334,7 @@ export function Chatbot() {
                   </div>
                   {msg.role === "user" && (
                     <div className="w-7 h-7 rounded-lg bg-secondary border border-border/30 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <User size={14} className="text-white/90" />
+                      <User size={14} className="text-white" />
                     </div>
                   )}
                 </div>
@@ -352,7 +357,7 @@ export function Chatbot() {
                   <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <Bot size={14} className="text-primary" />
                   </div>
-                  <div className="bg-card border border-border/30 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white/90">
+                  <div className="bg-card border border-border/30 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-white">
                     <span className="inline-flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "0ms" }} />
                       <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "150ms" }} />
@@ -373,7 +378,8 @@ export function Chatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={label("placeholder")}
-                  className="flex-1 bg-secondary/50 border border-border/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/90 focus:outline-none focus:border-primary/50 transition-colors"
+                  aria-label={label("placeholder")}
+                  className="flex-1 bg-secondary/50 border border-border/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white focus:outline-none focus:border-primary/50 transition-colors"
                   disabled={isBusy}
                   data-testid="input-chat-message"
                 />
@@ -381,6 +387,7 @@ export function Chatbot() {
                   onClick={sendMessage}
                   disabled={!input.trim() || isBusy}
                   className="w-10 h-10 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center transition-all"
+                  aria-label={t("chat.send")}
                   data-testid="button-send-message"
                 >
                   <Send size={16} className="text-primary-foreground" />
@@ -394,12 +401,15 @@ export function Chatbot() {
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
         className={`fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
+        className={`chat-launcher fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 transition-all duration-300 ${
           isOpen
-            ? "bg-card border border-border/50 text-white/90 hover:text-white"
+            ? "bg-card border border-border/50 text-white hover:text-white"
             : "bg-primary text-primary-foreground hover:bg-primary/90"
         }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
+        aria-label={t(isOpen ? "chat.close" : "chat.open")}
+        aria-expanded={isOpen}
         data-testid="button-toggle-chat"
       >
         {isOpen ? <X size={22} /> : <MessageCircle size={22} />}

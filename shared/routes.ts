@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { insertContactSchema, contacts } from "./schema";
+import { insertContactSchema } from "./schema";
 
 export const errorSchemas = {
   validation: z.object({
@@ -18,7 +18,7 @@ export const api = {
       path: '/api/contact' as const,
       input: insertContactSchema,
       responses: {
-        201: z.custom<typeof contacts.$inferSelect>(),
+        201: z.object({ id: z.union([z.number(), z.string().min(1)]) }),
         400: errorSchemas.validation,
       },
     },
