@@ -23,6 +23,7 @@ function LegalLayout({ title, children }: { title: string; children: React.React
       </main>
       <footer className="border-t border-border/30 py-8">
         <div className="container mx-auto px-4 text-center">
+          <p className="text-xs text-white/90/40">&copy; {new Date().getFullYear()} DENARIXX Technology. All rights reserved.</p>
           <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
         </div>
       </footer>
@@ -120,6 +121,7 @@ export function PrivacyPolicy() {
         <p>{t("privacy.s11.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
+          Email: info@denarixx.com        </p>
           {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
@@ -191,6 +193,7 @@ export function TermsConditions() {
         <p>{t("terms.s11.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
+          Email: info@denarixx.com        </p>
           {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
@@ -316,6 +319,7 @@ export function CookiePolicy() {
         <p>{t("cookies.s7.p1")}</p>
         <p className="pl-4 border-l-2 border-primary/30">
           DENARIXX Technology<br />
+          Email: info@denarixx.com        </p>
           {t("contact.email")}: denarixx@gmx.de        </p>
       </Section>
     </LegalLayout>
