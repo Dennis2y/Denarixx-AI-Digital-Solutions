@@ -77,7 +77,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       },
       body: JSON.stringify({
         from: context.env.RESEND_FROM_EMAIL || "DENARIXX Technology <contact@denarixxai.com>",
-        to: ["denarixx@gmx.de"],
+        to: ["contact@denarixxai.com"],
         reply_to: email,
         subject: "New DENARIXX Technology website inquiry",
         text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
