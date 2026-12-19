@@ -3,7 +3,6 @@ import { Menu, X } from "lucide-react";
 import { PremiumLink } from "@/components/ui/premium-button";
 import { LanguageSelector } from "@/components/ui/language-selector";
 import { useLanguage } from "@/hooks/use-language";
-const logoUrl = "/media/denarixx-official-emblem.webp";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
 import { SITE_NAVIGATION } from "./site-navigation";
@@ -43,21 +42,8 @@ export function Navbar() {
       />
 
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
-        <div className="flex items-center justify-between">
-
-          <div
-            className="flex items-center cursor-pointer group"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            data-testid="link-logo"
-          >
-            <img
-              src={logoUrl}
-              alt="DENARIXX Technology"
-              className="h-8 md:h-10 object-contain transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
         <div className="flex items-center justify-between gap-2">
-          
+
           <a
             className="flex items-center shrink-0 group"
             href="/"

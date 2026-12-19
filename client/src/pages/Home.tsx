@@ -16,6 +16,7 @@ import {
 import { Linkedin, Instagram, Github } from "lucide-react";
 
 import { SiteLayout } from "@/components/layout/SiteLayout";
+import { TechnologyEcosystem } from "@/components/NvidiaInceptionMembership";
 import { FadeIn } from "@/components/layout/FadeIn";
 import { PremiumButton, PremiumLink } from "@/components/ui/premium-button";
 import { Input } from "@/components/ui/premium-input";
@@ -24,49 +25,6 @@ import { useSubmitContact } from "@/hooks/use-contact";
 import { useLanguage } from "@/hooks/use-language";
 import { insertContactSchema } from "@shared/schema";
 import founderPhotoUrl from "@assets/dennis2_1772985309786.png";
-
-const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: "easeOut" }}
-    className={className}
-  >
-    {children}
-  </motion.div>
-);
-
-function ScrollToTop() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <motion.button
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      initial={false}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 20, pointerEvents: visible ? "auto" : "none" }}
-      transition={{ duration: 0.3 }}
-      data-testid="button-scroll-to-top"
-      aria-label="Scroll to top"
-      className="hidden sm:flex fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-primary/90 text-primary-foreground flex items-center justify-center shadow-[0_0_20px_rgba(191,149,63,0.4)] hover:bg-primary hover:shadow-[0_0_30px_rgba(191,149,63,0.6)] transition-all duration-300 hover:-translate-y-1"
-    >
-      <ArrowUp size={20} />
-    </motion.button>
-  );
-}
-
-function scrollTo(href: string) {
-  const element = document.querySelector(href);
-  if (element) {
-    const offsetTop = element.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top: offsetTop, behavior: "smooth" });
-  }
-}
 
 function HeroSection() {
   const ref = useRef(null);
@@ -82,7 +40,6 @@ function HeroSection() {
   ];
 
   return (
-    <section ref={ref} className="relative md:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-28 sm:pt-32 md:pt-20 pb-10 md:pb-0 px-3 sm:px-6">
     <section ref={ref} className="relative lg:min-h-screen w-full max-w-full flex items-center justify-center overflow-hidden pt-20 pb-6 lg:pb-0 px-4 sm:px-6">
       <video autoPlay muted loop playsInline className="absolute inset-0 w-full h-full object-cover z-0 opacity-40">
         <source src="/media/hero_video.mp4" type="video/mp4" />
@@ -97,41 +54,6 @@ function HeroSection() {
 
       <div className="container relative z-10 mx-auto sm:px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <Sparkles size={14} />
-            <span>{t("hero.eyebrow")}</span>
-          </motion.div>
-          
-          <h1 className="mb-5 sm:mb-8 w-full min-w-0" data-testid="hero-marquee">
-              <span className="flex sm:hidden flex-col items-center gap-1 text-center text-[clamp(1.65rem,7vw,2.4rem)] font-bold leading-tight">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-            <span className="sr-only">DENARIXX Technology — AI, Software, Automation and Digital Solutions</span>
-            <div className="hero-marquee-track hidden sm:inline-flex sm:text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter leading-[1.1] whitespace-nowrap">
-              <span className="inline-block px-6 md:px-10">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10 opacity-30" aria-hidden="true">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-              <span className="inline-block px-6 md:px-10 opacity-30" aria-hidden="true">
-                <span className="text-gradient-cyan">{t("hero.headline1")}</span>{" "}
-                <span className="text-gradient-gold">{t("hero.headline2")}</span>{" "}
-                <span className="text-gradient-purple">{t("hero.headline3")}</span>
-              </span>
-            </div>
           <h1 className="text-gradient-cyan mb-3 lg:mb-8 text-[clamp(1.75rem,6.5vw,3rem)] sm:text-5xl lg:text-6xl font-bold leading-tight">
             DENARIXX Technology
           </h1>
@@ -157,13 +79,6 @@ function HeroSection() {
           <p className="text-sm sm:text-lg md:text-xl text-white mb-5 lg:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
             {t("hero.subtitle")}
           </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-7 sm:mb-10">
-            <PremiumButton size="lg" onClick={() => scrollTo("#services")} className="w-full sm:w-auto h-11 sm:h-14 px-5 sm:px-10 text-sm sm:text-base" data-testid="button-explore-services">
-              {t("hero.cta1")}
-              <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </PremiumButton>
-            <PremiumButton size="lg" variant="outline" onClick={() => scrollTo("#contact")} className="w-full sm:w-auto h-11 sm:h-14 px-5 sm:px-10 text-sm sm:text-base" data-testid="button-contact-hero">
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 mb-4 lg:mb-10">
             <PremiumLink size="lg" href="/solutions" className="max-lg:h-auto max-lg:min-h-11 max-lg:px-5 max-lg:py-2 max-lg:text-sm" data-testid="button-explore-services">
@@ -505,7 +420,6 @@ function FounderSection() {
                   <div className="w-8 h-[2px] bg-primary" />
                   <span className="text-primary text-xs tracking-normal font-semibold">{t("founder.badge")}</span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
                 <h3 className="text-3xl md:text-4xl font-semibold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — DENARIXX Technology</p>
               </div>
@@ -850,7 +764,6 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-primary text-xs font-semibold hover:underline"
-                        aria-label="Contact DENARIXX Technology on WhatsApp"
                         aria-label={t("contact.whatsappLabel")}
                       >
                         WhatsApp
@@ -875,8 +788,6 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                 </div>
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
-                <img src={logoUrl} alt="DENARIXX Technology" className="h-7 sm:h-8 mb-3 sm:mb-4 opacity-80" />
-                <p className="text-sm text-white/90 leading-relaxed break-words">{t("contact.companydesc")}</p>
 
                 <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
               </div>
@@ -964,218 +875,19 @@ export function SectionPage({ path }: { path: keyof typeof SECTION_PAGES }) {
   const Content = SECTION_PAGES[path];
 
   return (
-    <footer className="bg-background pt-12 sm:pt-16 md:pt-20 pb-24 md:pb-10 border-t border-border/30 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[1px] bg-gradient-to-r from-transparent via-border/60 to-transparent" />
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-16 pb-10 md:pb-16 border-b border-border/30">
-          <div className="lg:col-span-1">
-            <img src={logoUrl} alt="DENARIXX Technology" className="h-9 mb-6 opacity-90 hover:opacity-100 transition-opacity cursor-pointer" onClick={scrollToTop} />
-            <p className="text-sm text-white/90 leading-relaxed mb-6">{t("footer.desc")}</p>
-            <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
-            <div className="flex gap-3">
-              {[
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: MessageCircle, href: "#", label: "X (Twitter)" },
-                { Icon: Instagram, href: "#", label: "Instagram" },
-                { Icon: Github, href: "#", label: "GitHub" },
-              ].map(({ Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label} data-testid={`link-social-${label.toLowerCase().replace(/[^a-z]/g, "")}`} className="w-9 h-9 rounded-lg bg-card border border-border flex items-center justify-center text-white/90 hover:text-primary hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5">
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.nav")}</h4>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.labelKey}>
-                  <button onClick={() => scrollTo(link.href)} className="text-sm text-white/90 hover:text-primary transition-colors flex items-center gap-1.5 group">
-                    <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200" />
-                    {t(link.labelKey)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.services")}</h4>
-            <ul className="space-y-3">
-              {services.map((key) => (
-                <li key={key}>
-                  <button onClick={() => scrollTo("#services")} className="text-sm text-white/90 hover:text-primary transition-colors flex items-center gap-1.5 group text-left">
-                    <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-4 group-hover:ml-0 duration-200 flex-shrink-0" />
-                    {t(key)}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white mb-6 text-sm uppercase tracking-widest">{t("footer.legal")}</h4>
-            <ul className="space-y-3 mb-8">
-              <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
-              <li><a href="/terms" data-testid="link-terms" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.terms")}</a></li>
-              <li><a href="/impressum" data-testid="link-impressum" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.impressum")}</a></li>
-              <li><a href="/cookies" data-testid="link-cookie-policy" className="text-sm text-white/90 hover:text-primary transition-colors">{t("footer.cookies")}</a></li>
-            </ul>
-            <FooterInstallButton />
-          </div>
-        </div>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/90 text-center md:text-left leading-relaxed break-words">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
-          <div className="flex items-center gap-6">
-            <button onClick={scrollToTop} className="flex items-center gap-2 text-xs text-white/90 hover:text-primary transition-colors group" data-testid="button-back-to-top">
-              {t("footer.backtotop")}
-              <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </footer>
     <SiteLayout>
       <div className="pt-20 md:pt-12"><Content pageHeading={true} /></div>
     </SiteLayout>
   );
 }
 
-// Public-facing visual only: this artwork is illustrative, not a deployed robot.
-function DenarixxAssistantShowcase() {
-  return (
-    <section aria-labelledby="denarixx-assistant-title" className="relative bg-background py-12 sm:py-20" data-testid="denarixx-assistant-showcase">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10 lg:px-8">
-        <div className="min-w-0">
-          <img src="/media/denarixx-official-logo.webp" alt="DENARIXX Technology" width="240" height="240" loading="lazy" decoding="async" className="mb-5 h-auto w-28 rounded-xl object-contain sm:w-36" />
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">DENARIXX TECHNOLOGY</p>
-          <h2 id="denarixx-assistant-title" className="mb-4 text-2xl font-bold text-white sm:text-4xl">AI Assistant Concept</h2>
-          <p className="max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">An illustration of our interest in human-friendly AI experiences. This visual represents a concept, not a physical robot or an available commercial product.</p>
-        </div>
-        <figure className="min-w-0 overflow-hidden rounded-2xl border border-primary/25 bg-card">
-          <img src="/media/denarixx-ai-assistant.webp" alt="Illustrative DENARIXX robot assistant working at a laptop in a futuristic office" width="1254" height="1254" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-center" />
-          <figcaption className="px-4 py-3 text-xs text-gray-400">Concept artwork — not a photograph of an actual robot or DENARIXX workplace.</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-
-function TechnologyProjectGallery() {
-  const projects = [
-    {
-      name: "DENARIXX Frontier AI",
-      image: "/media/projects/frontier-ai.jpg",
-      description: "Research into AI foundation models and intelligent systems."
-    },
-    {
-      name: "DENARIXX Physics AI",
-      image: "/media/projects/physics-ai.jpg",
-      description: "AI-assisted scientific computing and numerical simulation."
-    },
-    {
-      name: "DENARIXX Clinic AI",
-      image: "/media/projects/clinic-ai.jpg",
-      description: "AI reception and workflow tools for healthcare practices."
-    },
-    {
-      name: "DENARIXX Mobility Intelligence",
-      image: "/media/projects/mobility-intelligence.jpg",
-      description: "Research into intelligent mobility and vehicle software."
-    },
-    {
-      name: "DENARIXX Innovation Lab",
-      image: "/media/projects/innovation-lab.jpg",
-      description: "Exploring emerging technologies and engineering concepts."
-    }
-  ];
-
-  return (
-    <section
-      id="ongoing-projects"
-      className="relative py-14 md:py-24 bg-background"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <p className="text-primary text-sm font-semibold tracking-widest uppercase">
-            Research & Innovation
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold mt-3 text-white">
-            Ongoing Technology Projects
-          </h2>
-          <p className="text-white/70 mt-4 max-w-2xl mx-auto">
-            Discover the technologies currently being researched
-            and developed by DENARIXX Technology.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <article
-              key={project.name}
-              className="bg-card border border-primary/20 rounded-2xl overflow-hidden hover:border-primary/60 transition-colors"
-            >
-              <img
-                src={project.image}
-                alt={`${project.name} concept illustration`}
-                loading="lazy"
-                className="w-full aspect-video object-cover"
-              />
-
-              <div className="p-5">
-                <span className="inline-block text-xs text-primary border border-primary/30 px-3 py-1 rounded-full mb-3">
-                  Ongoing Project
-                </span>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  {project.name}
-                </h3>
-                <p className="text-sm text-white/75 leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="text-center text-xs text-white/50 mt-8">
-          Concept illustrations. Project development is ongoing.
-          Images do not represent deployed facilities or products.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      <ScrollToTop />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <TechnologyProjectGallery />
-        <WhatIsSection />
-        <ServicesSection />
-        <ProcessSection />
-        <UseCasesSection />
-        <VisionSection />
-        <InnovationLabSection />
-        <DenarixxAssistantShowcase />
-        <FounderSection />
-        <WhoWeWorkWithSection />
-        <WhyUsSection />
-        <BlogSection />
-        <CTABannerSection />
-        <ContactSection />
-      </main>
-      <NewsletterSection />
-      <Footer />
-      <Chatbot />
-    </div>
     <SiteLayout>
       <HeroSection />
       <TechnologyShowcase />
       <AssistantConceptShowcase />
+      <TechnologyEcosystem />
       {sectionPagePaths.map(path => {
         const Content = SECTION_PAGES[path];
         return <div key={path}><Content pageHeading={false} /></div>;
