@@ -1,3 +1,4 @@
+import { CompanyEmailDirectory } from "@/components/CompanyEmailDirectory";
 import { TechnologyShowcase, AssistantConceptShowcase } from "@/components/TechnologyShowcase";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
@@ -735,14 +736,8 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                   <div className="p-2.5 sm:p-3 bg-card border border-border rounded-xl flex-shrink-0">
                     <Mail className="text-primary" size={20} />
                   </div>
-                  <div>
-                    <Subheading className="text-white font-semibold mb-1 text-sm">{t("contact.email")}</Subheading>
-                    <a
-                      href="mailto:denarixx@gmx.de"
-                      className="text-white text-sm hover:text-primary transition-colors"
-                    >
-                      denarixx@gmx.de
-                    </a>
+                  <div className="min-w-0 flex-1">
+                    <CompanyEmailDirectory />
                   </div>
                 </div>
 
