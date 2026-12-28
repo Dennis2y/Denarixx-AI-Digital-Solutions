@@ -23,6 +23,10 @@ function LegalLayout({ title, children }: { title: string; children: React.React
       </main>
       <footer className="border-t border-border/30 py-8">
         <div className="container mx-auto px-4 text-center">
+          <nav className="mb-4 flex flex-wrap justify-center gap-4 text-sm text-white">
+            <a href="/impressum" className="hover:text-primary">{t("footer.impressum")}</a>
+            <a href="/privacy" className="hover:text-primary">{t("footer.privacy")}</a>
+          </nav>
           <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>
         </div>
       </footer>

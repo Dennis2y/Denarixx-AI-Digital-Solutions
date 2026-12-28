@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep the initial page readable until the browser can run the reveal animations. */
+html:not([data-enhanced]) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* The contact directory remains usable while the form and controls need JavaScript. */
+html:not([data-enhanced]) [data-testid="form-contact"],
+html:not([data-enhanced]) [data-testid="button-toggle-chat"],
+html:not([data-enhanced]) [data-testid="button-footer-install"],
+html:not([data-enhanced]) [data-testid="language-selector"],
+html:not([data-enhanced]) [data-testid="button-mobile-menu"] {
+  display: none;
+}
+
 @layer base {
   :root {
     --font-sans: 'Source Sans 3', system-ui, sans-serif;
