@@ -65,7 +65,7 @@ export function CompanyEmailDirectory({ heading: Heading = "h3" }: { heading?: "
                   dir="ltr"
                   className="block text-start text-xs text-primary [overflow-wrap:anywhere] sm:text-sm"
                 >
-                  {email}
+                  {email.split("@")[0]}@<wbr />{email.split("@")[1]}
                 </span>
               </span>
               <ArrowUpRight
@@ -100,7 +100,7 @@ export function FooterCompanyContacts() {
               dir="ltr"
               className="inline-block max-w-full text-xs text-primary [overflow-wrap:anywhere] hover:underline"
             >
-              {email}
+              {email.split("@")[0]}@<wbr />{email.split("@")[1]}
             </a>
           </li>
         ))}

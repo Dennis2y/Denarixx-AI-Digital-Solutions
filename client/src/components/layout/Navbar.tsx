@@ -123,7 +123,7 @@ export function Navbar() {
               href={link.href}
               aria-current={currentPath === link.href ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-left text-lg font-medium text-white hover:text-primary transition-colors"
+              className="text-left text-base font-medium text-white hover:text-primary transition-colors"
             >
               {t(link.key)}
             </a>

@@ -13,10 +13,10 @@ export function TechnologyEcosystem() {
         <div className="grid items-center gap-8 rounded-2xl border border-primary/20 bg-card/60 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16 lg:p-14">
           <div className="min-w-0">
             <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-primary uppercase">{t("nvidia.eyebrow")}</p>
-            <h2 id="technology-ecosystem-title" className="mb-5 max-w-2xl text-xl font-bold text-white lg:text-2xl">
+            <h2 id="technology-ecosystem-title" className="mb-5 max-w-2xl text-lg font-bold text-white lg:text-xl">
               {t("nvidia.title")}
             </h2>
-            <p className="max-w-2xl text-base text-white/85 sm:text-lg">
+            <p className="max-w-2xl text-base text-white/85 ">
               {t("nvidia.description")}
             </p>
           </div>

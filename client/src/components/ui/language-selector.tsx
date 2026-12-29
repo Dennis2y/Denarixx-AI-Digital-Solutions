@@ -43,7 +43,7 @@ export function LanguageSelector() {
                     : "text-white hover:bg-secondary/60"
                 }`}
               >
-                <span className="text-lg leading-none">{lang.flag}</span>
+                <span className="text-base leading-none">{lang.flag}</span>
                 <span className="font-medium">{lang.label}</span>
                 {language === lang.code && (
                   <span className="ml-auto w-1.5 h-1.5 rounded-full bg-primary" />
