@@ -21,7 +21,7 @@ function WhoWeWorkWithSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("clients.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("clients.heading1")} <span className="text-gradient-gold">{t("clients.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("clients.subtitle")}</p>
           </FadeIn>
         </div>
@@ -62,9 +62,9 @@ function WhyUsSection() {
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("whyus.badge")}</div>
-                <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
+                <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("whyus.heading1")} <span className="text-gradient-gold">{t("whyus.heading2")}</span></h2>
               </div>
-              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whyus.desc")}</p>
+              <p className="dx-body-lg text-white break-words">{t("whyus.desc")}</p>
               <div className="space-y-4">
                 {highlights.map((item, i) => (
                   <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.08 }} viewport={{ once: true }} className="flex items-start gap-4 min-w-0">
@@ -128,7 +128,7 @@ function ProcessSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">{t("process.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("process.heading1")} <span className="text-gradient-cyan">{t("process.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("process.subtitle")}</p>
           </FadeIn>
         </div>
@@ -181,7 +181,7 @@ function UseCasesSection() {
             <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
               {t("usecases.badge")}
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">
               {t("usecases.heading")}
             </h2>
             <p className="text-base sm:text-lg text-white">
@@ -227,7 +227,7 @@ function CTABannerSection() {
             <Sparkles size={14} />
             <span>{t("cta.badge")}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
+          <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
           <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
           <PremiumLink size="lg" href="/contact" data-testid="button-cta-banner">
             {t("cta.button")}
@@ -247,7 +247,7 @@ export default function Future() {
       <div className="container mx-auto max-w-4xl px-4 pt-32 sm:pt-40 pb-6 sm:pb-10 text-center">
         <FadeIn>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient-cyan mb-5 break-words">{t("nav.future")}</h1>
-          <p className="text-base sm:text-lg text-white leading-relaxed">{t("future.intro")}</p>
+          <p className="dx-body-lg text-white">{t("future.intro")}</p>
         </FadeIn>
       </div>
       <nav aria-label={t("nav.future")} className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2 px-4 md:hidden">

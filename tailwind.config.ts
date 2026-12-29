@@ -5,7 +5,42 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      fontSize: {
+        "dx-xs": ["var(--dx-text-xs)", { lineHeight: "var(--dx-leading-20)" }],
+        "dx-sm": ["var(--dx-text-sm)", { lineHeight: "var(--dx-leading-24)" }],
+        "dx-base": ["var(--dx-text-base)", { lineHeight: "var(--dx-leading-24)" }],
+        "dx-lg": ["var(--dx-text-lg)", { lineHeight: "var(--dx-leading-28)" }],
+        "dx-xl": ["var(--dx-text-xl)", { lineHeight: "var(--dx-leading-32)" }],
+        "dx-2xl": ["var(--dx-text-2xl)", { lineHeight: "var(--dx-leading-48)" }],
+        "dx-3xl": ["var(--dx-text-3xl)", { lineHeight: "var(--dx-leading-69)" }],
+      },
+      spacing: {
+        "dx-1": "var(--dx-space-1)",
+        "dx-2": "var(--dx-space-2)",
+        "dx-3": "var(--dx-space-3)",
+        "dx-4": "var(--dx-space-4)",
+        "dx-5": "var(--dx-space-5)",
+        "dx-6": "var(--dx-space-6)",
+        "dx-7": "var(--dx-space-7)",
+        "dx-8": "var(--dx-space-8)",
+        "dx-9": "var(--dx-space-9)",
+        "dx-10": "var(--dx-space-10)",
+        "dx-11": "var(--dx-space-11)",
+        "dx-12": "var(--dx-space-12)",
+        "dx-13": "var(--dx-space-13)",
+        "dx-14": "var(--dx-space-14)",
+        "dx-15": "var(--dx-space-15)",
+        "dx-16": "var(--dx-space-16)",
+        "dx-17": "var(--dx-space-17)",
+        "dx-18": "var(--dx-space-18)",
+      },
       borderRadius: {
+        "dx-sm": "var(--dx-radius-sm)",
+        "dx-md": "var(--dx-radius-md)",
+        "dx-lg": "var(--dx-radius-lg)",
+        "dx-xl": "var(--dx-radius-xl)",
+        "dx-2xl": "var(--dx-radius-2xl)",
+        "dx-full": "var(--dx-radius-pill)",
         lg: ".5625rem", /* 9px */
         md: ".375rem", /* 6px */
         sm: ".1875rem", /* 3px */

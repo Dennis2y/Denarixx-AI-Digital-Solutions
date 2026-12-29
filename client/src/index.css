@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --font-sans: 'Source Sans 3', system-ui, sans-serif;
+    --font-sans: var(--dx-font-sans);
 
     --background: 0 0% 7%;
     --foreground: 0 0% 100%;
