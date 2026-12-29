@@ -13,10 +13,10 @@ function LegalLayout({ title, children }: { title: string; children: React.React
             <ArrowLeft size={16} />
             {t("legal.back")}
           </a>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-white mb-4">{title}</h1>
           <div className="w-16 h-1 bg-primary rounded-full mb-8" />
           <p className="text-sm text-white mb-12">{t("legal.updated")}</p>
-          <div className="prose prose-invert max-w-none space-y-8 text-white leading-relaxed">
+          <div className="prose prose-invert max-w-none dx-body space-y-8 text-white">
             {children}
           </div>
         </div>

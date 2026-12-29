@@ -1,3 +1,5 @@
+@import "./styles/design-tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -49,7 +51,7 @@ html:not([data-enhanced]) [data-testid="button-mobile-menu"] {
     --input: 0 0% 18%;
     --ring: 43 74% 49%;
 
-    --radius: 0.5rem;
+    --radius: var(--dx-radius-lg);
   }
 }
 
@@ -60,20 +62,20 @@ html:not([data-enhanced]) [data-testid="button-mobile-menu"] {
   body {
     @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
     font-family: var(--font-sans);
-    font-weight: 400;
-    line-height: 1.6;
+    font-weight: var(--dx-font-normal);
+    line-height: 1.5; /* 24px at the 16px body size; unitless so it scales when inherited */
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
+    font-weight: var(--dx-font-bold);
     letter-spacing: normal;
-    line-height: 1.2;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
   h3, h4, h5, h6 {
-    font-weight: 600;
+    font-weight: var(--dx-font-semibold);
   }
 }
 
@@ -190,17 +192,6 @@ body {
   position: relative;
 }
 
-/* Mobile overflow fix */
-html, body, #root {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  position: relative;
-}
-
 /* Prevent sections and media from pushing layout wider than screen */
 section, div, img, video, canvas {
   max-width: 100%;
@@ -226,9 +217,6 @@ img, video {
   }
 }
 
-/* Hero moving headline: desktop + mobile speeds */
-
-
 /* Mobile fix for language selector */
 @media (max-width: 768px) {
   .language-selector-dropdown {
@@ -245,25 +233,20 @@ img, video {
   .language-selector-dropdown button,
   .language-selector-dropdown div[role="button"],
   .language-selector-dropdown a {
-    font-size: 0.75rem;
-    line-height: 1rem;
+    font-size: var(--dx-text-xs);
+    line-height: var(--dx-leading-16);
   }
 }
 
 @media (max-width: 768px) {
   .language-selector-dropdown {
     margin-top: 0.75rem !important;
-    border-radius: 1rem;
+    border-radius: var(--dx-radius-2xl);
   }
 }
 
 
 /* === DENARIXX MOBILE TEXT WRAP FIX === */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
 *,
 *::before,
 *::after {
@@ -290,14 +273,4 @@ h1, h2, h3, h4, h5, h6,
 p, span, a, button, li, div {
   overflow-wrap: anywhere;
   word-break: break-word;
-}
-
-@media (max-width: 768px) {
-  h1, h2, h3 {
-    line-height: 1.15;
-  }
-
-  p, li, span, a, button {
-    line-height: 1.5;
-  }
 }

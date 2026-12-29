@@ -268,7 +268,7 @@ export function Chatbot() {
                   <div className="relative">
                     <button
                       onClick={() => setShowModelSelect(!showModelSelect)}
-                      className="flex items-center gap-1 text-[11px] text-white hover:text-primary transition-colors"
+                      className="flex items-center gap-1 text-xs text-white hover:text-primary transition-colors"
                       data-testid="button-model-select"
                     >
                       {MODELS.find(m => m.id === model)?.name || model}

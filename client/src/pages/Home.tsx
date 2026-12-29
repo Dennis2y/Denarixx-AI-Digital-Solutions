@@ -54,14 +54,12 @@ function HeroSection() {
       </motion.div>
 
       <div className="container relative z-10 mx-auto sm:px-4 text-center max-w-5xl">
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-3 lg:mb-8 dx-hero-title">
         <motion.div data-reveal="" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-3 lg:mb-8 text-[clamp(1.75rem,6.5vw,3rem)] sm:text-5xl lg:text-6xl font-bold leading-tight">
+          <h1 className="dx-hero-title text-gradient-cyan mb-3 lg:mb-8">
             DENARIXX Technology
           </h1>
 
-          <div className="mb-3 lg:mb-8 text-[clamp(0.9375rem,4.35vw,1.25rem)] sm:text-3xl lg:text-5xl font-semibold leading-tight">
+          <div className="mb-3 lg:mb-8 text-base sm:text-xl lg:text-2xl font-semibold">
             <div className="overflow-hidden motion-reduce:hidden" aria-hidden="true">
               <div className="hero-marquee-track flex w-max max-w-none whitespace-nowrap text-left" dir="ltr">
                 {[0, 1].map((repeat) => (
@@ -79,7 +77,7 @@ function HeroSection() {
             <span className="sr-only">{phrases.map(({ key }) => t(key)).join(" · ")}</span>
           </div>
 
-          <p className="text-sm sm:text-lg md:text-xl text-white mb-5 lg:mb-12 max-w-3xl mx-auto leading-relaxed px-2 text-center">
+          <p className="text-sm sm:text-lg text-white mb-5 lg:mb-12 max-w-3xl mx-auto px-2 text-center">
             {t("hero.subtitle")}
           </p>
 
@@ -93,7 +91,7 @@ function HeroSection() {
             </PremiumLink>
           </div>
 
-          <motion.div data-reveal="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
+          <motion.div data-reveal="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
             <span>{t("hero.trust.ai")}</span>
             <span className="w-1 h-1 rounded-full bg-primary/40" />
             <span>{t("hero.trust.automation")}</span>
@@ -131,8 +129,8 @@ function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
                 </Heading>
               </div>
               <div className="space-y-4 sm:space-y-5">
-                <p className="text-[15px] sm:text-lg md:text-xl text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.p1")}</p>
-                <p className="text-[15px] sm:text-lg md:text-xl text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.p2")}</p>
+                <p className="text-base sm:text-lg text-gray-100 font-medium">{t("about.p1")}</p>
+                <p className="text-base sm:text-lg text-gray-100 font-medium">{t("about.p2")}</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-3 sm:pt-6">
                 <div className="flex gap-4">
@@ -143,7 +141,7 @@ function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
                   </div>
                   <div className="min-w-0">
                     <Subheading className="text-base font-semibold text-white mb-1">{t("about.aifirst")}</Subheading>
-                    <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.aifirst.desc")}</p>
+                    <p className="text-sm sm:text-base text-gray-100 leading-6 font-medium">{t("about.aifirst.desc")}</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -154,7 +152,7 @@ function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
                   </div>
                   <div className="min-w-0">
                     <Subheading className="text-base font-semibold text-white mb-1">{t("about.premium")}</Subheading>
-                    <p className="text-sm sm:text-base text-gray-100 leading-7 sm:leading-relaxed font-medium">{t("about.premium.desc")}</p>
+                    <p className="text-sm sm:text-base text-gray-100 leading-6 font-medium">{t("about.premium.desc")}</p>
                   </div>
                 </div>
               </div>
@@ -162,11 +160,11 @@ function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
-              <img src="/media/tech-abstract-bg.png" alt={t("about.imageAlt")} className="relative rounded-3xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
+              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-transparent rounded-2xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
+              <img src="/media/tech-abstract-bg.png" alt={t("about.imageAlt")} className="relative rounded-2xl border border-border/50 object-cover w-full shadow-2xl filter grayscale-[50%] contrast-[1.2] group-hover:grayscale-[30%] transition-all duration-500" />
               <div className="absolute -bottom-6 -right-6 p-6 bg-card border border-border/60 rounded-2xl shadow-2xl hidden md:block backdrop-blur-sm">
                 <p className="text-sm text-white tracking-normal font-semibold">{t("about.builtfor")}</p>
-                <p className="text-xl sm:text-2xl font-bold text-gradient-gold mt-1">{t("about.thefuture")}</p>
+                <p className="text-lg sm:text-xl font-bold text-gradient-gold mt-1">{t("about.thefuture")}</p>
               </div>
             </div>
           </FadeIn>
@@ -213,7 +211,7 @@ function ServicesSection({ pageHeading = false }: { pageHeading?: boolean } = {}
                     <service.icon size={28} className={service.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
                   <Subheading className="text-xl font-semibold mb-3 text-white break-words">{t(service.titleKey)}</Subheading>
-                  <p className="text-white leading-relaxed flex-grow text-sm">{t(service.descKey)}</p>
+                  <p className="text-white leading-6 flex-grow text-sm">{t(service.descKey)}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {service.tagKeys.map((tagKey) => (
                       <span key={tagKey} className={`text-xs px-2.5 py-1 rounded-full border font-medium ${service.accent ? "border-cyan-500/20 bg-cyan-500/5 text-cyan-400/70" : "border-amber-500/20 bg-amber-500/5 text-amber-400/70"}`}>{t(tagKey)}</span>
@@ -245,12 +243,12 @@ function RoadmapSection({ pageHeading = false }: { pageHeading?: boolean } = {})
     <section id="vision" className="py-10 sm:py-16 md:py-36 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <FadeIn>
-          <div className="relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-border/50 group mb-8 md:mb-16">
+          <div className="relative rounded-2xl overflow-hidden bg-card border border-border/50 group mb-8 md:mb-16">
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10 group-hover:via-background/70 transition-all duration-500" />
             <img src="/media/ai-network-bg.png" alt={t("roadmap.imageAlt")} className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
             <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
               <Heading className="dx-section-title mb-4 md:mb-8"><span className="text-gradient-gold">{t("nav.roadmap")}</span></Heading>
-              <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
+              <p className="text-base md:text-lg text-white mb-5 md:mb-8">
                 {t("roadmap.intro")}
               </p>
               <div className="flex items-center gap-6">
@@ -273,7 +271,7 @@ function RoadmapSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                   <card.icon size={24} className={card.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
                 <Subheading className="text-base font-semibold text-white mb-2">{t(card.titleKey)}</Subheading>
-                <p className="text-sm text-white leading-relaxed break-words">{t(card.descKey)}</p>
+                <p className="text-sm text-white leading-6 break-words">{t(card.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -331,8 +329,8 @@ function ProjectsSection() {
                   <div className={`p-3 rounded-xl mb-6 w-fit ${project.accent ? "bg-cyan-500/10" : "bg-amber-500/10"}`}>
                     <project.icon size={28} className={project.accent ? "text-cyan-400" : "text-amber-400"} />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold mb-3 text-white leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(project.titleKey)}</h3>
-                  <p className="text-sm sm:text-base text-white leading-relaxed break-words [overflow-wrap:anywhere] flex-grow">{t(project.descKey)}</p>
+                  <h3 className="text-lg sm:text-xl font-semibold mb-3 text-white break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(project.titleKey)}</h3>
+                  <p className="text-sm sm:text-base text-white leading-6 break-words [overflow-wrap:anywhere] flex-grow">{t(project.descKey)}</p>
                 </div>
               </div>
             </FadeIn>
@@ -374,8 +372,8 @@ function SelectedWorkSection() {
                       <item.icon size={22} className={item.accent ? "text-cyan-400" : "text-amber-400"} />
                     </div>
                   </div>
-                  <h3 className="text-lg sm:text-2xl font-semibold text-white mb-3 leading-tight break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(item.titleKey)}</h3>
-                  <p className="text-white leading-relaxed">{t(item.descKey)}</p>
+                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-3 break-words [overflow-wrap:anywhere] [hyphens:auto]">{t(item.titleKey)}</h3>
+                  <p className="dx-body text-white">{t(item.descKey)}</p>
                 </div>
               </div>
             </FadeIn>
@@ -400,8 +398,8 @@ function FounderSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           <FadeIn>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-cyan-500/10 rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
-              <div className="relative rounded-3xl overflow-hidden border border-border/50 shadow-2xl">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-cyan-500/10 rounded-2xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
+              <div className="relative rounded-2xl overflow-hidden border border-border/50 shadow-2xl">
                 <img
                   src={founderPhotoUrl}
                   alt={`Dennis Charles — ${t("founder.role")}`}
@@ -409,8 +407,8 @@ function FounderSection() {
                   data-testid="img-founder"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-                <div className="absolute bottom-00 left-0 right-0 p-8">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white break-words" data-testid="text-founder-name">Dennis Charles</h3>
+                <div className="absolute bottom-0 left-0 right-0 p-8 max-lg:hidden">
+                  <h3 className="text-lg sm:text-xl font-semibold text-white break-words" data-testid="text-founder-name">Dennis Charles</h3>
                   <p className="text-primary font-semibold text-sm mt-1" data-testid="text-founder-title">{t("founder.role")}</p>
                 </div>
               </div>
@@ -423,7 +421,7 @@ function FounderSection() {
                   <div className="w-8 h-[2px] bg-primary" />
                   <span className="text-primary text-xs tracking-normal font-semibold">{t("founder.badge")}</span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-semibold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
+                <h3 className="text-xl md:text-2xl font-semibold text-white mb-2" data-testid="text-founder-heading">Dennis Charles</h3>
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — DENARIXX Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
@@ -433,8 +431,8 @@ function FounderSection() {
               </div>
               <FadeIn delay={0.3}>
                 <div className="relative mt-4 sm:mt-6 md:mt-8 p-4 sm:p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15">
-                  <div className="absolute -top-3 left-6 text-4xl text-primary/30 font-serif">"</div>
-                  <p className="text-base text-white italic leading-relaxed pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
+                  <div className="absolute -top-3 left-6 text-2xl text-primary/30">"</div>
+                  <p className="dx-body text-white italic pl-4" data-testid="text-founder-quote">{t("founder.quote")}</p>
                   <p className="text-xs text-primary/60 mt-3 pl-4 font-semibold tracking-normal">— Dennis Charles</p>
                 </div>
               </FadeIn>
@@ -501,7 +499,7 @@ function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean }
           </FadeIn>
         </div>
         <FadeIn delay={0.1}>
-          <p className="text-sm sm:text-base text-white leading-relaxed text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
+          <p className="text-sm sm:text-base text-white leading-6 text-center max-w-4xl mx-auto mb-8 sm:mb-12 md:mb-16 break-words px-1 sm:px-0" data-testid="text-innovation-intro">{t("innovation.intro")}</p>
         </FadeIn>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
           {products.map((product, i) => (
@@ -513,12 +511,12 @@ function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean }
                     <div className={`p-3 rounded-xl w-fit ${product.accent ? "bg-cyan-500/10 border border-cyan-500/20" : "bg-amber-500/10 border border-amber-500/20"}`}>
                       <product.icon size={28} className={product.accent ? "text-cyan-400" : "text-amber-400"} />
                     </div>
-                    <span className={`text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-normal border ${product.accent ? "text-cyan-400/70 border-cyan-500/20 bg-cyan-500/5" : "text-amber-400/70 border-amber-500/20 bg-amber-500/5"}`}>
+                    <span className={`text-xs px-2.5 py-1 rounded-full font-semibold tracking-normal border ${product.accent ? "text-cyan-400/70 border-cyan-500/20 bg-cyan-500/5" : "text-amber-400/70 border-amber-500/20 bg-amber-500/5"}`}>
                       {t(product.labelKey)}
                     </span>
                   </div>
-                  <Subheading className="text-xl sm:text-2xl font-semibold text-white mb-3">{t(product.titleKey)}</Subheading>
-                  <p className="text-white leading-relaxed">{t(product.descKey)}</p>
+                  <Subheading className="text-lg sm:text-xl font-semibold text-white mb-3">{t(product.titleKey)}</Subheading>
+                  <p className="dx-body text-white">{t(product.descKey)}</p>
                   <div className={`mt-6 inline-flex items-center text-xs font-semibold tracking-normal ${product.accent ? "text-cyan-400/60" : "text-amber-400/60"}`}>
                     {t("innovation.status")}
                   </div>
@@ -534,12 +532,12 @@ function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean }
                   <div className="p-3 rounded-xl w-fit bg-primary/10 border border-primary/20">
                     <Lightbulb size={28} className="text-primary" />
                   </div>
-                  <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-normal border text-primary/70 border-primary/20 bg-primary/5">
+                  <span className="text-xs px-2.5 py-1 rounded-full font-semibold tracking-normal border text-primary/70 border-primary/20 bg-primary/5">
                     {t("innovation.more.label")}
                   </span>
                 </div>
-                <Subheading className="text-xl sm:text-2xl font-semibold text-white mb-3">{t("innovation.more.title")}</Subheading>
-                <p className="text-white leading-relaxed">{t("innovation.more.desc")}</p>
+                <Subheading className="text-lg sm:text-xl font-semibold text-white mb-3">{t("innovation.more.title")}</Subheading>
+                <p className="dx-body text-white">{t("innovation.more.desc")}</p>
                 <div className="mt-6 inline-flex items-center text-xs font-semibold tracking-normal text-primary/60">
                   {t("innovation.status")}
                 </div>
@@ -548,7 +546,7 @@ function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean }
           </FadeIn>
         </div>
         <FadeIn delay={0.5}>
-          <p className="text-xs text-white text-center mt-10 max-w-3xl mx-auto leading-relaxed italic" data-testid="text-innovation-disclaimer">{t("innovation.disclaimer")}</p>
+          <p className="text-xs text-white text-center mt-10 max-w-3xl mx-auto leading-5 italic" data-testid="text-innovation-disclaimer">{t("innovation.disclaimer")}</p>
         </FadeIn>
         <FadeIn delay={0.6}>
           <div className="flex justify-center mt-10">
@@ -578,7 +576,7 @@ function WhatIsSection() {
   ];
 
   return (
-    <section id="what-is" className="py-14 sm:py-18 md:py-32 relative">
+    <section id="what-is" className="py-14 sm:py-dx-14 md:py-32 relative">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <FadeIn>
@@ -595,7 +593,7 @@ function WhatIsSection() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="rounded-3xl border border-border/50 bg-card p-8 sm:p-10">
+            <div className="rounded-2xl border border-border/50 bg-card p-8 sm:p-10">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {points.map((point, i) => (
                   <div key={i} className="rounded-2xl border border-primary/15 bg-primary/5 p-5 text-white font-medium">
@@ -640,7 +638,7 @@ function ProductsSystemsSection() {
   ];
 
   return (
-    <section id="products-systems" className="py-14 sm:py-18 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
+    <section id="products-systems" className="py-14 sm:py-dx-14 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
@@ -650,7 +648,7 @@ function ProductsSystemsSection() {
             <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">
               What We’re <span className="text-gradient-gold">Building</span>
             </h2>
-            <p className="text-lg text-white leading-relaxed">
+            <p className="dx-body-lg text-white">
               DENARIXX Technology develops future-focused systems, software products and intelligent technology concepts.
             </p>
           </FadeIn>
@@ -661,7 +659,7 @@ function ProductsSystemsSection() {
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
                 <h3 className="text-xl font-semibold mb-3 text-white break-words">{item.title}</h3>
-                <p className="text-white leading-relaxed break-words">{item.desc}</p>
+                <p className="dx-body text-white break-words">{item.desc}</p>
               </div>
             </FadeIn>
           ))}
@@ -730,7 +728,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
               <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
                 <p className="text-sm font-semibold text-primary mb-1 tracking-normal">{t("contact.response")}</p>
-                <p className="text-xl sm:text-2xl font-bold text-white break-words">{t("contact.24h")}</p>
+                <p className="text-lg sm:text-xl font-bold text-white break-words">{t("contact.24h")}</p>
                 <p className="text-sm text-white mt-1">{t("contact.review")}</p>
               </div>
               <div className="space-y-3 sm:space-y-4 md:space-y-5 pt-1 sm:pt-2">
@@ -739,7 +737,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                     <Mail className="text-primary" size={20} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <CompanyEmailDirectory />
+                    <CompanyEmailDirectory heading={Subheading} />
                   </div>
                 </div>
 
@@ -775,7 +773,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
                   </div>
                   <div>
                     <Subheading className="text-white font-semibold mb-1 text-sm">{t("contact.location")}</Subheading>
-                    <p className="text-white text-sm leading-relaxed">
+                    <p className="text-white text-sm leading-6">
                       Soltauer Straße 66A<br />
                       21244 Buchholz in der Nordheide<br />
                       {t("contact.country")}
@@ -786,12 +784,12 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
               </div>
               <div className="p-4 sm:p-5 md:p-6 rounded-2xl border border-border/50 bg-card">
 
-                <p className="text-sm text-white leading-relaxed break-words">{t("contact.companydesc")}</p>
+                <p className="text-sm text-white leading-6 break-words">{t("contact.companydesc")}</p>
               </div>
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
+            <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
                 <Subheading className="text-xl font-semibold text-white mb-1">{t("contact.form.title")}</Subheading>
                 <p className="text-sm text-white break-words">{t("contact.form.subtitle")}</p>

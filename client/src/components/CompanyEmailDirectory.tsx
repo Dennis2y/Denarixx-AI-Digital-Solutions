@@ -36,7 +36,7 @@ const contacts = [
   },
 ] as const;
 
-export function CompanyEmailDirectory() {
+export function CompanyEmailDirectory({ heading: Heading = "h3" }: { heading?: "h2" | "h3" } = {}) {
   const { t } = useLanguage();
 
   return (
@@ -44,9 +44,9 @@ export function CompanyEmailDirectory() {
       id="company-email-directory"
       className="min-w-0 w-full space-y-3"
     >
-      <h3 className="text-sm font-semibold text-primary">
+      <Heading className="text-sm font-semibold text-primary">
         {t("directory.title")}
-      </h3>
+      </Heading>
       <ul className="space-y-2">
         {contacts.map(({ key, email, Icon }) => (
           <li key={key}>

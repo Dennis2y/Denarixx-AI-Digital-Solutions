@@ -33,7 +33,7 @@ function WhoWeWorkWithSection() {
                   <aud.icon size={26} className={aud.accent ? "text-cyan-400" : "text-amber-400"} />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(aud.titleKey)}</h3>
-                <p className="text-sm text-white leading-relaxed break-words">{t(aud.descKey)}</p>
+                <p className="text-sm text-white leading-6 break-words">{t(aud.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -79,10 +79,10 @@ function WhyUsSection() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/15 to-cyan-500/10 rounded-3xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
-              <div className="relative p-8 sm:p-10 rounded-3xl bg-card border border-border/50 space-y-8 min-w-0">
+              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/15 to-cyan-500/10 rounded-2xl blur-2xl transition-all duration-500 group-hover:blur-3xl" />
+              <div className="relative p-8 sm:p-10 rounded-2xl bg-card border border-border/50 space-y-8 min-w-0">
                 <div className="space-y-2 min-w-0">
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white break-words">{t("whyus.card.heading")}</h3>
+                  <h3 className="text-lg sm:text-xl font-semibold text-white break-words">{t("whyus.card.heading")}</h3>
                   <p className="text-sm text-white break-words">{t("whyus.card.subtitle")}</p>
                 </div>
                 <div className="grid grid-cols-1 gap-6">
@@ -142,7 +142,7 @@ function ProcessSection() {
                   <span className={`text-xs font-bold ${step.color} mt-1 opacity-60`}>{step.number}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-3 break-words">{t(step.titleKey)}</h3>
-                <p className="text-sm text-white leading-relaxed break-words">{t(step.descKey)}</p>
+                <p className="text-sm text-white leading-6 break-words">{t(step.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -174,7 +174,7 @@ function UseCasesSection() {
   ];
 
   return (
-    <section id="use-cases" className="py-14 sm:py-18 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
+    <section id="use-cases" className="py-14 sm:py-dx-14 md:py-32 bg-secondary/20 border-y border-border/30 relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
           <FadeIn>
@@ -193,7 +193,7 @@ function UseCasesSection() {
         <FadeIn className="mb-6">
           <article className="p-6 sm:p-8 rounded-2xl bg-card border border-primary/30">
             <h3 className="text-xl font-semibold text-white mb-3">{t("future.website.title")}</h3>
-            <p className="text-white leading-relaxed mb-4">{t("future.website.description")}</p>
+            <p className="dx-body text-white mb-4">{t("future.website.description")}</p>
             <a href="/" className="text-primary underline underline-offset-4">{t("future.website.link")}</a>
           </article>
         </FadeIn>
@@ -203,7 +203,7 @@ function UseCasesSection() {
             <FadeIn key={i} delay={i * 0.08}>
               <div className="group h-full p-8 rounded-2xl bg-card border border-border/50 hover:-translate-y-1 transition-all duration-300 min-w-0">
                 <h3 className="text-xl font-semibold mb-3 text-white break-words">{t(item.titleKey)}</h3>
-                <p className="text-white leading-relaxed break-words">{t(item.descKey)}</p>
+                <p className="dx-body text-white break-words">{t(item.descKey)}</p>
               </div>
             </FadeIn>
           ))}
@@ -220,7 +220,7 @@ function CTABannerSection() {
       <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-primary/5 to-cyan-500/10" />
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      <div className="absolute bottom-00 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
       <div className="container mx-auto px-4 max-w-4xl relative z-10 text-center">
         <FadeIn>
           <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs sm:text-sm font-medium mb-5 sm:mb-8">
@@ -228,7 +228,7 @@ function CTABannerSection() {
             <span>{t("cta.badge")}</span>
           </div>
           <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("cta.heading1")} <span className="text-gradient-gold">{t("cta.heading2")}</span></h2>
-          <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto leading-relaxed">{t("cta.subtitle")}</p>
+          <p className="text-base sm:text-lg text-white mb-7 sm:mb-12 max-w-2xl mx-auto">{t("cta.subtitle")}</p>
           <PremiumLink size="lg" href="/contact" data-testid="button-cta-banner">
             {t("cta.button")}
             <ArrowRight size={18} className="ml-2" />
@@ -246,7 +246,7 @@ export default function Future() {
     <SiteLayout>
       <div className="container mx-auto max-w-4xl px-4 pt-32 sm:pt-40 pb-6 sm:pb-10 text-center">
         <FadeIn>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gradient-cyan mb-5 break-words">{t("nav.future")}</h1>
+          <h1 className="dx-hero-title text-gradient-cyan mb-5 break-words">{t("nav.future")}</h1>
           <p className="dx-body-lg text-white">{t("future.intro")}</p>
         </FadeIn>
       </div>

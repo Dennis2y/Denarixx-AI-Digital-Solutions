@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { DENARIXX_SYSTEM_PROMPT } from "../shared/denarixx-chat";
+import { DENARIXX_SYSTEM_PROMPT } from "../shared/denarixx-chat.js";
 
 const GEMINI_MODEL = "gemini-2.5-flash";
 const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
