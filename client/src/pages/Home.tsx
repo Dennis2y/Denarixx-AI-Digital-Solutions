@@ -54,8 +54,6 @@ function HeroSection() {
       </motion.div>
 
       <div className="container relative z-10 mx-auto sm:px-4 text-center max-w-5xl">
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
-          <h1 className="text-gradient-cyan mb-3 lg:mb-8 dx-hero-title">
         <motion.div data-reveal="" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
           <h1 className="text-gradient-cyan mb-3 lg:mb-8 text-[clamp(1.75rem,6.5vw,3rem)] sm:text-5xl lg:text-6xl font-bold leading-tight">
             DENARIXX Technology
