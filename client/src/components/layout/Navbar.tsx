@@ -14,6 +14,18 @@ export function Navbar() {
   const [progress, setProgress] = useState(0);
   const { t } = useLanguage();
 
+  // Prevent the page behind the mobile navigation from scrolling.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -42,7 +54,7 @@ export function Navbar() {
         data-testid="progress-scroll"
       />
 
-      <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+      <div className="container relative z-[60] mx-auto px-4 md:px-8 max-w-7xl">
         <div className="flex items-center justify-between gap-2">
 
           <a
@@ -60,7 +72,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={currentPath === link.href ? "page" : undefined}
                 data-testid={`link-nav-${link.key.split(".")[1]}`}
-                className="text-sm font-medium text-white hover:text-primary transition-colors tracking-wide relative group"
+                className="dx-nav-link text-white hover:text-primary transition-colors tracking-wide relative group"
               >
                 {t(link.key)}
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover:w-full transition-all duration-300" />
@@ -92,9 +104,14 @@ export function Navbar() {
       </div>
 
       <nav id="mobile-navigation" aria-label={t("nav.menu")} className={`
-        xl:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/50
-        transition-all duration-300 ease-in-out overflow-hidden
-        ${mobileMenuOpen ? "visible max-h-[75dvh] !overflow-y-auto opacity-100" : "invisible max-h-0 opacity-0"}
+        xl:hidden fixed inset-0 z-40
+        bg-background border-b border-border/50 shadow-2xl
+        pt-24 pb-[env(safe-area-inset-bottom)]
+        overflow-x-hidden overflow-y-auto overscroll-contain
+        transition-opacity duration-300 ease-in-out
+        ${mobileMenuOpen
+          ? "visible opacity-100"
+          : "invisible opacity-0 pointer-events-none"}
       `}>
         <div className="flex flex-col px-4 py-6 gap-6">
           {SITE_NAVIGATION.slice(0, -1).map((link) => (

@@ -1,4 +1,3 @@
-import { FooterCompanyContacts } from "@/components/CompanyEmailDirectory";
 import { motion } from "framer-motion";
 import { useState, useEffect, type ReactNode } from "react";
 import { ArrowUp, ChevronRight, Download } from "lucide-react";
@@ -163,7 +162,6 @@ function Footer() {
             <FooterInstallButton />
           </div>
         </div>
-        <FooterCompanyContacts />
         <InceptionFooterMembership />
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
           <p className="text-xs text-white">&copy; {new Date().getFullYear()} {t("footer.copyright")}</p>

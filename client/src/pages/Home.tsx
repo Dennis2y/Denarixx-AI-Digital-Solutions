@@ -124,7 +124,7 @@ function AboutSection({ pageHeading = false }: { pageHeading?: boolean } = {}) {
                 <div className="inline-block px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-xs font-semibold mb-4 tracking-normal">
                   {t("about.badge")}
                 </div>
-                <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+                <Heading className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">
                   {t("about.heading1")} <span className="text-gradient-cyan">{t("about.heading2")}</span> {t("about.heading3")}
                 </Heading>
               </div>
@@ -195,7 +195,7 @@ function ServicesSection({ pageHeading = false }: { pageHeading?: boolean } = {}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
-            <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+            <Heading className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">
               <span className="text-gradient-gold">{t("nav.solutions")}</span>
             </Heading>
             <p className="text-base sm:text-lg text-white">{t("services.subtitle")}</p>
@@ -247,7 +247,7 @@ function RoadmapSection({ pageHeading = false }: { pageHeading?: boolean } = {})
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10 group-hover:via-background/70 transition-all duration-500" />
             <img src="/media/ai-network-bg.png" alt={t("roadmap.imageAlt")} className="absolute inset-0 w-full h-full object-cover object-right opacity-45 filter grayscale-[30%] group-hover:grayscale-0 group-hover:opacity-55 transition-all duration-500" />
             <div className="relative z-20 p-6 sm:p-8 md:p-20 lg:p-24 max-w-3xl">
-              <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-8 leading-tight"><span className="text-gradient-gold">{t("nav.roadmap")}</span></Heading>
+              <Heading className="dx-section-title mb-4 md:mb-8"><span className="text-gradient-gold">{t("nav.roadmap")}</span></Heading>
               <p className="text-base md:text-xl text-white mb-5 md:mb-8 leading-relaxed">
                 {t("roadmap.intro")}
               </p>
@@ -298,7 +298,7 @@ function ProjectsSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("projects.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("projects.heading1")} <span className="text-gradient-gold">{t("projects.heading2")}</span></h2>
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("projects.heading1")} <span className="text-gradient-gold">{t("projects.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("projects.subtitle")}</p>
 
             <div className="mt-6 flex flex-wrap gap-4">
@@ -356,7 +356,7 @@ function SelectedWorkSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("selectedwork.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("selectedwork.heading1")} <span className="text-gradient-gold">{t("selectedwork.heading2")}</span></h2>
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("selectedwork.heading1")} <span className="text-gradient-gold">{t("selectedwork.heading2")}</span></h2>
             <p className="text-base sm:text-lg text-white">{t("selectedwork.subtitle")}</p>
           </FadeIn>
         </div>
@@ -392,7 +392,7 @@ function FounderSection() {
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-20">
           <FadeIn>
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("founder.badge")}</div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("founder.heading1")} <span className="text-gradient-gold">{t("founder.heading2")}</span></h2>
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("founder.heading1")} <span className="text-gradient-gold">{t("founder.heading2")}</span></h2>
           </FadeIn>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
@@ -425,9 +425,9 @@ function FounderSection() {
                 <p className="text-primary font-semibold mb-6">{t("founder.role")} — DENARIXX Technology</p>
               </div>
               <div className="space-y-4 sm:space-y-5">
-                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio1")}</p>
-                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio2")}</p>
-                <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("founder.bio3")}</p>
+                <p className="dx-body-lg text-white break-words">{t("founder.bio1")}</p>
+                <p className="dx-body-lg text-white break-words">{t("founder.bio2")}</p>
+                <p className="dx-body-lg text-white break-words">{t("founder.bio3")}</p>
               </div>
               <FadeIn delay={0.3}>
                 <div className="relative mt-4 sm:mt-6 md:mt-8 p-4 sm:p-5 md:p-6 rounded-2xl bg-primary/5 border border-primary/15">
@@ -494,7 +494,7 @@ function InnovationLabSection({ pageHeading = false }: { pageHeading?: boolean }
               <FlaskConical size={12} />
               {t("innovation.badge")}
             </div>
-            <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("innovation.heading1")} <span className="text-gradient-cyan">{t("innovation.heading2")}</span></Heading>
+            <Heading className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("innovation.heading1")} <span className="text-gradient-cyan">{t("innovation.heading2")}</span></Heading>
             <p className="text-base sm:text-lg text-white">{t("innovation.subtitle")}</p>
           </FadeIn>
         </div>
@@ -584,11 +584,11 @@ function WhatIsSection() {
               <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold tracking-normal">
                 {t("whatis.badge")}
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.15] break-words">
+              <h2 className="dx-section-title break-words">
                 {t("whatis.heading1")} <span className="text-gradient-gold">{t("whatis.heading2")}</span>
               </h2>
-              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whatis.p1")}</p>
-              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("whatis.p2")}</p>
+              <p className="dx-body-lg text-white break-words">{t("whatis.p1")}</p>
+              <p className="dx-body-lg text-white break-words">{t("whatis.p2")}</p>
             </div>
           </FadeIn>
 
@@ -645,7 +645,7 @@ function ProductsSystemsSection() {
             <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">
               Products & Systems
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">
+            <h2 className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">
               What We’re <span className="text-gradient-gold">Building</span>
             </h2>
             <p className="text-lg text-white leading-relaxed">
@@ -722,9 +722,9 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
             <div className="space-y-5 sm:space-y-6 md:space-y-8 min-w-0">
               <div>
                 <div className="inline-block px-3 py-1 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold mb-4 tracking-normal">{t("contact.badge")}</div>
-                <Heading className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-5 md:mb-6 leading-[1.15] break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></Heading>
+                <Heading className="dx-section-title mb-4 sm:mb-5 md:mb-6 break-words">{t("contact.heading1")} <span className="text-gradient-gold">{t("contact.heading2")}</span></Heading>
               </div>
-              <p className="text-base sm:text-lg text-white leading-relaxed break-words">{t("contact.subtitle")}</p>
+              <p className="dx-body-lg text-white break-words">{t("contact.subtitle")}</p>
               <div data-testid="text-response-time" className="p-4 sm:p-5 md:p-6 rounded-2xl border border-primary/20 bg-primary/5 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
                 <p className="text-sm font-semibold text-primary mb-1 tracking-normal">{t("contact.response")}</p>
