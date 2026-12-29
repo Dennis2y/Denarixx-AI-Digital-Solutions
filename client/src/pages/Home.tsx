@@ -56,6 +56,8 @@ function HeroSection() {
       <div className="container relative z-10 mx-auto sm:px-4 text-center max-w-5xl">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
           <h1 className="text-gradient-cyan mb-3 lg:mb-8 dx-hero-title">
+        <motion.div data-reveal="" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: "easeOut" }}>
+          <h1 className="text-gradient-cyan mb-3 lg:mb-8 text-[clamp(1.75rem,6.5vw,3rem)] sm:text-5xl lg:text-6xl font-bold leading-tight">
             DENARIXX Technology
           </h1>
 
@@ -91,7 +93,7 @@ function HeroSection() {
             </PremiumLink>
           </div>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
+          <motion.div data-reveal="" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.8 }} className="flex items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-white uppercase tracking-[0.15em] sm:tracking-[0.2em] font-medium flex-wrap px-4 text-center" data-testid="text-hero-trust-line">
             <span>{t("hero.trust.ai")}</span>
             <span className="w-1 h-1 rounded-full bg-primary/40" />
             <span>{t("hero.trust.automation")}</span>
@@ -789,7 +791,7 @@ function ContactSection({ pageHeading = false }: { pageHeading?: boolean } = {})
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
+            <form method="post" onSubmit={form.handleSubmit(onSubmit)} className="p-5 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl bg-card border border-border/50 shadow-2xl space-y-4 md:space-y-5 hover-glow transition-all duration-300" data-testid="form-contact">
               <div>
                 <Subheading className="text-xl font-semibold text-white mb-1">{t("contact.form.title")}</Subheading>
                 <p className="text-sm text-white break-words">{t("contact.form.subtitle")}</p>

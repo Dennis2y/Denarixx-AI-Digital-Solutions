@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { PremiumLink } from "@/components/ui/premium-button";
 import { LanguageSelector } from "@/components/ui/language-selector";
@@ -37,7 +38,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const currentPath = window.location.pathname;
+  const [currentPath] = useLocation();
 
   return (
     <header

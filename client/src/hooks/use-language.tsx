@@ -39,10 +39,13 @@ export function useLanguage() {
 }
 
 export function LanguageProvider({ children, translations }: { children: ReactNode; translations: Record<string, Partial<Record<Language, string>>> }) {
-  const [language, setLanguageState] = useState<Language>(() => {
+  const [language, setLanguageState] = useState<Language>("en");
+
+  useEffect(() => {
     const saved = localStorage.getItem("denarixx-lang");
-    return (saved as Language) || "en";
-  });
+    const option = LANGUAGES.find(l => l.code === saved);
+    if (option) setLanguageState(option.code);
+  }, []);
 
   useEffect(() => {
     const opt = LANGUAGES.find(l => l.code === language);
