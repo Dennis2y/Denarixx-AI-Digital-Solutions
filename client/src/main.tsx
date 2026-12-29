@@ -1,6 +1,5 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
-import "./styles/design-tokens.css";
 import "./index.css";
 
 if ("serviceWorker" in navigator) {

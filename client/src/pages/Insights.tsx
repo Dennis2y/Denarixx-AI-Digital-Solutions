@@ -38,10 +38,10 @@ export default function Insights() {
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 md:mb-16">
             <FadeIn>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-5 text-gradient-cyan break-words">
+              <h1 className="dx-hero-title mb-5 text-gradient-cyan break-words">
                 {t("nav.insights")}
               </h1>
-              <p className="text-base sm:text-lg text-white">
+              <p className="text-base text-white">
                 {t("blog.subtitle")}
               </p>
             </FadeIn>
@@ -54,9 +54,9 @@ export default function Insights() {
                   <div className="inline-block text-xs font-semibold tracking-normal px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary mb-4">
                     {t(post.tagKey)}
                   </div>
-                  <h2 className="text-xl font-semibold mb-3 text-white break-words">{t(post.titleKey)}</h2>
-                  <p className="text-white leading-relaxed break-words mb-4">{t(post.descKey)}</p>
-                  <p className="text-white leading-relaxed break-words mb-5">{t(post.bodyKey)}</p>
+                  <h2 className="text-lg font-semibold mb-3 text-white break-words">{t(post.titleKey)}</h2>
+                  <p className="dx-body text-white break-words mb-4">{t(post.descKey)}</p>
+                  <p className="dx-body text-white break-words mb-5">{t(post.bodyKey)}</p>
                   <a href={post.href} className="text-primary underline underline-offset-4">{t(post.linkKey)}</a>
                 </article>
               </FadeIn>

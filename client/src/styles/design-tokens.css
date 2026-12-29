@@ -1,21 +1,23 @@
 /*
  * DENARIXX Technology
  * Central typography, spacing and shape design tokens.
- * Existing brand colours are intentionally untouched.
+ *
+ * Single source of truth: tailwind.config.ts maps Tailwind's utilities
+ * (text-*, font-*, leading-*, p-*, gap-*, rounded-*) onto these variables.
+ * Brand colours live in index.css and are intentionally untouched.
  */
 
 :root {
-  /* Font family */
+  /* Font family (system-ui covers browsers without the ui-sans-serif keyword) */
   --dx-font-sans: ui-sans-serif, system-ui, sans-serif;
 
   /* Typography */
-  --dx-text-xs: 12px;
-  --dx-text-sm: 14px;
-  --dx-text-base: 16px;
-  --dx-text-lg: 18px;
-  --dx-text-xl: 24px;
-  --dx-text-2xl: 48px;
-  --dx-text-3xl: 60px;
+  --dx-text-xs: 14px;
+  --dx-text-sm: 16px;
+  --dx-text-base: 18px;
+  --dx-text-lg: 24px;
+  --dx-text-xl: 48px;
+  --dx-text-2xl: 60px;
 
   /* Font weights */
   --dx-font-normal: 400;
@@ -24,111 +26,87 @@
   --dx-font-bold: 700;
 
   /* Exact line heights */
-  --dx-leading-16: 16px;
   --dx-leading-20: 20px;
   --dx-leading-24: 24px;
-  --dx-leading-24-375: 24.375px;
   --dx-leading-28: 28px;
   --dx-leading-32: 32px;
   --dx-leading-48: 48px;
   --dx-leading-69: 69px;
 
-  /* Spacing */
-  --dx-space-1: 2px;
-  --dx-space-2: 4px;
-  --dx-space-3: 8px;
-  --dx-space-4: 12px;
-  --dx-space-5: 15px;
-  --dx-space-6: 16px;
-  --dx-space-7: 20px;
-  --dx-space-8: 24px;
-  --dx-space-9: 32px;
-  --dx-space-10: 40px;
-  --dx-space-11: 43px;
-  --dx-space-12: 48px;
-  --dx-space-13: 64px;
-  --dx-space-14: 73px;
-  --dx-space-15: 80px;
-  --dx-space-16: 91px;
-  --dx-space-17: 417px;
-  --dx-space-18: 438px;
+  /* Spacing (4px base unit) */
+  --dx-space-1: 4px;
+  --dx-space-2: 8px;
+  --dx-space-3: 12px;
+  --dx-space-4: 15px;
+  --dx-space-5: 16px;
+  --dx-space-6: 24px;
+  --dx-space-7: 32px;
+  --dx-space-8: 40px;
+  --dx-space-9: 43px;
+  --dx-space-10: 48px;
+  --dx-space-11: 64px;
+  --dx-space-12: 73px;
+  --dx-space-13: 80px;
+  --dx-space-14: 91px;
+  --dx-space-15: 334px;
+  --dx-space-16: 355px;
 
-  /* Border radii */
+  /* Border radii. The specification lists "radius-full" twice:
+     16px is radius-2xl, 9999px (pill) is radius-full. */
   --dx-radius-sm: 4px;
   --dx-radius-md: 6px;
   --dx-radius-lg: 8px;
   --dx-radius-xl: 12px;
   --dx-radius-2xl: 16px;
-  --dx-radius-pill: 9999px;
+  --dx-radius-full: 9999px;
 }
 
-/* Semantic typography */
-.dx-eyebrow {
-  font-size: var(--dx-text-xs);
-  font-weight: var(--dx-font-semibold);
-  line-height: var(--dx-leading-20);
+/* Semantic typography. Tailwind emits this layer before its utilities,
+   so a utility on the same element can still override these. */
+@layer components {
+  .dx-body {
+    font-size: var(--dx-text-base);
+    line-height: var(--dx-leading-28);
+  }
+
+  /* Section headings step through the approved sizes: 24px, 48px, 60px. */
+  .dx-section-title {
+    font-size: var(--dx-text-lg);
+    font-weight: var(--dx-font-bold);
+    line-height: var(--dx-leading-32);
+  }
+
+  /* Page and hero headings scale fluidly between the 24px and 48px tokens on phones. */
+  .dx-hero-title {
+    font-size: clamp(var(--dx-text-lg), 7.2vw, var(--dx-text-xl));
+    font-weight: var(--dx-font-bold);
+    line-height: var(--dx-leading-48);
+  }
+
+  .dx-nav-link {
+    font-size: var(--dx-text-xs);
+    font-weight: var(--dx-font-medium);
+    line-height: var(--dx-leading-20);
+  }
+
+  @media (min-width: 640px) {
+    .dx-hero-title {
+      font-size: var(--dx-text-xl);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .dx-section-title {
+      font-size: var(--dx-text-xl);
+      line-height: var(--dx-leading-48);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .dx-section-title,
+    .dx-hero-title {
+      font-size: var(--dx-text-2xl);
+      line-height: var(--dx-leading-69);
+    }
+  }
 }
-
-.dx-caption {
-  font-size: var(--dx-text-sm);
-  line-height: var(--dx-leading-20);
-}
-
-.dx-body {
-  font-size: var(--dx-text-base);
-  font-weight: var(--dx-font-normal);
-  line-height: var(--dx-leading-24-375);
-}
-
-.dx-body-lg {
-  font-size: var(--dx-text-lg);
-  line-height: var(--dx-leading-28);
-}
-
-.dx-card-title {
-  font-size: var(--dx-text-xl);
-  font-weight: var(--dx-font-semibold);
-  line-height: var(--dx-leading-32);
-}
-
-.dx-section-title {
-  font-size: var(--dx-text-3xl);
-  font-weight: var(--dx-font-bold);
-  line-height: var(--dx-leading-69);
-}
-
-.dx-hero-title {
-  font-size: clamp(2.25rem, 6vw, var(--dx-text-3xl));
-  font-weight: var(--dx-font-bold);
-  line-height: var(--dx-leading-69);
-}
-
-.dx-nav-link {
-  font-size: var(--dx-text-sm);
-  font-weight: var(--dx-font-medium);
-  line-height: var(--dx-leading-24);
-}
-
-.dx-button-text {
-  font-size: var(--dx-text-sm);
-  font-weight: var(--dx-font-semibold);
-  line-height: var(--dx-leading-24);
-}
-
-/* Individual typography utilities */
-.dx-text-xs { font-size: var(--dx-text-xs); }
-.dx-text-sm { font-size: var(--dx-text-sm); }
-.dx-text-base { font-size: var(--dx-text-base); }
-.dx-text-lg { font-size: var(--dx-text-lg); }
-.dx-text-xl { font-size: var(--dx-text-xl); }
-.dx-text-2xl { font-size: var(--dx-text-2xl); }
-.dx-text-3xl { font-size: var(--dx-text-3xl); }
-
-.dx-leading-16 { line-height: var(--dx-leading-16); }
-.dx-leading-20 { line-height: var(--dx-leading-20); }
-.dx-leading-24 { line-height: var(--dx-leading-24); }
-.dx-leading-24-375 { line-height: var(--dx-leading-24-375); }
-.dx-leading-28 { line-height: var(--dx-leading-28); }
-.dx-leading-32 { line-height: var(--dx-leading-32); }
-.dx-leading-48 { line-height: var(--dx-leading-48); }
-.dx-leading-69 { line-height: var(--dx-leading-69); }

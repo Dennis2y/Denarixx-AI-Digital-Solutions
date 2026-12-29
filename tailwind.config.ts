@@ -4,17 +4,42 @@ export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
+    // All values come from client/src/styles/design-tokens.css.
+    // fontSize and fontWeight replace Tailwind's scales, so unapproved sizes do not exist.
+    fontSize: {
+      xs: ["var(--dx-text-xs)", { lineHeight: "var(--dx-leading-20)" }],
+      sm: ["var(--dx-text-sm)", { lineHeight: "var(--dx-leading-24)" }],
+      base: ["var(--dx-text-base)", { lineHeight: "var(--dx-leading-28)" }],
+      lg: ["var(--dx-text-lg)", { lineHeight: "var(--dx-leading-32)" }],
+      xl: ["var(--dx-text-xl)", { lineHeight: "var(--dx-leading-48)" }],
+      "2xl": ["var(--dx-text-2xl)", { lineHeight: "var(--dx-leading-69)" }],
+    },
+    fontWeight: {
+      normal: "var(--dx-font-normal)",
+      medium: "var(--dx-font-medium)",
+      semibold: "var(--dx-font-semibold)",
+      bold: "var(--dx-font-bold)",
+    },
     extend: {
-      fontSize: {
-        "dx-xs": ["var(--dx-text-xs)", { lineHeight: "var(--dx-leading-20)" }],
-        "dx-sm": ["var(--dx-text-sm)", { lineHeight: "var(--dx-leading-24)" }],
-        "dx-base": ["var(--dx-text-base)", { lineHeight: "var(--dx-leading-24)" }],
-        "dx-lg": ["var(--dx-text-lg)", { lineHeight: "var(--dx-leading-28)" }],
-        "dx-xl": ["var(--dx-text-xl)", { lineHeight: "var(--dx-leading-32)" }],
-        "dx-2xl": ["var(--dx-text-2xl)", { lineHeight: "var(--dx-leading-48)" }],
-        "dx-3xl": ["var(--dx-text-3xl)", { lineHeight: "var(--dx-leading-69)" }],
+      lineHeight: {
+        "5": "var(--dx-leading-20)",
+        "6": "var(--dx-leading-24)",
+        "7": "var(--dx-leading-28)",
+        "8": "var(--dx-leading-32)",
       },
       spacing: {
+        // Tailwind's own steps whose pixel value is on the approved scale.
+        "1": "var(--dx-space-1)",
+        "2": "var(--dx-space-2)",
+        "3": "var(--dx-space-3)",
+        "4": "var(--dx-space-5)",
+        "6": "var(--dx-space-6)",
+        "8": "var(--dx-space-7)",
+        "10": "var(--dx-space-8)",
+        "12": "var(--dx-space-10)",
+        "16": "var(--dx-space-11)",
+        "20": "var(--dx-space-13)",
+        // The full approved scale by token number: dx-1 is space-1, dx-16 is space-16.
         "dx-1": "var(--dx-space-1)",
         "dx-2": "var(--dx-space-2)",
         "dx-3": "var(--dx-space-3)",
@@ -31,19 +56,15 @@ export default {
         "dx-14": "var(--dx-space-14)",
         "dx-15": "var(--dx-space-15)",
         "dx-16": "var(--dx-space-16)",
-        "dx-17": "var(--dx-space-17)",
-        "dx-18": "var(--dx-space-18)",
       },
       borderRadius: {
-        "dx-sm": "var(--dx-radius-sm)",
-        "dx-md": "var(--dx-radius-md)",
-        "dx-lg": "var(--dx-radius-lg)",
-        "dx-xl": "var(--dx-radius-xl)",
-        "dx-2xl": "var(--dx-radius-2xl)",
-        "dx-full": "var(--dx-radius-pill)",
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        sm: ".1875rem", /* 3px */
+        DEFAULT: "var(--dx-radius-sm)",
+        sm: "var(--dx-radius-sm)",
+        md: "var(--dx-radius-md)",
+        lg: "var(--dx-radius-lg)",
+        xl: "var(--dx-radius-xl)",
+        "2xl": "var(--dx-radius-2xl)",
+        full: "var(--dx-radius-full)",
       },
       colors: {
         // Flat / base colors (regular buttons)

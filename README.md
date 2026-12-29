@@ -212,13 +212,22 @@ Frontend build output:
 dist/public
 ```
 
+| Platform | Static site | API functions | Settings |
+|---|---|---|---|
+| Cloudflare Pages | `dist/public` | `functions/api/` | Set in the Cloudflare dashboard |
+| Vercel | `dist/public` | `api/` | Read from `vercel.json` |
+
+Relative imports in `api/` need a `.js` extension, because
+Vercel runs those files as native ES modules.
+
 All production changes should pass TypeScript validation,
 production compilation, responsive layout verification
 and deployment checks before release.
 
 ### Backend Considerations
 
-The Cloudflare contact function integrates with Resend.
+The Cloudflare and Vercel contact functions share
+`shared/contact-delivery.ts`, which sends email through Resend.
 Email delivery requires valid provider credentials and
 a verified sending identity.
 

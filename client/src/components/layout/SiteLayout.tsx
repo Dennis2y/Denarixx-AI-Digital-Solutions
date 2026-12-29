@@ -87,15 +87,15 @@ function FooterInstallButton() {
           <Download size={15} className="text-primary" />
         </div>
         <div className="text-left">
-          <p className="text-sm font-semibold text-white leading-tight">{t("pwa.install")}</p>
-          <p className="text-[11px] text-white leading-tight mt-0.5">{t("pwa.install.desc")}</p>
+          <p className="text-sm font-semibold text-white">{t("pwa.install")}</p>
+          <p className="text-xs text-white mt-0.5">{t("pwa.install.desc")}</p>
         </div>
       </button>
       {showIosHint && (
         <motion.p
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="text-xs text-primary/80 bg-primary/5 border border-primary/20 rounded-lg px-3 py-2 leading-relaxed"
+          className="text-xs text-primary/80 bg-primary/5 border border-primary/20 rounded-lg px-3 py-2"
           data-testid="text-ios-hint"
         >
           {t("pwa.ios.hint")}
@@ -119,14 +119,14 @@ function Footer() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-12 mb-6 lg:mb-16 pb-6 lg:pb-16 border-b border-border/30">
           <div className="sm:col-span-2 lg:col-span-1">
-            <p className="mb-6 text-lg font-bold tracking-wide text-primary">
+            <p className="mb-6 text-base font-bold tracking-wide text-primary">
               DENARIXX Technology
             </p>
-            <p className="text-sm text-white leading-relaxed mb-6">{t("footer.desc")}</p>
+            <p className="text-sm text-white mb-6">{t("footer.desc")}</p>
             <p className="text-xs text-primary/70 font-medium mb-6">{t("footer.innovation")}</p>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.nav")}</h4>
+            <h2 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.nav")}</h2>
             <ul className="space-y-3">
               {SITE_NAVIGATION.map((link) => (
                 <li key={link.key}>
@@ -139,7 +139,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.services")}</h4>
+            <h2 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.services")}</h2>
             <ul className="space-y-3">
               {services.map((key) => (
                 <li key={key}>
@@ -152,7 +152,7 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.legal")}</h4>
+            <h2 className="font-semibold text-white mb-3 lg:mb-6 text-sm tracking-normal">{t("footer.legal")}</h2>
             <ul className="space-y-3 mb-8">
               <li><a href="/privacy" data-testid="link-privacy-policy" className="text-sm text-white hover:text-primary transition-colors">{t("footer.privacy")}</a></li>
               <li><a href="/terms" data-testid="link-terms" className="text-sm text-white hover:text-primary transition-colors">{t("footer.terms")}</a></li>

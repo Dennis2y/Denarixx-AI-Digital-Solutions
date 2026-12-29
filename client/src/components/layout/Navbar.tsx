@@ -18,11 +18,13 @@ export function Navbar() {
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // The root element is the scroll container (index.css sets its overflow-x), so lock it, not body.
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousOverflow;
     };
   }, [mobileMenuOpen]);
 
@@ -65,14 +67,14 @@ export function Navbar() {
             <BrandLogo className="transition-transform duration-500 group-hover:scale-105" />
           </a>
 
-          <nav className="hidden xl:flex items-center gap-5" aria-label={t("nav.menu")}>
+          <nav className="hidden xl:flex items-center gap-3.5" aria-label={t("nav.menu")}>
             {SITE_NAVIGATION.slice(0, -1).map((link) => (
               <a
                 key={link.key}
                 href={link.href}
                 aria-current={currentPath === link.href ? "page" : undefined}
                 data-testid={`link-nav-${link.key.split(".")[1]}`}
-                className="dx-nav-link text-white hover:text-primary transition-colors tracking-wide relative group"
+                className="dx-nav-link whitespace-nowrap text-white hover:text-primary transition-colors relative group"
               >
                 {t(link.key)}
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover:w-full transition-all duration-300" />
@@ -103,8 +105,9 @@ export function Navbar() {
         </div>
       </div>
 
+      {/* Absolute with an explicit height: the scrolled header's backdrop blur would trap a fixed child inside it. */}
       <nav id="mobile-navigation" aria-label={t("nav.menu")} className={`
-        xl:hidden fixed inset-0 z-40
+        xl:hidden absolute inset-x-0 top-0 h-dvh z-40
         bg-background border-b border-border/50 shadow-2xl
         pt-24 pb-[env(safe-area-inset-bottom)]
         overflow-x-hidden overflow-y-auto overscroll-contain
@@ -120,7 +123,7 @@ export function Navbar() {
               href={link.href}
               aria-current={currentPath === link.href ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-left text-lg font-medium text-white hover:text-primary transition-colors"
+              className="text-left text-base font-medium text-white hover:text-primary transition-colors"
             >
               {t(link.key)}
             </a>
